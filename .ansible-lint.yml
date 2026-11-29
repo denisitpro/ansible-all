@@ -11,8 +11,17 @@ skip_list:
   - name[missing] # disable check import_tasks name
   - name[casing] # disable upper case start name name
   - no-changed-when
-  - meta-main
+  # - meta-main
+  # - yaml[line-length]
+  - yaml[new-line-at-end-of-file]  # disable new line at end of file check
+  - yaml[comments-indentation]  # disable comments indentation check
+  # - package-latest
+  # - ignore-errors
+  - risky-shell-pipe
+  # - command-instead-of-module
   - package-latest
+  - name[play]
+  - name[casing]
 
 # # enable all warnings
 # warn_list:

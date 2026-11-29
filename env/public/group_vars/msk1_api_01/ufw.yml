@@ -1,0 +1,10 @@
+---
+iptables:
+  ipv4:
+    - {name: "ssh any-access-ipv4", protocol: "tcp", port: "22"}
+    - {name: "http any-access-ipv4", protocol: "tcp", port: "80"}
+    - {name: "https any-access-ipv4", protocol: "tcp", port: "443"}
+  ipv6:
+    - {name: "ssh any-access-ipv6", protocol: "tcp", port: "22"}
+    - {name: "http any-access-ipv6", protocol: "tcp", port: "80"}
+    - {name: "https any-access-ipv6", protocol: "tcp", port: "443"}
