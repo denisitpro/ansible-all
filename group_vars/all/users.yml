@@ -1,0 +1,6 @@
+---
+local_users:
+  - name: ubuntu
+    public_keys:
+      - "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ7ynFroxQ3M+RsS58LdieWCfBcGo8qkXvXlYtLqJ5bF ivasama-ai-2-ssh"
+      - "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILE12JdTOZR6n+H8CBqy6Xu2qqHaZW/F8o2bC5rr8CaA tenshi-ai-03-ssh"
