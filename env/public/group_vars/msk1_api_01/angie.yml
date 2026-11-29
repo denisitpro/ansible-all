@@ -10,11 +10,31 @@ upstream_multi:
 
 nginx_access_log_format: extend_json
 nginx_logs_stdout: true
+angie_used_acme: true
+
 
 nginx:
   vhosts:
-    - servername: "ru.client.notixy.app"
+    # - servername: "ru.client.notixy.app"
+    #   domain: "selfsign"
+    #   config_file: "angie2-general-g4.conf.j2"
+    #   upstream_protocol: http
+    #   upstream_name: "backend_beta"
+    #   client_max_body_size: 50M
+    - servername: "rate-ru.sky-1.org"
       domain: "selfsign"
+      config_file: "angie2-general-g4.conf.j2"
+      upstream_protocol: http
+      upstream_name: "backend_beta"
+      client_max_body_size: 50M
+    - servername: "sender-api-ru.sky-1.org"
+      domain: "selfsign"
+      config_file: "angie2-general-g4.conf.j2"
+      upstream_protocol: http
+      upstream_name: "backend_beta"
+      client_max_body_size: 50M
+    - servername: "notixy-api-ios-ru.sky-1.org"
+      domain: "acme"
       config_file: "angie2-general-g4.conf.j2"
       upstream_protocol: http
       upstream_name: "backend_beta"
