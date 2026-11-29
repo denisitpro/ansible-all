@@ -1,5 +1,5 @@
 ---
-tracker_api_version: "0.14.1-a49a3a1ad108"
+tracker_api_version: "0.15.0"
 tracker_api_port: 18788
 
 # Secrets live in the g1 Infisical project (mapped in infisical.yml).
@@ -20,8 +20,6 @@ tracker_api_notixy_send_key: "{{ infisical_dict_users_secret_g1.tracker_api_noti
 # SigmaTracker's sender id on sender-api: a lowercase uuid. A missing or non-uuid value turns Notixy
 # sending off with one ERROR log; the API still starts.
 tracker_api_notixy_sender_id: "116490da-2863-498b-bfb1-e623f4674c4d"
-
-
 
 # Optional RPC keys. Omitted from the env file when the Infisical value is empty.
 # Put ANKR_API_KEY and HELIUS_API_KEY at secret path / in the sigma-tracker project.

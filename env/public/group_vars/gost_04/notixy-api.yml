@@ -3,9 +3,7 @@
 notixy_api_version: "0.29.0"
 
 # PWA
-notixy_pwa_version: "0.9.0-6a01846"
-
-
+notixy_pwa_version: "0.14.2-49542a4"
 
 # 8080 is taken by kora_devnet on this host; angie upstream notixy_api points here.
 notixy_api_listen_addr: "127.0.0.1:18789"
@@ -31,11 +29,7 @@ notixy_api_webpush_vapid_public_key: "{{ infisical_dict_users_secret_g1.notixy_a
 notixy_api_webpush_vapid_private_key: "{{ infisical_dict_users_secret_g1.notixy_api_webpush_vapid_private_key }}"
 notixy_api_webpush_subject: "https://notixy.app"
 
-
-
-
 # Loopback port of the notixy-pwa container. Angie upstream notixy_pwa points here.
 notixy_pwa_port: 8093
 # notixy-api listens on notixy_api_listen_addr (host network).
 notixy_pwa_api_url: "http://127.0.0.1:18789"
-
