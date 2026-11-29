@@ -4,9 +4,10 @@ dns_resolved_domains:
 
 aws_fqdn_domain: example.com
 
-# todo remove
-# dns1: 1.1.1.1
-# dns2: 8.8.8.8
+# Only dns_management: "apply" (systemd-resolved) can do DoT; "resolv.conf" always writes dns_nameservers.
+# Strict DoT to IPv6-only servers: a host without an IPv6 route has no DNS unless it overrides
+# dns_over_tls_servers or sets this to false.
+dns_over_tls_enabled: true
 
 # for resolv.conf k8s overwwrited variable
 dns_nameservers:
@@ -15,6 +16,14 @@ dns_nameservers:
 
 # dns1: "2606:4700:4700::1001" # cloudflare
 # dns2: "2001:4860:4860::8888" # google
+
+# address#name
+dns_over_tls_servers:
+  - "2606:4700:4700::1111#cloudflare-dns.com"
+  # - "2606:4700:4700::1001#cloudflare-dns.com"
+  - "2001:4860:4860::8888#dns.google"
+  # - "2001:4860:4860::8844#dns.google"
+
 
 default_timezone: UTC
 

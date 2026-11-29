@@ -5,6 +5,15 @@
     dest: "/etc/systemd/resolved.conf"
     mode: "0644"
 
+
+- name: DNS-over-TLS - point /etc/resolv.conf to the resolved stub
+  ansible.builtin.file:
+    src: /run/systemd/resolve/stub-resolv.conf
+    dest: /etc/resolv.conf
+    state: link
+    force: true
+  when: dns_over_tls_enabled | bool
+
 - name: restart systemd-resolved
   ansible.builtin.systemd:
     state: restarted

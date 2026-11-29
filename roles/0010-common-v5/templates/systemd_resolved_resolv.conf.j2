@@ -1,10 +1,14 @@
+{% set dns_over_tls = dns_over_tls_enabled | bool %}
 [Resolve]
-DNS={% for ns in dns_nameservers %}{{ ns }} {% endfor %}
-
-{% if dns_resolved_domains is defined %}
-Domains={{ dns_resolved_domains | join(' ') }}
+DNS={{ (dns_over_tls_servers if dns_over_tls else dns_nameservers) | join(' ') }}
+{% if dns_over_tls %}
+{# dns_over_tls_mode: yes = strict, no plain DNS fallback | opportunistic = fall back to plain DNS | no = off #}
+DNSOverTLS={{ dns_over_tls_mode | default('yes') }}
 {% endif %}
+{# "~." routes every query to DNS= above only; without it resolved also queries the DNS servers that DHCP / netplan put on the links (cloud provider resolvers) #}
+Domains={{ ((dns_resolved_domains | default([])) + ['~.']) | join(' ') }}
 
 Cache=no-negative
 LLMNR=false
-DNSStubListener=no
+{# DoT only covers queries that go through resolved, so clients must use the 127.0.0.53 stub #}
+DNSStubListener={{ 'yes' if dns_over_tls else 'no' }}
