@@ -9,6 +9,9 @@
     - angie
     - angie-config
     - angie-base
+    # ACME resolver lives in angie.conf; must refresh with vhosts
+    - angie-vhosts
+    - vhosts
 
 - ansible.builtin.import_tasks: 25-ssl-configure.yml
   tags:
@@ -29,6 +32,9 @@
   tags:
     - angie
     - angie-compose
+    # ACME volume mount in compose; needed on first angie_used_acme enable
+    - angie-vhosts
+    - vhosts
 
 - ansible.builtin.import_tasks: 40-upstreams-acl.yml
   tags:

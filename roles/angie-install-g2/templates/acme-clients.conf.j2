@@ -1,0 +1,12 @@
+##### ANSIBLE generated config
+## {{ ansible_managed }} ##
+##### not change hands
+####  your changes will be lost
+#
+# Per-vhost ACME clients. Lives in conf.d (directory mount) so it stays
+# in sync with site.d when only --tags vhosts is applied.
+{% for vhost in nginx.vhosts | default([]) %}
+{% if vhost.domain is defined and vhost.domain == 'acme' %}
+acme_client {{ vhost.servername.split(' ')[0] | replace('.', '_') | replace('-', '_') }} https://acme-v02.api.letsencrypt.org/directory;
+{% endif %}
+{% endfor %}

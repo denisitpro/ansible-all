@@ -1,3 +1,7 @@
+# Apply pending recreate of angie (angie.conf file bind-mount) before -t.
+- name: Flush handlers before Angie config check
+  ansible.builtin.meta: flush_handlers
+
 - name: Validate Angie configuration via docker_compose
   community.docker.docker_compose_v2:
     project_src: "{{ angie_compose_path }}"
