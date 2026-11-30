@@ -3,11 +3,7 @@ angie_version: 1.12.5
 ssl_selfsign_type: "rsa"
 
 
-# Local upstream kept for commented/local vhosts; mirror hosts use angie2-remote-proxy-g1.
-upstream_multi:
-  upstream:
-    - { name: "backend_beta", server: "127.0.0.1", port: 8787, fail_timeout: 30, max_fails: 30, conf: "nginx-multi-g3.conf.j2", keepalive: 32 }
-
+# Mirror hosts use angie2-remote-proxy-g1. No local upstream: this host does not run the PWA.
 nginx_access_log_format: extend_json
 nginx_logs_stdout: true
 angie_used_acme: true
@@ -15,12 +11,13 @@ angie_used_acme: true
 
 nginx:
   vhosts:
-    # - servername: "ru.client.notixy.app"
-    #   domain: "acme"
-    #   config_file: "angie2-general-g4.conf.j2"
-    #   upstream_protocol: http
-    #   upstream_name: "backend_beta"
-    #   client_max_body_size: 50M
+    # PWA mirror. Browser origin is https://ru.client.notixy.app; upstream Host and SNI stay client.notixy.app.
+    # Both origins are allowed on gost_04 notixy-api (NOTIXY_WEBAUTHN_ORIGINS).
+    - servername: "ru.client.notixy.app"
+      domain: "acme"
+      config_file: "angie2-remote-proxy-g1.conf.j2"
+      proxy_target: "client.notixy.app"
+      client_max_body_size: 50M
     # Mirror of l7-ip6-mirror (k8s): upstream-vhost + SNI = rate-global.sky-1.org
     - servername: "rate-ru.sky-1.org"
       domain: "acme"

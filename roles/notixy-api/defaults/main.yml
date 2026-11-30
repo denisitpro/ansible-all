@@ -9,3 +9,7 @@ notixy_pwa_image: "denisitpro/notixy-pwa"
 notixy_pwa_version: "latest"
 notixy_pwa_port: 8093
 notixy_pwa_api_url: "http://127.0.0.1:8080"
+
+# A set value replaces the code default (https://client.notixy.app only), so name every origin the browsers use.
+# The real host sets this in inventory.
+notixy_api_webauthn_origins: "https://client.notixy.app,https://ru.client.notixy.app"
