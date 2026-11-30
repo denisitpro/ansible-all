@@ -9,6 +9,9 @@ notixy_pwa_version: "0.14.2-49542a4"
 notixy_api_listen_addr: "127.0.0.1:18789"
 # Public origin for the join page QR (the host sender-api uses as SENDER_NOTIXY_URL).
 notixy_api_public_base_url: "https://notixy-ios-api.sky-1.org"
+# Passkey ceremonies. RP id stays the process default client.notixy.app.
+# ru.client.notixy.app is the Moscow mirror (msk1 angie proxies it here with Host client.notixy.app).
+notixy_api_webauthn_origins: "https://client.notixy.app,https://ru.client.notixy.app"
 
 # Secrets live in the g1 Infisical project (mapped in infisical.yml).
 # Shared local Postgres (psql.yml).
