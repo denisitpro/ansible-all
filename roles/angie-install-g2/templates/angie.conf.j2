@@ -153,11 +153,7 @@ http {
     # "could not build variables_hash, increase variables_hash_bucket_size". Raise it.
     variables_hash_bucket_size {{ angie_variables_hash_bucket_size | default(128) }};
     resolver {{angie_acme_resolver | default('1.1.1.1') }}; # Required for the 'acme_client' directive
-{% for vhost in nginx.vhosts | default([]) %}
-{% if vhost.domain is defined and vhost.domain == 'acme' %}
-    acme_client {{ vhost.servername.split(' ')[0] | replace('.', '_') | replace('-', '_') }} https://acme-v02.api.letsencrypt.org/directory;
-{% endif %}
-{% endfor %}
+    # acme_client directives: conf.d/acme-clients.conf (rendered with vhosts)
 {% endif %}
 
 # extended configs - upstream

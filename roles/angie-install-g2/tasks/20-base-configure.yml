@@ -7,7 +7,14 @@
     group: "{{ angie_gid }}"
     mode: '0644'
   notify:
-    - reload angie
+    # File bind-mount: atomic replace leaves the container on a stale inode; reload is not enough.
+    - recreate-docker angie
+  tags:
+    - angie
+    - angie-config
+    - angie-base
+    - angie-vhosts
+    - vhosts
 
 - name: Copy templates to base/conf.d
   ansible.builtin.template:
