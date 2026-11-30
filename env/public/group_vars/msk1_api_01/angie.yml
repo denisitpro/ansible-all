@@ -18,6 +18,12 @@ nginx:
       config_file: "angie2-remote-proxy-g1.conf.j2"
       proxy_target: "client.notixy.app"
       client_max_body_size: 50M
+    # Desk mirror. Browser origin is https://desk-ru.notixy.app; upstream Host and SNI stay desk.notixy.app.
+    - servername: "desk-ru.notixy.app"
+      domain: "acme"
+      config_file: "angie2-remote-proxy-g1.conf.j2"
+      proxy_target: "desk.notixy.app"
+      client_max_body_size: 50M
     # Mirror of l7-ip6-mirror (k8s): upstream-vhost + SNI = rate-global.sky-1.org
     - servername: "rate-ru.sky-1.org"
       domain: "acme"
