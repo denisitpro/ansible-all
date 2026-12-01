@@ -16,7 +16,8 @@ notixy_api_webauthn_origins: "https://client.notixy.app,https://ru.client.notixy
 # Secrets live in the g1 Infisical project (mapped in infisical.yml).
 # Shared local Postgres (psql.yml).
 notixy_api_postgres_password: "{{ infisical_dict_users_secret_g1.notixy_api_postgres_password | default('changeme') }}"
-notixy_api_database_url: "postgres://notixy:{{ notixy_api_postgres_password | urlencode }}@127.0.0.1:5432/notixy?sslmode=disable"
+# Full connection URL (Supabase) from Infisical; a missing secret stops the play.
+notixy_api_database_url: "{{ infisical_dict_users_secret_g1.notixy_api_database_url }}"
 notixy_api_send_token: "{{ infisical_dict_users_secret_g1.notixy_api_send_token }}"
 # sender-api runs on this host with host networking (roles/sender-api: sender_api_listen_addr).
 notixy_api_sender_api_url: "http://127.0.0.1:8091"
