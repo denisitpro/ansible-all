@@ -20,6 +20,7 @@ services:
     image: {{ _image }}:{{ _version }}
     container_name: {{ _name }}
     restart: {{ _restart }}
+    network_mode: host
     environment:
       - TELEGRAM_BOT_TOKEN={{ _telegram_bot_token }}
       - TELEGRAM_CHAT_ID={{ _telegram_chat_id }}
