@@ -1,6 +1,9 @@
 ---
 # API
-notixy_api_version: "0.29.0"
+notixy_api_version: "0.30.0"
+# Purge worker container (notixy-api#386, needs 0.30.0+) on for this env, a pass every 4 hours.
+notixy_api_purge_enabled: true
+notixy_api_purge_interval: "4h"
 
 # PWA
 notixy_pwa_version: "0.16.0-358539b"

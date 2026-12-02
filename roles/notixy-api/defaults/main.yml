@@ -9,7 +9,7 @@ notixy_api_compose_path: "/opt/docker/notixy-api"
 # Off by default; an env turns it on in its group_vars. The API itself deletes nothing.
 notixy_api_purge_enabled: false
 # Pause between worker passes (Go duration), read only by the worker.
-notixy_api_purge_interval: "10m"
+notixy_api_purge_interval: "4h"
 
 # Browser subscriber client. Same compose as notixy-api, host network, loopback only (HOST+PORT).
 # Angie upstream notixy_pwa is 127.0.0.1:8093.
