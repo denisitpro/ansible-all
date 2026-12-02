@@ -12,6 +12,25 @@ services:
         max-size: 100m
         max-file: '2'
 
+{% if notixy_api_purge_enabled | bool %}
+  # Purge worker (`notixy-api purge`, D73): same image and env file, no HTTP listener.
+  # The only deleter of expired messages and of users and devices past keep_until.
+  notixy-api-purge:
+    image: {{ notixy_api_image }}:{{ notixy_api_version }}
+    container_name: notixy-api-purge
+    network_mode: host
+    command:
+      - purge
+    env_file:
+      - notixy-api.remote.env
+    restart: "{{ notixy_api_restart | default('always') }}"
+    logging:
+      driver: json-file
+      options:
+        max-size: 100m
+        max-file: '2'
+
+{% endif %}
   notixy-pwa:
     image: {{ notixy_pwa_image }}:{{ notixy_pwa_version }}
     container_name: notixy-pwa
