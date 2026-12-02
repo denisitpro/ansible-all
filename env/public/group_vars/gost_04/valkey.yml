@@ -1,3 +1,5 @@
 ---
 redis_version: "9.1-alpine3.24"
 redis_image: "valkey/valkey"
+# Host network, port 6379. Loopback only; rate-hub uses localhost:6379 (::1 and 127.0.0.1).
+redis_bind_addr: "127.0.0.1 ::1"
