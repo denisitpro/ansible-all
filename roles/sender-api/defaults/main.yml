@@ -27,6 +27,14 @@ sender_api_webauthn_origins: "https://desk.example.com"
 sender_api_client_web_url: "https://client.example.com"
 sender_api_client_web_url_by_host: "desk-ru.example.com=https://ru.client.example.com"
 
+# Optional purge worker (`sender-api purge`, sender-api#590): a second container from the same image
+# that deletes hidden rows past purge_after. Off by default; an env turns it on in its group_vars.
+sender_api_purge_enabled: false
+# Read by the API too (it writes purge_after at a hide), so both containers share one value.
+sender_api_purge_horizon: "168h"
+# Pause between worker passes.
+sender_api_purge_interval: "1h"
+
 # Browser cabinet. Same compose as sender-api, host network, loopback only via the port angie uses.
 sender_web_image: "denisitpro/sender-web"
 sender_web_version: "latest"

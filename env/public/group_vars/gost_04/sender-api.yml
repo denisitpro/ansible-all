@@ -5,6 +5,8 @@ sender_api_webauthn_origins: "https://notixy.app,https://desk.notixy.app,https:/
 # Subscribe link: default client web origin and the RU entry hosts (msk1 angie names) mapped to the RU PWA mirror.
 sender_api_client_web_url: "https://client.notixy.app"
 sender_api_client_web_url_by_host: "sender-api-ru.sky-1.org=https://ru.client.notixy.app,desk-ru.notixy.app=https://ru.client.notixy.app"
+# Purge worker container (sender-api#590) on for this env.
+sender_api_purge_enabled: true
 # Loopback port of the sender-web container. Angie upstream sender_web points here.
 sender_web_version: "0.8.0-cc7c44c"
 sender_web_port: 8092
