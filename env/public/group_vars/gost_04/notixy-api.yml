@@ -3,7 +3,7 @@
 notixy_api_version: "0.29.0"
 
 # PWA
-notixy_pwa_version: "0.14.2-49542a4"
+notixy_pwa_version: "0.16.0-358539b"
 
 # 8080 is taken by kora_devnet on this host; angie upstream notixy_api points here.
 notixy_api_listen_addr: "127.0.0.1:18789"

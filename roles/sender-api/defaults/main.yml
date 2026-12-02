@@ -22,6 +22,11 @@ sender_api_bootstrap_operator_password: ""
 # Example only; the real host sets this in inventory.
 sender_api_webauthn_origins: "https://desk.example.com"
 
+# Subscribe link origins. Examples only; the real host sets both in inventory.
+# BY_HOST: comma-separated <entry host>=<origin> pairs, the entry host is the one the browser used.
+sender_api_client_web_url: "https://client.example.com"
+sender_api_client_web_url_by_host: "desk-ru.example.com=https://ru.client.example.com"
+
 # Browser cabinet. Same compose as sender-api, host network, loopback only via the port angie uses.
 sender_web_image: "denisitpro/sender-web"
 sender_web_version: "latest"
