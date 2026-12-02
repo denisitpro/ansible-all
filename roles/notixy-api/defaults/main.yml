@@ -4,6 +4,13 @@ notixy_api_version: "latest"
 
 notixy_api_compose_path: "/opt/docker/notixy-api"
 
+# Optional purge worker (`notixy-api purge`, notixy-api#386, image 0.30.0 or newer): a second container
+# from the same image that deletes expired messages and users and devices past keep_until.
+# Off by default; an env turns it on in its group_vars. The API itself deletes nothing.
+notixy_api_purge_enabled: false
+# Pause between worker passes (Go duration), read only by the worker.
+notixy_api_purge_interval: "10m"
+
 # Browser subscriber client. Same compose as notixy-api, host network, loopback only (HOST+PORT).
 # Angie upstream notixy_pwa is 127.0.0.1:8093.
 notixy_pwa_image: "denisitpro/notixy-pwa"
