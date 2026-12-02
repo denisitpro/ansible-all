@@ -33,7 +33,7 @@ sender_api_purge_enabled: false
 # Read by the API too (it writes purge_after at a hide), so both containers share one value.
 sender_api_purge_horizon: "168h"
 # Pause between worker passes.
-sender_api_purge_interval: "1h"
+sender_api_purge_interval: "4h"
 
 # Browser cabinet. Same compose as sender-api, host network, loopback only (HOST+PORT).
 # Angie upstream sender_web is 127.0.0.1:8092.

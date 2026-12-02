@@ -5,8 +5,6 @@
     - infisical-get-secrets-direct-g1
     - 0010-common-v5
     - docker-install
-    - ufw-base-configure
-    - ufw-rules-tf-g2
     - tips-backend
     - kora-install
     - tg-notify-bot
@@ -17,3 +15,6 @@
     - notixy-api
     - sender-api
     - angie-install-g2
+# use cloudflare firewall
+    # - ufw-base-configure
+    # - ufw-rules-tf-g2
