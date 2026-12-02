@@ -3,6 +3,16 @@
 ##### not change hands
 ####  your changes will be lost
 
+{% if item.keep_forwarded_host | default(false) %}
+{% set xfh_var = 'xfh_' ~ (item.servername.split(' ')[0] | replace('.', '_') | replace('-', '_')) %}
+# keep_forwarded_host: an X-Forwarded-Host set by an upstream proxy (msk1 RU mirror) passes through; $host only when none came.
+# One map per vhost: the variable name is unique per servername, so several vhosts can opt in.
+map $http_x_forwarded_host ${{ xfh_var }} {
+    ""      $host;
+    default $http_x_forwarded_host;
+}
+
+{% endif %}
 server {
 {% if nginx_bind_addr_ipv4  is defined%}
     listen {{ nginx_bind_addr_ipv4 }}:{{ item.http_port | default("80") }} {% if item.proxy_protocol is defined and item.proxy_protocol %}proxy_protocol{% endif %};
@@ -191,7 +201,11 @@ server {
         proxy_set_header Host {{ item.oauth2_proxy.proxy_ssl_name }};
 {% endif %}
 {% endif %}
+{% if item.keep_forwarded_host | default(false) %}
+        proxy_set_header X-Forwarded-Host ${{ xfh_var }};
+{% else %}
         proxy_set_header X-Forwarded-Host $host;
+{% endif %}
         proxy_set_header X-Forwarded-For $remote_addr;
         proxy_set_header X-Forwarded-Server $host;
         proxy_set_header X-Real-IP $remote_addr;

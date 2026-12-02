@@ -77,12 +77,15 @@ nginx:
       upstream_protocol: http
       upstream_name: "sender_api"
       client_max_body_size: 50M
+      # Keep the RU entry name set by the msk1 proxy in X-Forwarded-Host (sender-api picks the client web origin by it).
+      keep_forwarded_host: true
     - servername: "desk.notixy.app"
       domain: "selfsign"
       config_file: "angie2-general-g4.conf.j2"
       upstream_protocol: http
       upstream_name: "sender_web"
       client_max_body_size: 50M
+      keep_forwarded_host: true
     - servername: "client.notixy.app"
       domain: "selfsign"
       config_file: "angie2-general-g4.conf.j2"
