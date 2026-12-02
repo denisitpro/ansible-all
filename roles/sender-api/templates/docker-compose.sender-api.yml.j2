@@ -12,6 +12,25 @@ services:
         max-size: 100m
         max-file: '2'
 
+{% if sender_api_purge_enabled | bool %}
+  # Purge worker (`sender-api purge`, D73): same image and env file, no HTTP listener.
+  # The only deleter of hidden rows past their purge_after.
+  sender-api-purge:
+    image: {{ sender_api_image }}:{{ sender_api_version }}
+    container_name: sender-api-purge
+    network_mode: host
+    command:
+      - purge
+    env_file:
+      - sender-api.remote.env
+    restart: "{{ sender_api_restart | default('always') }}"
+    logging:
+      driver: json-file
+      options:
+        max-size: 100m
+        max-file: '2'
+
+{% endif %}
   sender-web:
     image: {{ sender_web_image }}:{{ sender_web_version }}
     container_name: sender-web

@@ -5,6 +5,8 @@
     state: present
     recreate: always
     pull: always
+    # A disabled optional container (sender-api-purge) is removed on the next run.
+    remove_orphans: true
 
 - name: restart-docker sender-api
   community.docker.docker_compose_v2:
