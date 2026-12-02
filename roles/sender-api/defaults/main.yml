@@ -27,9 +27,11 @@ sender_api_webauthn_origins: "https://desk.example.com"
 sender_api_client_web_url: "https://client.example.com"
 sender_api_client_web_url_by_host: "desk-ru.example.com=https://ru.client.example.com"
 
-# Browser cabinet. Same compose as sender-api, host network, loopback only via the port angie uses.
+# Browser cabinet. Same compose as sender-api, host network, loopback only (HOST+PORT).
+# Angie upstream sender_web is 127.0.0.1:8092.
 sender_web_image: "denisitpro/sender-web"
 sender_web_version: "latest"
+sender_web_host: "127.0.0.1"
 sender_web_port: 8092
 sender_web_api_url: "http://127.0.0.1:8091"
 
