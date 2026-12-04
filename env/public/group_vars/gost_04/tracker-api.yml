@@ -8,7 +8,6 @@ tracker_api_apns_key_id: "{{ infisical_dict_users_secret_g1.tracker_api_apns_key
 tracker_api_apns_p8: "{{ infisical_dict_users_secret_g1.tracker_api_apns_p8 }}"
 tracker_api_apns_team_id: "{{ infisical_dict_users_secret_g1.tracker_api_apns_team_id }}"
 tracker_api_rate_hub_api_key: "{{ infisical_dict_users_secret_g1.tracker_api_rate_hub_api_key }}"
-tracker_api_admin_token: "{{ infisical_dict_users_secret_g1.tracker_api_admin_token }}"
 
 # Notixy delivery of price-target alerts (sigma-tracker-api >= 0.12.0, sigma-tracker #1230): through
 # sender-api's partner surface on this host (sender-api role listen addr 127.0.0.1:8091, host
@@ -24,8 +23,8 @@ tracker_api_notixy_sender_id: "116490da-2863-498b-bfb1-e623f4674c4d"
 # Optional RPC keys. Omitted from the env file when the Infisical value is empty.
 # Put ANKR_API_KEY and HELIUS_API_KEY at secret path / in the sigma-tracker project.
 # ANKR_API_KEY is the 64-hex key from the endpoint URL (https://rpc.ankr.com/<chain>/<key>); since
-# 0.12.0 it also drives GET /v1/wallet/tokens and EVM wallet history (Ankr multichain). Without it
-# those answer 503 and the app falls back.
+# 0.12.0 it drives EVM wallet history and (since #1342) token-holdings scans. Without it those
+# answer 503 and the app falls back. GET /v1/wallet/tokens was removed (#1346).
 tracker_api_ankr_api_key: "{{ infisical_dict_users_secret_g1.tracker_api_ankr_api_key }}"
 tracker_api_helius_api_key: "{{ infisical_dict_users_secret_g1.tracker_api_helius_api_key }}"
 
