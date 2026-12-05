@@ -30,6 +30,10 @@ services:
     image: denisitpro/menon-mx:{{ menon_mx_version }}
     container_name: menon-mx
     network_mode: host
+# todo think about not-root user launch
+    user: root
+    cap_add:
+      - NET_BIND_SERVICE
     env_file:
       - menon.remote.env
 {% if menon_postgres_enabled %}

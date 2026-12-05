@@ -33,8 +33,6 @@ infisical_extend_g1:
     project_id: "5df29da8-f050-4b03-9e68-2ec39fc6567c"
     secret_name: "RATE_HUB_POSTGRES_PASSWORD"
 
-
-
 #### Sigma Tracker API secrets
   - name: tracker_api_database_url
     project_id: "9f303575-7a4d-4d7e-ac90-7a72cda2c7f1"  # sigma-tracker
