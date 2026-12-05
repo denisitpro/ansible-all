@@ -1,11 +1,16 @@
 ---
 # Immutable tag from menon-api 0.1.2 release.
-menon_version: "0.1.2-885b160"
+menon_version: "0.1.5"
+
+menon_mx_version: "{{ menon_version }}"
+menon_processor_version: "{{ menon_version }}"
+menon_api_version: "{{ menon_version }}"
 
 # Local Postgres in the same compose (rate-hub pattern).
 # Secret MENON_POSTGRES_PASSWORD in the mx-euc1 Infisical project (path /).
-menon_postgres_password: "{{ infisical_dict_users_secret_g1.menon_postgres_password | default('changeme') }}"
+menon_postgres_password: "{{ infisical_dict_users_secret_g1.menon_postgres_password }}"
 menon_postgres_port: 5432
 menon_database_url: "postgres://menon:{{ menon_postgres_password | urlencode }}@127.0.0.1:{{ menon_postgres_port }}/menon?sslmode=disable"
 
-# Code defaults (mx 2525, api 8080) are fine on this host for now.
+# logs level
+menon_log_level: debug

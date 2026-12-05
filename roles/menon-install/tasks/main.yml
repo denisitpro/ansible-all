@@ -1,17 +1,17 @@
 ---
 - ansible.builtin.import_tasks: 05-prefly.yml
   tags:
-    - menon-install
-    - menon-install-prefly
+    - menon
+    - menon-prefly
 
 - ansible.builtin.import_tasks: 10-configure.yml
   tags:
-    - menon-install
-    - menon-install-config
-    - menon-install-compose
+    - menon
+    - menon-config
+    - menon-compose
 
 - ansible.builtin.import_tasks: 15-launch.yml
   tags:
-    - menon-install
-    - menon-install-config
-    - menon-install-compose
+    - menon
+    - menon-config
+    - menon-compose
