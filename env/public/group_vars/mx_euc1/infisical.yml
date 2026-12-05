@@ -1,0 +1,7 @@
+---
+# New Infisical project for menon (mx-euc1). Owner pastes the project id.
+infisical_project_id: ""
+
+infisical_extend_g1:
+  - name: menon_postgres_password
+    secret_name: "MENON_POSTGRES_PASSWORD"
