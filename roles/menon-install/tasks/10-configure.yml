@@ -1,0 +1,7 @@
+---
+- name: copy env-file - menon
+  ansible.builtin.template:
+    src: "menon.remote.env.j2"
+    dest: "{{ menon_compose_path }}/menon.remote.env"
+    mode: "0600"
+  notify: recreate-docker menon-install

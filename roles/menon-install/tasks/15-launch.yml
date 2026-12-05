@@ -1,0 +1,14 @@
+---
+- name: copy compose-file - menon
+  ansible.builtin.template:
+    src: "docker-compose.menon.yml.j2"
+    dest: "{{ menon_compose_path }}/docker-compose.yml"
+    mode: "0600"
+  notify: recreate-docker menon-install
+
+- name: Ensure docker-compose is applied and containers are recreated if needed
+  community.docker.docker_compose_v2:
+    project_src: "{{ menon_compose_path }}"
+    state: present
+    recreate: auto
+    pull: always
