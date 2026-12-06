@@ -6,7 +6,7 @@ menon_mx_version: "0.1.9"
 menon_processor_version: "0.1.7"
 menon_api_version: "0.1.8"
 
-menon_web_version: "0.1.4-9675ecb"
+menon_web_version: "0.1.8"
 
 # Shared local Postgres (psql.yml, host network).
 # Secrets MENON_POSTGRES_PASSWORD and MENON_ADMIN_TOKEN in the mx-euc1 Infisical project (path /).
