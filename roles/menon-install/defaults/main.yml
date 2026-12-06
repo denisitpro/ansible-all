@@ -10,19 +10,6 @@ menon_gid: 1008
 menon_compose_path: "/opt/docker/menon"
 menon_base_path: "/opt/menon"
 
-# Local Postgres (one instance, one database), data in a host directory.
-# Connection string is set by the owner in menon_database_url.
-menon_postgres_enabled: true
-# postgres alpine image user
-menon_postgres_uid: 70
-menon_postgres_gid: 70
-menon_postgres_data_path: "{{ menon_base_path }}/postgres"
-menon_postgres_image: "postgres:18.4-alpine3.24"
-menon_postgres_user: "menon"
-menon_postgres_db: "menon"
-menon_postgres_port: 5432
-menon_postgres_password: "{{ vault_dict_users_secret_g2.menon_postgres.password | default('changeme') }}"
-
 # App overrides (only what differs from menon-api code defaults). Empty = omit from env file.
 # MENON_DATABASE_URL is required at runtime; set menon_database_url in group_vars.
 menon_database_url: ""

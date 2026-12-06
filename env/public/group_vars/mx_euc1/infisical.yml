@@ -1,9 +1,10 @@
 ---
-menon_mx_port: 25
-# New Infisical project for menon (mx-euc1). Owner pastes the project id.
+# Infisical project for menon (mx-euc1).
 infisical_project_id: "8d5fd91d-c4b6-4089-b5be-6910bb10a654"
 
 infisical_extend_g1:
+  - name: psql_postgres_password
+    secret_name: "PSQL_POSTGRES_PASSWORD"
   - name: menon_postgres_password
     secret_name: "MENON_POSTGRES_PASSWORD"
   - name: menon_admin_token

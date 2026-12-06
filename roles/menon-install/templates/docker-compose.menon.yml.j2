@@ -1,46 +1,21 @@
 ## {{ ansible_managed }} ##
 
-services:
-{% if menon_postgres_enabled %}
-  postgres:
-    image: {{ menon_postgres_image }}
-    container_name: menon-postgres
-    environment:
-      POSTGRES_USER: "{{ menon_postgres_user }}"
-      POSTGRES_PASSWORD: "{{ menon_postgres_password }}"
-      POSTGRES_DB: "{{ menon_postgres_db }}"
-    ports:
-      - "127.0.0.1:{{ menon_postgres_port }}:5432"
-    volumes:
-      - {{ menon_postgres_data_path }}:/var/lib/postgresql
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U {{ menon_postgres_user }} -d {{ menon_postgres_db }}"]
-      interval: 5s
-      timeout: 3s
-      retries: 10
-    restart: "{{ menon_restart | default('always') }}"
-    logging:
-      driver: json-file
-      options:
-        max-size: 100m
-        max-file: '2'
+networks:
+  menon:
+    driver: bridge
+    name: menon
 
-{% endif %}
+services:
   menon-mx:
     image: denisitpro/menon-mx:{{ menon_mx_version }}
     container_name: menon-mx
-    network_mode: host
-# todo think about not-root user launch
-    user: root
-    cap_add:
-      - NET_BIND_SERVICE
+    networks:
+      - menon
+    ports:
+      - "25:2525"
+    # user: root
     env_file:
       - menon.remote.env
-{% if menon_postgres_enabled %}
-    depends_on:
-      postgres:
-        condition: service_started
-{% endif %}
     restart: "{{ menon_restart | default('always') }}"
     logging:
       driver: json-file
@@ -54,11 +29,6 @@ services:
     network_mode: host
     env_file:
       - menon.remote.env
-{% if menon_postgres_enabled %}
-    depends_on:
-      postgres:
-        condition: service_started
-{% endif %}
     restart: "{{ menon_restart | default('always') }}"
     logging:
       driver: json-file
@@ -72,11 +42,6 @@ services:
     network_mode: host
     env_file:
       - menon.remote.env
-{% if menon_postgres_enabled %}
-    depends_on:
-      postgres:
-        condition: service_started
-{% endif %}
     restart: "{{ menon_restart | default('always') }}"
     logging:
       driver: json-file
