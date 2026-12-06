@@ -10,6 +10,13 @@ Default posture in this repo: **edit code only**. The model is a helper in the o
 - Silence, "looks done", "ready for review", habit from other personal repos, or global `git.md` rows for `~/git/personal/*` are **not** permission. Guessing is forbidden. When unsure, leave the change uncommitted and name the ready command in the report.
 - Do not ask "коммитить?" / "открыть PR?" / "влить?". The owner reviews the tree and decides.
 
+## No GitHub issues (overrides personal-repo issue-first)
+
+- **Do not create GitHub issues** in this repo (`gh issue create`, finding-as-issue, issue-first branch naming).
+- An issue is allowed only when the owner **explicitly ordered one in this task**, in plain words.
+- When a PR is ordered without an issue: branch `<short-kebab-desc>` (no issue number prefix), PR body has no `Closes #NN`.
+- Global `git.md` / `CLAUDE.md` 3 issue-first for `~/git/personal/*` does **not** apply here.
+
 ## Agent workflow (overrides the global worktree-isolation rule for this repo)
 
 - Agents work in the main working tree (`/Users/gamma/git/personal/ansible-all`) on the branch currently checked out — no `isolation: "worktree"`. The owner reviews changes in place.
