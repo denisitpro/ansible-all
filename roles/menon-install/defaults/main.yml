@@ -3,6 +3,7 @@ menon_version: "latest"
 menon_mx_version: "{{ menon_version }}"
 menon_processor_version: "{{ menon_version }}"
 menon_api_version: "{{ menon_version }}"
+menon_cleaner_version: "{{ menon_version }}"
 
 menon_uid: 1008
 menon_gid: 1008
@@ -27,6 +28,19 @@ menon_clickhouse_enabled: false
 menon_clickhouse_version: "26.8.56.12"
 # Empty = omit MENON_CLICKHOUSE_URL (mx does not dial CH).
 menon_clickhouse_url: ""
+
+# Optional x402 api overrides. Empty = omit from api env (code defaults apply).
+menon_x402_domain: ""
+menon_x402_tiers: ""
+# When true, menon-api is the x402 process: MENON_X402_DATABASE_URL only, not MENON_DATABASE_URL.
+menon_x402_api_enabled: false
+menon_x402_database_url: ""
+menon_x402_payto: ""
+
+# Optional mailbox cleaner (denisitpro/menon-cleaner). Off by default; own compose service.
+menon_cleaner_enabled: false
+# Empty = omit MENON_CLEANER_INTERVAL (one-shot then exit).
+menon_cleaner_interval: ""
 
 # Opportunistic STARTTLS (#195). When enabled, role generates self-signed PEMs if missing.
 menon_mx_tls_enabled: false
