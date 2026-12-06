@@ -9,6 +9,7 @@ menon_gid: 1008
 
 menon_compose_path: "/opt/docker/menon"
 menon_base_path: "/opt/menon"
+menon_tls_path: "{{ menon_base_path }}/tls"
 
 # App overrides (only what differs from menon-api code defaults). Empty = omit from env file.
 # MENON_DATABASE_URL is required at runtime; set menon_database_url in group_vars.
@@ -19,3 +20,16 @@ menon_api_port: ""
 
 # Optional read-only browser reader (denisitpro/menon-web). Off by default; turn on in group_vars.
 menon_web_enabled: false
+# menon_web_version / menon_web_port / menon_web_api_url — set in group_vars or compose | default()
+
+# Optional ClickHouse session analytics (#196). Off by default.
+menon_clickhouse_enabled: false
+menon_clickhouse_version: "26.8.56.12"
+# Empty = omit MENON_CLICKHOUSE_URL (mx does not dial CH).
+menon_clickhouse_url: ""
+
+# Opportunistic STARTTLS (#195). When enabled, role generates self-signed PEMs if missing.
+menon_mx_tls_enabled: false
+menon_mx_tls_cert: "{{ menon_tls_path }}/mx.crt"
+menon_mx_tls_key: "{{ menon_tls_path }}/mx.key"
+menon_mx_tls_cn: "{{ inventory_hostname }}"

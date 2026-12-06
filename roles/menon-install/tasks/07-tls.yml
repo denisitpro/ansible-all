@@ -1,0 +1,52 @@
+---
+# Opportunistic STARTTLS self-signed PEMs. Only imported when menon_mx_tls_enabled.
+# Distroless mx runs as menon_uid and must read the key (0644; 0600 failed on client-01).
+
+- name: create folder menon tls
+  ansible.builtin.file:
+    path: "{{ menon_tls_path }}"
+    state: directory
+    mode: '0755'
+    owner: "{{ menon_uid }}"
+    group: "{{ menon_gid }}"
+
+- name: generate menon-mx TLS private key if missing
+  community.crypto.openssl_privatekey:
+    path: "{{ menon_mx_tls_key }}"
+    owner: "{{ menon_uid }}"
+    group: "{{ menon_gid }}"
+    mode: "0644"
+    type: ECC
+    curve: secp256r1
+  when: menon_mx_tls_key | default('') | length > 0
+
+- name: create CSR for menon-mx self-signed cert
+  community.crypto.openssl_csr_pipe:
+    privatekey_path: "{{ menon_mx_tls_key }}"
+    common_name: "{{ menon_mx_tls_cn | default(inventory_hostname) }}"
+    subject_alt_name: "{{ menon_mx_tls_san | default(['DNS:' ~ inventory_hostname, 'DNS:localhost', 'IP:127.0.0.1']) }}"
+    key_usage:
+      - digitalSignature
+      - keyEncipherment
+    extended_key_usage:
+      - serverAuth
+  register: menon_mx_tls_csr
+  when:
+    - menon_mx_tls_cert | default('') | length > 0
+    - menon_mx_tls_key | default('') | length > 0
+
+- name: generate menon-mx self-signed certificate if missing
+  community.crypto.x509_certificate:
+    path: "{{ menon_mx_tls_cert }}"
+    csr_content: "{{ menon_mx_tls_csr.csr }}"
+    privatekey_path: "{{ menon_mx_tls_key }}"
+    provider: selfsigned
+    selfsigned_not_after: "+3650d"
+    owner: "{{ menon_uid }}"
+    group: "{{ menon_gid }}"
+    mode: "0644"
+  when:
+    - menon_mx_tls_cert | default('') | length > 0
+    - menon_mx_tls_key | default('') | length > 0
+    - menon_mx_tls_csr is defined
+    - menon_mx_tls_csr.csr is defined

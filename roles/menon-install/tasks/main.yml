@@ -4,6 +4,12 @@
     - menon
     - menon-prefly
 
+- ansible.builtin.import_tasks: 07-tls.yml
+  when: menon_mx_tls_enabled | default(false) | bool
+  tags:
+    - menon
+    - menon-tls
+
 - ansible.builtin.import_tasks: 10-configure.yml
   tags:
     - menon
