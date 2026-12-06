@@ -3,23 +3,22 @@
 #   ansible.builtin.debug:
 #     msg: "INFISICAL_CLIENT_ID: {{ lookup('ansible.builtin.env', infisical_client_id_var_name) }}"
 
-- name: Check if Infisical client ID is available
-  ansible.builtin.fail:
-    msg: "Infisical client ID environment variable is not set"
-  when: lookup('ansible.builtin.env', infisical_client_id_var_name) == ""
-
-- name: Check if Infisical client secret is available
-  ansible.builtin.fail:
-    msg: "Infisical client secret environment variable is not set"
-  when: lookup('ansible.builtin.env', infisical_client_secret_var_name) == ""
-
-- name: Set Infisical client ID from environment variable
+- name: Set gate425 Infisical identity from environment when unset
   ansible.builtin.set_fact:
-    infisical_client_id: "{{ lookup('env', infisical_client_id_var_name) }}"
+    infisical_gate425_identity: "{{ lookup('ansible.builtin.env', 'GATE425_INFISICAL_IDENTITY') }}"
+  when: (infisical_gate425_identity | default('') | trim) == ""
 
-- name: Set Infisical client secret from environment variable
+- name: Trim gate425 Infisical identity
   ansible.builtin.set_fact:
-    infisical_client_secret: "{{ lookup('env', infisical_client_secret_var_name) }}"
+    infisical_gate425_identity: "{{ infisical_gate425_identity | default('') | trim }}"
+
+- name: Fail when gate425 Infisical identity is missing
+  ansible.builtin.fail:
+    msg: >-
+      infisical_gate425_identity is empty and GATE425_INFISICAL_IDENTITY is unset.
+      Set either to the catalog display name of the imported Infisical machine identity.
+      The play does not hold the client secret.
+  when: infisical_gate425_identity == ""
 
 # - name: Print the Infisical client credentials (for debugging, optional)
 #   ansible.builtin.debug:
