@@ -1,0 +1,43 @@
+---
+# Image tags (menon-api workshop version-*.txt / Hub).
+menon_version: "0.1.5"
+
+menon_mx_version: "0.1.9"
+menon_processor_version: "0.1.7"
+menon_api_version: "0.1.8"
+menon_cleaner_version: "0.1.8"
+
+# Shared local Postgres (psql.yml, host network).
+# Secrets MENON_POSTGRES_PASSWORD and MENON_ADMIN_TOKEN: same Infisical refs as mx_euc1.
+menon_postgres_password: "{{ infisical_dict_users_secret_g1.menon_postgres_password }}"
+menon_admin_token: "{{ infisical_dict_users_secret_g1.menon_admin_token }}"
+menon_postgres_port: 5432
+# All services run with network_mode: host -> loopback is the host.
+menon_database_url: "postgres://menon:{{ menon_postgres_password | urlencode }}@127.0.0.1:{{ menon_postgres_port }}/menon?sslmode=disable"
+
+# menon-mx binds 25 directly (CAP_NET_BIND_SERVICE in compose, distroless/non-root).
+menon_mx_port: 25
+
+# logs level
+menon_log_level: debug
+
+# Landing out of scope for the agent pilot.
+menon_web_enabled: false
+
+# ClickHouse session analytics (optional; mx dials only when URL set).
+menon_clickhouse_enabled: true
+menon_clickhouse_version: "26.8.56.12"
+menon_clickhouse_url: "http://127.0.0.1:8123/menon"
+
+# Opportunistic STARTTLS — role generates self-signed PEMs under menon_tls_path if missing.
+menon_mx_tls_enabled: true
+
+# x402 agent pilot. api process opens the x402 database only (same Postgres as mx).
+menon_x402_api_enabled: true
+menon_x402_domain: "acu-lux.top"
+menon_x402_tiers: "1h"
+menon_x402_payto: "{{ infisical_dict_users_secret_g1.menon_x402_payto }}"
+
+# Cleaner as its own compose service (default off in role).
+menon_cleaner_enabled: true
+menon_cleaner_interval: "10m"
