@@ -6,9 +6,11 @@
     "*.yaml": "ansible",
     "*.yaml.j2": "ansible",
     "*.yml.j2": "ansible",
+    "*.env.j2": "ansible",
   },
   "yaml.schemaStore.enable": false,
-  "ansible.python.interpreterPath": "python3",
+  "ansible.python.interpreterPath": "/opt/homebrew/Cellar/ansible/15.0.0/libexec/bin/python",
   "ansible.validation.lint.enabled": true,
   "ansible.validation.lint.path": "ansible-lint",
+  "python-envs.defaultEnvManager": "ms-python.python:system",
 }
