@@ -42,3 +42,18 @@ services:
       options:
         max-size: 100m
         max-file: '2'
+
+{% if menon_web_enabled | bool %}
+  menon-web:
+    image: denisitpro/menon-web:{{ menon_web_version | default('latest') }}
+    container_name: menon-web
+    network_mode: host
+    environment:
+      PORT: "{{ menon_web_port | default(8081) }}"
+    restart: "{{ menon_restart | default('always') }}"
+    logging:
+      driver: json-file
+      options:
+        max-size: 100m
+        max-file: '2'
+{% endif %}

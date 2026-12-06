@@ -16,3 +16,6 @@ menon_database_url: ""
 # Optional port overrides (code defaults: mx 2525, api 8080).
 menon_mx_port: ""
 menon_api_port: ""
+
+# Optional read-only browser reader (denisitpro/menon-web). Off by default; turn on in group_vars.
+menon_web_enabled: false
