@@ -1,21 +1,15 @@
 ## {{ ansible_managed }} ##
 
-networks:
-  menon:
-    driver: bridge
-    name: menon
-
 services:
   menon-mx:
     image: denisitpro/menon-mx:{{ menon_mx_version }}
     container_name: menon-mx
-    networks:
-      - menon
-    ports:
-      - "25:2525"
+    network_mode: host
     # user: root
+    cap_add:
+      - NET_BIND_SERVICE    
     env_file:
-      - menon.remote.env
+      - menon-mx.remote.env
     restart: "{{ menon_restart | default('always') }}"
     logging:
       driver: json-file
@@ -28,7 +22,7 @@ services:
     container_name: menon-processor
     network_mode: host
     env_file:
-      - menon.remote.env
+      - menon-processor.remote.env
     restart: "{{ menon_restart | default('always') }}"
     logging:
       driver: json-file
@@ -41,7 +35,7 @@ services:
     container_name: menon-api
     network_mode: host
     env_file:
-      - menon.remote.env
+      - menon-api.remote.env
     restart: "{{ menon_restart | default('always') }}"
     logging:
       driver: json-file

@@ -2,16 +2,20 @@
 # Immutable tag from menon-api 0.1.2 release.
 menon_version: "0.1.5"
 
-menon_mx_version: "{{ menon_version }}"
-menon_processor_version: "{{ menon_version }}"
-menon_api_version: "{{ menon_version }}"
+menon_mx_version: "0.1.7"
+menon_processor_version: "0.1.7"
+menon_api_version: "0.1.7"
 
 # Shared local Postgres (psql.yml, host network).
 # Secrets MENON_POSTGRES_PASSWORD and MENON_ADMIN_TOKEN in the mx-euc1 Infisical project (path /).
 menon_postgres_password: "{{ infisical_dict_users_secret_g1.menon_postgres_password }}"
 menon_admin_token: "{{ infisical_dict_users_secret_g1.menon_admin_token }}"
 menon_postgres_port: 5432
+# All three services run with network_mode: host -> loopback is the host.
 menon_database_url: "postgres://menon:{{ menon_postgres_password | urlencode }}@127.0.0.1:{{ menon_postgres_port }}/menon?sslmode=disable"
+
+# menon-mx binds 25 directly (CAP_NET_BIND_SERVICE in compose, distroless/non-root).
+menon_mx_port: 25
 
 # logs level
 menon_log_level: debug

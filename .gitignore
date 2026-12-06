@@ -11,3 +11,6 @@ vault.secret
 !.vscode/extensions.json
 !.vscode/tasks.json
 .claude/worktrees/
+
+# trae
+.cache

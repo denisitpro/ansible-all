@@ -1,7 +1,21 @@
 ---
-- name: copy env-file - menon
+- name: copy env-file - menon-mx
   ansible.builtin.template:
-    src: "menon.remote.env.j2"
-    dest: "{{ menon_compose_path }}/menon.remote.env"
+    src: "menon-mx.remote.env.j2"
+    dest: "{{ menon_compose_path }}/menon-mx.remote.env"
+    mode: "0600"
+  notify: recreate-docker menon-install
+
+- name: copy env-file - menon-processor
+  ansible.builtin.template:
+    src: "menon-processor.remote.env.j2"
+    dest: "{{ menon_compose_path }}/menon-processor.remote.env"
+    mode: "0600"
+  notify: recreate-docker menon-install
+
+- name: copy env-file - menon-api
+  ansible.builtin.template:
+    src: "menon-api.remote.env.j2"
+    dest: "{{ menon_compose_path }}/menon-api.remote.env"
     mode: "0600"
   notify: recreate-docker menon-install
