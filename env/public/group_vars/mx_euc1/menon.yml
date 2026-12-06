@@ -6,7 +6,7 @@ menon_mx_version: "{{ menon_version }}"
 menon_processor_version: "{{ menon_version }}"
 menon_api_version: "{{ menon_version }}"
 
-# Local Postgres in the same compose (rate-hub pattern).
+# Shared local Postgres (psql.yml, host network).
 # Secrets MENON_POSTGRES_PASSWORD and MENON_ADMIN_TOKEN in the mx-euc1 Infisical project (path /).
 menon_postgres_password: "{{ infisical_dict_users_secret_g1.menon_postgres_password }}"
 menon_admin_token: "{{ infisical_dict_users_secret_g1.menon_admin_token }}"
