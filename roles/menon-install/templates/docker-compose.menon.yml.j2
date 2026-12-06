@@ -50,6 +50,7 @@ services:
     network_mode: host
     environment:
       PORT: "{{ menon_web_port | default(8081) }}"
+      MENON_API_URL: "{{ menon_web_api_url | default('http://127.0.0.1:8080') }}"
     restart: "{{ menon_restart | default('always') }}"
     logging:
       driver: json-file

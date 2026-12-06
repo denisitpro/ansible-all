@@ -4,9 +4,9 @@
   "files.associations": {
     "*.yml": "ansible",
     "*.yaml": "ansible",
-    "*.yaml.j2": "ansible",
-    "*.yml.j2": "ansible",
-    "*.env.j2": "ansible",
+    "*.yaml.j2": "jinja",
+    "*.yml.j2": "jinja",
+    "*.env.j2": "jinja",
   },
   "yaml.schemaStore.enable": false,
   "ansible.python.interpreterPath": "/opt/homebrew/Cellar/ansible/15.0.0/libexec/bin/python",
