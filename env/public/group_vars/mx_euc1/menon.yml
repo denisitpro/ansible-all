@@ -6,6 +6,8 @@ menon_mx_version: "0.1.7"
 menon_processor_version: "0.1.7"
 menon_api_version: "0.1.7"
 
+menon_web_version: "0.1.1"
+
 # Shared local Postgres (psql.yml, host network).
 # Secrets MENON_POSTGRES_PASSWORD and MENON_ADMIN_TOKEN in the mx-euc1 Infisical project (path /).
 menon_postgres_password: "{{ infisical_dict_users_secret_g1.menon_postgres_password }}"
@@ -19,3 +21,6 @@ menon_mx_port: 25
 
 # logs level
 menon_log_level: debug
+
+# menon-web (read-only browser reader).
+menon_web_enabled: true

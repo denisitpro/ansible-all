@@ -8,10 +8,8 @@
   tags:
     - menon
     - menon-config
-    - menon-compose
 
 - ansible.builtin.import_tasks: 15-launch.yml
   tags:
     - menon
-    - menon-config
     - menon-compose
