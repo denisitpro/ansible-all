@@ -54,9 +54,27 @@ menon_x402_database_url: ""
 menon_x402_payto: ""
 
 # Optional mailbox cleaner (denisitpro/menon-cleaner). Off by default; own compose service.
+# Off when menon_store_enabled: store runs the cleaner loop.
 menon_cleaner_enabled: false
 # Empty = omit MENON_CLEANER_INTERVAL (one-shot then exit).
 menon_cleaner_interval: ""
+
+# New flow: Valkey + menon-store. store owns Postgres, the queue drain, and the cleaner.
+# api proxies to store (MENON_STORE_URL) and does not open a database.
+# mx uses MENON_REDIS_URL and does not open a database.
+# Postgres stays external: this flag does not start a database.
+menon_store_enabled: false
+menon_store_version: "{{ menon_api_version }}"
+menon_valkey_image: "valkey/valkey:9.1.3-alpine"
+menon_redis_url: "127.0.0.1:6379"
+menon_store_listen: "127.0.0.1:8082"
+menon_store_url: "http://127.0.0.1:8082"
+# Empty = omit. Code default is off.
+menon_x402_mx_hostname: ""
+menon_under_attack: false
+menon_maintenance_from: ""
+menon_maintenance_until: ""
+menon_attachment_dir: ""
 
 # Opportunistic STARTTLS (#195). When enabled, role generates self-signed PEMs if missing.
 menon_mx_tls_enabled: false
