@@ -1,0 +1,23 @@
+---
+- name: create docker folder
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    mode: '0775'
+    owner: root
+    group: root
+  with_items:
+    - "/opt/docker"
+    - "{{ valkey_compose_path }}"
+
+- name: Create folder valkey-data
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    mode: '0755'
+    owner: "{{ valkey_user_uid }}"
+    group: "{{ valkey_user_gid }}"
+  with_items:
+    - "{{ valkey_base_path }}"
+    - "{{ valkey_data_path }}"
+    - "{{ valkey_conf_path }}"

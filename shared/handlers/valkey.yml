@@ -1,0 +1,12 @@
+---
+- name: recreate-docker valkey
+  community.docker.docker_compose_v2:
+    project_src: "{{ valkey_compose_path }}"
+    state: present
+    recreate: always
+    pull: always
+
+- name: restart valkey
+  community.docker.docker_compose_v2:
+    project_src: "{{ valkey_compose_path }}"
+    state: restarted

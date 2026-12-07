@@ -1,0 +1,18 @@
+---
+# Build SAN for IPv4-only, IPv6-only, and dual-stack.
+# Skip when group_vars (or caller) already set ssl_subject_alt_name.
+
+- name: Build ssl_subject_alt_name from ansible_facts
+  when: ssl_subject_alt_name is not defined
+  ansible.builtin.set_fact:
+    ssl_subject_alt_name: "{{ _ssl_san_candidates | reject('equalto', '') | unique | list }}"
+  vars:
+    _ssl_v4: "{{ (ansible_facts['default_ipv4'] | default({}))['address'] | default('') }}"
+    _ssl_v6: "{{ (ansible_facts['default_ipv6'] | default({}))['address'] | default('') }}"
+    _ssl_san_candidates:
+      - "IP:127.0.0.1"
+      - "IP:::1"
+      - "DNS:{{ ansible_facts['fqdn'] | default(inventory_hostname) }}"
+      - "DNS:{{ ansible_facts['hostname'] | default(inventory_hostname) }}"
+      - "{{ ('IP:' ~ _ssl_v4) if _ssl_v4 | length > 0 else '' }}"
+      - "{{ ('IP:' ~ _ssl_v6) if _ssl_v6 | length > 0 else '' }}"

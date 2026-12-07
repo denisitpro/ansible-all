@@ -1,0 +1,6 @@
+---
+# roles/valkey-docker-install for mx_agents_euc1
+valkey_version: "9.2.1-alpine3.24"
+valkey_image: "valkey/valkey"
+# Host network. Loopback only; menon MENON_REDIS_URL → 127.0.0.1:6379
+valkey_bind_addr: "127.0.0.1 ::1"

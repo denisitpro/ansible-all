@@ -1,0 +1,28 @@
+---
+# - name: Valkey sysctl settings
+#   ansible.posix.sysctl:
+#     name: "vm.overcommit_memory"
+#     value: '1'
+#     state: present
+#     sysctl_set: true
+#     reload: true
+
+- name: Copy valkey config
+  ansible.builtin.template:
+    src: "{{ valkey_conf_name }}.j2"
+    dest: "{{ valkey_conf_path }}/valkey.conf"
+    owner: "{{ valkey_user_uid }}"
+    group: "{{ valkey_user_gid }}"
+    mode: 0644
+
+- name: Copy compose-file - valkey
+  ansible.builtin.template:
+    src: "docker-compose.valkey.yml.j2"
+    dest: "{{ valkey_compose_path }}/docker-compose.yml"
+    mode: 0600
+  notify: recreate-docker valkey
+
+- name: ensure valkey is running
+  community.docker.docker_compose_v2:
+    project_src: "{{ valkey_compose_path }}"
+    state: present

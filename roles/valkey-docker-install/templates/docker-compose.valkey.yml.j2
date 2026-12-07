@@ -1,0 +1,29 @@
+# {{ ansible_managed }}
+
+services:
+  valkey:
+    image: {{ valkey_image }}:{{ valkey_version }}
+    container_name: {{ valkey_container_name }}
+    hostname: {{ valkey_container_name }}
+# work only bridge
+#    sysctls:
+#      net.core.somaxconn : 65535
+    network_mode: host
+    volumes:
+      - {{ valkey_base_path }}:{{ valkey_base_path }}
+    command: {{ valkey_server_binary }} {{ valkey_conf_path }}/valkey.conf
+    restart: {{ valkey_restart | default('always') }}
+    logging:
+{% if vector is defined %}
+      driver: fluentd
+      options:
+        fluentd-address: {{vector_server_fluent_address}}:{{ vector_server_fluent_port | default('24224') }}
+        tag:  {{ valkey_docker_container_name | default('valkey') }}
+        fluentd-async: "{{ fluent_async | default('true') }}"
+        fluentd-buffer-limit: "{{ fluendt_buffer_limit | default('200000') }}"
+{% else %}
+      driver: json-file
+      options:
+        max-size: 100m
+        max-file: '2'
+{% endif %}

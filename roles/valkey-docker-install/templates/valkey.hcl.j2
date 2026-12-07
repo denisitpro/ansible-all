@@ -1,0 +1,17 @@
+enable_local_script_checks = true
+service {
+  name = "{{ valkey_consul_service_name | default('valkey') }}"
+  tags = ["valkey", "redis", "{{ stand_type }}"]
+  address = "{{ valkey_service_bind_addr }}"
+  port = {{ valkey_port }}
+{% if consul_agent_disabled is not defined %}
+  token = "{{ valkey_consul_token }}"
+{% endif %}
+  check = {
+    id = "healthcheck valkey service"
+    name = "valkey healthcheck"
+    tcp = "{{ valkey_service_bind_addr }}:{{ valkey_port }}"
+    interval =  "30s"
+    timeout =  "2s"
+  }
+}

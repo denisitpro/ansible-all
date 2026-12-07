@@ -29,6 +29,10 @@ menon_clickhouse_url: "http://127.0.0.1:8123/menon"
 # Opportunistic STARTTLS — role generates self-signed PEMs under menon_tls_path if missing.
 menon_mx_tls_enabled: true
 
+# External Valkey: roles/valkey-docker-install (see valkey.yml). No menon-valkey sidecar.
+menon_valkey_enabled: false
+menon_redis_url: "127.0.0.1:6379"
+
 # x402. store opens the external database. api proxies. mx talks to Valkey.
 menon_x402_api_enabled: true
 menon_x402_domain: "x402.ai-get.top"

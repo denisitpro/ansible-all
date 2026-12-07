@@ -1,0 +1,20 @@
+---
+- ansible.builtin.import_tasks: 05-prefly.yml
+  tags:
+    - valkey
+    - valkey-prefly
+
+- ansible.builtin.import_tasks: 10-configure.yml
+  tags:
+    - valkey
+    - valkey-config
+
+# - ansible.builtin.import_tasks: 50-consul-reg.yml
+#   when: consul_monitoring_disable is not defined
+#   tags:
+#     - consul
+#     - valkey
+#     - consul-reg
+
+- ansible.builtin.import_tasks: 90-restart.yml
+  tags: ['never', 'valkey-restart']

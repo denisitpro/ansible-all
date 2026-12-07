@@ -2,7 +2,7 @@
 # (role defaults: ecc / secp384r1).
 nginx_logs_disabled: true
 
-angie_version: 1.12.5
+angie_version: 1.12.6
 
 upstream_multi:
   upstream:
