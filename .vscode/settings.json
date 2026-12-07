@@ -15,7 +15,7 @@
     "**/compose*.yaml.j2": "jinja-yaml",
     "*docker*compose*.yml.j2": "jinja-yaml",
     "*docker*compose*.yaml.j2": "jinja-yaml",
-    "hosts": "ansible"
+    "hosts": "shell"
   },
 
   "yaml.schemaStore.enable": false,

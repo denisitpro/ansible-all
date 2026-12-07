@@ -10,9 +10,8 @@ moon.sky-1.org
 [msk1_api_01]
 msk1-api-01.beta-82.win
 
-[mx_euc1]
-# psc-01.gamma9.org
-hel1-c3-infra-client-01.gamma9.org
+[mx_users_euc1]
+mx-users-01.beta-82.win
 
 [mx_agents_euc1]
 mx-agents-01.beta-82.win
