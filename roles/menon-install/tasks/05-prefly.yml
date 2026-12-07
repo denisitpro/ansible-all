@@ -19,3 +19,12 @@
     group: "{{ menon_gid }}"
   with_items:
     - "{{ menon_base_path }}"
+
+- name: create folder menon postgres data
+  ansible.builtin.file:
+    path: "{{ menon_postgres_data_path }}"
+    state: directory
+    mode: '0700'
+    owner: "{{ menon_postgres_uid }}"
+    group: "{{ menon_postgres_gid }}"
+  when: menon_postgres_enabled | bool
