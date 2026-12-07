@@ -1,0 +1,60 @@
+---
+# Opportunistic STARTTLS self-signed PEMs via openssl CLI (no community.crypto).
+# Only imported when menon_mx_tls_enabled. Toggle vs 07-tls.yml in main.yml.
+# Distroless mx runs as menon_uid and must read the key (0644; 0600 failed on client-01).
+#
+# ECDSA P-384 (secp384r1). Existing key/cert are not rotated — delete both to re-issue.
+# Sibling pattern: roles/lux-l7/tasks/07-selfsigned.yml.
+
+- name: create folder menon tls
+  ansible.builtin.file:
+    path: "{{ menon_tls_path }}"
+    state: directory
+    mode: '0755'
+    owner: "{{ menon_uid }}"
+    group: "{{ menon_gid }}"
+
+- name: generate menon-mx TLS private key if missing (openssl)
+  ansible.builtin.command:
+    cmd: >-
+      openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:secp384r1
+      -out {{ menon_mx_tls_key }}
+    creates: "{{ menon_mx_tls_key }}"
+  when: menon_mx_tls_key | default('') | length > 0
+
+- name: generate menon-mx self-signed certificate if missing (openssl)
+  ansible.builtin.command:
+    cmd: >-
+      openssl req -x509 -nodes -days 3650
+      -key {{ menon_mx_tls_key }}
+      -subj "/CN={{ menon_mx_tls_cn | default(inventory_hostname) }}"
+      -addext "subjectAltName={{ menon_mx_tls_san_joined }}"
+      -addext "keyUsage=digitalSignature,keyEncipherment"
+      -addext "extendedKeyUsage=serverAuth"
+      -out {{ menon_mx_tls_cert }}
+    creates: "{{ menon_mx_tls_cert }}"
+  vars:
+    menon_mx_tls_san_joined: >-
+      {{
+        (menon_mx_tls_san | default([
+          'DNS:' ~ inventory_hostname,
+          'DNS:localhost',
+          'IP:127.0.0.1'
+        ])) | join(',')
+      }}
+  when:
+    - menon_mx_tls_cert | default('') | length > 0
+    - menon_mx_tls_key | default('') | length > 0
+
+- name: set menon-mx TLS PEM ownership and mode
+  ansible.builtin.file:
+    path: "{{ item }}"
+    owner: "{{ menon_uid }}"
+    group: "{{ menon_gid }}"
+    mode: "0644"
+  loop:
+    - "{{ menon_mx_tls_key }}"
+    - "{{ menon_mx_tls_cert }}"
+  when:
+    - menon_mx_tls_cert | default('') | length > 0
+    - menon_mx_tls_key | default('') | length > 0
