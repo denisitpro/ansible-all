@@ -10,6 +10,9 @@
     owner: "{{ menon_uid }}"
     group: "{{ menon_gid }}"
 
+# ECDSA P-256 (secp256r1) is out of NSA CNSA and Chrome will warn on CA keys
+# using it from 2027-03-15; use P-384. Existing key files are not rotated —
+# delete menon_mx_tls_key + menon_mx_tls_cert on the host to re-issue.
 - name: generate menon-mx TLS private key if missing
   community.crypto.openssl_privatekey:
     path: "{{ menon_mx_tls_key }}"
@@ -17,7 +20,8 @@
     group: "{{ menon_gid }}"
     mode: "0644"
     type: ECC
-    curve: secp256r1
+    # curve: secp256r1
+    curve: secp384r1
   when: menon_mx_tls_key | default('') | length > 0
 
 - name: create CSR for menon-mx self-signed cert
