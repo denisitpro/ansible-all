@@ -2,10 +2,10 @@
 # Image tags (menon-api workshop version-*.txt / Hub).
 menon_version: "0.1.5"
 
-menon_mx_version: "0.1.9"
-menon_processor_version: "0.1.7"
-menon_api_version: "0.1.8"
-menon_cleaner_version: "0.1.8"
+menon_mx_version: "0.1.10"
+menon_processor_version: "0.1.8"
+menon_api_version: "0.1.9"
+menon_cleaner_version: "0.1.0"
 
 # Shared local Postgres (psql.yml, host network).
 # Secrets MENON_POSTGRES_PASSWORD and MENON_ADMIN_TOKEN: same Infisical refs as mx_euc1.
