@@ -26,11 +26,16 @@ services:
         max-file: '2'
 
 {% endif %}
-{% if menon_store_enabled | default(false) | bool %}
   valkey:
     image: {{ menon_valkey_image }}
     container_name: menon-valkey
     network_mode: host
+    command:
+      - valkey-server
+      - --maxmemory
+      - "{{ menon_valkey_maxmemory }}"
+      - --maxmemory-policy
+      - noeviction
     restart: "{{ menon_restart | default('always') }}"
     logging:
       driver: json-file
@@ -51,7 +56,6 @@ services:
         max-size: 100m
         max-file: '2'
 
-{% endif %}
   menon-mx:
     image: denisitpro/menon-mx:{{ menon_mx_version }}
     container_name: menon-mx
@@ -77,26 +81,6 @@ services:
         max-size: 100m
         max-file: '2'
 
-{% if not (menon_store_enabled | default(false) | bool) %}
-  menon-processor:
-    image: denisitpro/menon-processor:{{ menon_processor_version }}
-    container_name: menon-processor
-    network_mode: host
-    env_file:
-      - menon-processor.remote.env
-{% if menon_postgres_enabled | default(false) | bool %}
-    depends_on:
-      postgres:
-        condition: service_started
-{% endif %}
-    restart: "{{ menon_restart | default('always') }}"
-    logging:
-      driver: json-file
-      options:
-        max-size: 100m
-        max-file: '2'
-
-{% endif %}
   menon-api:
     image: denisitpro/menon-api:{{ menon_api_version }}
     container_name: menon-api
@@ -140,26 +124,6 @@ services:
       nofile:
         soft: 262144
         hard: 262144
-    restart: "{{ menon_restart | default('always') }}"
-    logging:
-      driver: json-file
-      options:
-        max-size: 100m
-        max-file: '2'
-{% endif %}
-
-{% if menon_cleaner_enabled | bool and not (menon_store_enabled | default(false) | bool) %}
-  menon-cleaner:
-    image: denisitpro/menon-cleaner:{{ menon_cleaner_version }}
-    container_name: menon-cleaner
-    network_mode: host
-    env_file:
-      - menon-cleaner.remote.env
-{% if menon_postgres_enabled | default(false) | bool %}
-    depends_on:
-      postgres:
-        condition: service_started
-{% endif %}
     restart: "{{ menon_restart | default('always') }}"
     logging:
       driver: json-file

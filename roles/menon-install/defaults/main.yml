@@ -1,8 +1,11 @@
 ---
 menon_version: "latest"
 menon_mx_version: "{{ menon_version }}"
-menon_processor_version: "{{ menon_version }}"
 menon_api_version: "{{ menon_version }}"
+# store image tracks api tags until a separate version-store.txt exists upstream.
+menon_store_version: "{{ menon_api_version }}"
+# Kept for group_vars that still pin them; compose no longer starts these services.
+menon_processor_version: "{{ menon_version }}"
 menon_cleaner_version: "{{ menon_version }}"
 
 menon_uid: 1008
@@ -26,8 +29,8 @@ menon_postgres_db: "menon"
 menon_postgres_port: 5432
 menon_postgres_password: "{{ vault_dict_users_secret_g2.menon_postgres.password | default('changeme') }}"
 
-# App overrides (only what differs from menon-api code defaults). Empty = omit from env file.
-# MENON_DATABASE_URL is required at runtime; set menon_database_url in group_vars.
+# DSN for store only (mx/api do not open Postgres).
+# Mail: menon_database_url. x402: menon_x402_database_url (see menon_x402_api_enabled).
 menon_database_url: ""
 # Optional port overrides (code defaults: mx 2525, api 8080).
 menon_mx_port: ""
@@ -43,38 +46,38 @@ menon_clickhouse_version: "26.8.57.3"
 # Empty = omit MENON_CLICKHOUSE_URL (mx does not dial CH).
 menon_clickhouse_url: ""
 
-# Optional x402 api overrides. Empty = omit from api env (code defaults apply).
+# Optional x402 overrides. Empty = omit from store env (code defaults apply).
 menon_x402_domain: ""
 menon_x402_tiers: ""
-# When true, menon-api is the x402 process: MENON_X402_DATABASE_URL only, not MENON_DATABASE_URL.
+# When true, store opens MENON_X402_DATABASE_URL only (not MENON_DATABASE_URL).
 menon_x402_api_enabled: false
 # Empty = fall back to menon_database_url (same local or external DB as mail).
 # Set explicitly for a separate external x402 DSN.
 menon_x402_database_url: ""
 menon_x402_payto: ""
-
-# Optional mailbox cleaner (denisitpro/menon-cleaner). Off by default; own compose service.
-# Off when menon_store_enabled: store runs the cleaner loop.
-menon_cleaner_enabled: false
-# Empty = omit MENON_CLEANER_INTERVAL (one-shot then exit).
-menon_cleaner_interval: ""
-
-# New flow: Valkey + menon-store. store owns Postgres, the queue drain, and the cleaner.
-# api proxies to store (MENON_STORE_URL) and does not open a database.
-# mx uses MENON_REDIS_URL and does not open a database.
-# Postgres stays external: this flag does not start a database.
-menon_store_enabled: false
-menon_store_version: "{{ menon_api_version }}"
-menon_valkey_image: "valkey/valkey:9.1.3-alpine"
-menon_redis_url: "127.0.0.1:6379"
-menon_store_listen: "127.0.0.1:8082"
-menon_store_url: "http://127.0.0.1:8082"
 # Empty = omit. Code default is off.
 menon_x402_mx_hostname: ""
+
+# Pipeline (#258): Valkey + menon-store + mx(REDIS) + api(STORE proxy).
+# store owns the DSN, migrations, queue drain, and cleaner loop.
+# mx never opens Postgres. api never opens Postgres.
+# Postgres stays external unless menon_postgres_enabled.
+# One Valkey per deployment (mail and x402 do not share).
+menon_valkey_image: "valkey/valkey:9.1.3-alpine"
+menon_redis_url: "127.0.0.1:6379"
+# decisions.md: noeviction + explicit maxmemory.
+menon_valkey_maxmemory: "256mb"
+menon_store_listen: "127.0.0.1:8082"
+menon_store_url: "http://127.0.0.1:8082"
+# Empty = omit MENON_CLEANER_INTERVAL on store (one-shot then exit). Prefer e.g. 10m.
+menon_cleaner_interval: ""
 menon_under_attack: false
 menon_maintenance_from: ""
 menon_maintenance_until: ""
 menon_attachment_dir: ""
+# Optional accept-queue caps for mx (0 / empty = omit, code default off).
+menon_redis_queue_max_count: ""
+menon_redis_queue_max_bytes: ""
 
 # Opportunistic STARTTLS (#195). When enabled, role generates self-signed PEMs if missing.
 menon_mx_tls_enabled: false
