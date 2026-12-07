@@ -105,7 +105,7 @@ services:
 
 {% if menon_clickhouse_enabled | bool %}
   clickhouse:
-    image: clickhouse/clickhouse-server:{{ menon_clickhouse_version | default('26.8.56.12') }}
+    image: clickhouse/clickhouse-server:{{ menon_clickhouse_version | default('26.8.57.3') }}
     container_name: menon-clickhouse
     network_mode: host
     ulimits:
