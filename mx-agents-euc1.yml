@@ -2,8 +2,7 @@
 - hosts: mx_agents_euc1
   become: true
   roles:
-    - infisical-get-secrets-direct-g1
-    - 0010-common-v5
-    - docker-install
-    - psql-compose-install
+    # - infisical-get-secrets-direct-g1
+    # - 0010-common-v5
+    # - docker-install
     - menon-install
