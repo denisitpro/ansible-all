@@ -58,19 +58,12 @@ menon_x402_payto: ""
 # Empty = omit. Code default is off.
 menon_x402_mx_hostname: ""
 
-# Pipeline (#258): Valkey + menon-store + mx(REDIS) + api(STORE proxy).
+# Pipeline (#258): external Valkey (roles/valkey-docker-install) + menon-store + mx(REDIS) + api(STORE proxy).
 # store owns the DSN, migrations, queue drain, and cleaner loop.
 # mx never opens Postgres. api never opens Postgres.
 # Postgres stays external unless menon_postgres_enabled.
-# One Valkey per deployment (mail and x402 do not share).
-# false = external Valkey (e.g. roles/valkey-docker-install); compose skips menon-valkey.
-menon_valkey_enabled: true
-menon_valkey_image: "valkey/valkey:9.1.3-alpine"
+# Valkey is not started by this role — deploy roles/valkey-docker-install (or equivalent).
 menon_redis_url: "127.0.0.1:6379"
-# Host-network Valkey: bind loopback only (IPv4 + IPv6). Override in group_vars if needed.
-menon_valkey_bind: "127.0.0.1 ::1"
-# decisions.md: noeviction + explicit maxmemory.
-menon_valkey_maxmemory: "256mb"
 menon_store_listen: "127.0.0.1:8082"
 menon_store_url: "http://127.0.0.1:8082"
 # Empty = omit MENON_CLEANER_INTERVAL on store (one-shot then exit). Prefer e.g. 10m.

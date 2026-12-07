@@ -26,27 +26,6 @@ services:
         max-file: '2'
 
 {% endif %}
-{% if menon_valkey_enabled | default(true) | bool %}
-  valkey:
-    image: {{ menon_valkey_image }}
-    container_name: menon-valkey
-    network_mode: host
-    command:
-      - valkey-server
-      - --bind
-      - "{{ menon_valkey_bind }}"
-      - --maxmemory
-      - "{{ menon_valkey_maxmemory }}"
-      - --maxmemory-policy
-      - noeviction
-    restart: "{{ menon_restart | default('always') }}"
-    logging:
-      driver: json-file
-      options:
-        max-size: 100m
-        max-file: '2'
-
-{% endif %}
   menon-store:
     image: denisitpro/menon-store:{{ menon_store_version }}
     container_name: menon-store
