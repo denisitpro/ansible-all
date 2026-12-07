@@ -1,6 +1,6 @@
 ---
 redis_image: "redis"
-redis_version: "8.0.5-alpine"
+redis_version: "8.10.3-alpine"
 
 redis_compose_path: "/opt/docker/redis"
 

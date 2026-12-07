@@ -6,20 +6,11 @@
     mode: "0600"
   notify: recreate-docker menon-install
 
-- name: copy env-file - menon-processor
-  ansible.builtin.template:
-    src: "menon-processor.remote.env.j2"
-    dest: "{{ menon_compose_path }}/menon-processor.remote.env"
-    mode: "0600"
-  when: not (menon_store_enabled | default(false) | bool)
-  notify: recreate-docker menon-install
-
 - name: copy env-file - menon-store
   ansible.builtin.template:
     src: "menon-store.remote.env.j2"
     dest: "{{ menon_compose_path }}/menon-store.remote.env"
     mode: "0600"
-  when: menon_store_enabled | default(false) | bool
   notify: recreate-docker menon-install
 
 - name: copy env-file - menon-api
@@ -27,12 +18,4 @@
     src: "menon-api.remote.env.j2"
     dest: "{{ menon_compose_path }}/menon-api.remote.env"
     mode: "0600"
-  notify: recreate-docker menon-install
-
-- name: copy env-file - menon-cleaner
-  ansible.builtin.template:
-    src: "menon-cleaner.remote.env.j2"
-    dest: "{{ menon_compose_path }}/menon-cleaner.remote.env"
-    mode: "0600"
-  when: menon_cleaner_enabled | bool and not (menon_store_enabled | default(false) | bool)
   notify: recreate-docker menon-install
