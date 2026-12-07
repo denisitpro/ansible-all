@@ -1,5 +1,5 @@
 ---
-# Image tags (menon-api workshop version-*.txt / Hub).
+# Version numbers from menon-api main version-*.txt and menon-web tag 0.1.10.
 menon_version: "0.1.5"
 
 menon_mx_version: "0.1.10"
