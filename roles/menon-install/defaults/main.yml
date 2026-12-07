@@ -39,7 +39,7 @@ menon_web_enabled: false
 
 # Optional ClickHouse session analytics (#196). Off by default.
 menon_clickhouse_enabled: false
-menon_clickhouse_version: "26.8.56.12"
+menon_clickhouse_version: "26.8.57.3"
 # Empty = omit MENON_CLICKHOUSE_URL (mx does not dial CH).
 menon_clickhouse_url: ""
 
