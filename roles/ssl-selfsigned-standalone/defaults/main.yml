@@ -8,15 +8,10 @@ ssl_cert_path: "{{ ssl_path }}/fullchain.pem"
 ssl_user: root
 ssl_group: root
 
-# Subject Alternative Names for certificate
-ssl_subject_alt_name:
-  - "IP:127.0.0.1"
-  - "IP:{{ ansible_default_ipv4.address }}"
-  - "DNS:{{ ansible_fqdn }}"
-  - "DNS:{{ ansible_hostname }}"
+# CN / SAN use ansible_facts (IPv6-only hosts have no default_ipv4.address).
+# Override ssl_subject_alt_name in group_vars to skip auto-build in 08-build-san.yml.
+ssl_common_name: "{{ ansible_facts['fqdn'] | default(inventory_hostname) }}"
 
-# Certificate parameters
-ssl_common_name: "{{ ansible_fqdn }}"
 # Validity in days for openssl -days (was community.crypto +3650d)
 ssl_cert_days: 3650
 

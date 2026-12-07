@@ -1,7 +1,7 @@
 ---
 angie_compose_path: /opt/docker/angie
 
-angie_version: 1.12.4
+angie_version: 1.12.6
 angie_image_repository: "docker.angie.software/angie"
 angie_image: "{{ angie_image_repository }}:{{ angie_version }}"
 

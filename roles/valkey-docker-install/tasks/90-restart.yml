@@ -1,0 +1,6 @@
+---
+- name: Restart valkey
+  ansible.builtin.shell:
+    cmd: "docker compose down; docker compose up -d"
+  args:
+    chdir: "{{ valkey_compose_path }}"

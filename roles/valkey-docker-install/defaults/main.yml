@@ -1,0 +1,34 @@
+---
+valkey_image: "valkey/valkey"
+valkey_version: "9.2.1-alpine3.24"
+
+valkey_compose_path: "/opt/docker/valkey"
+
+valkey_base_path: /opt/valkey
+valkey_data_path: "{{ valkey_base_path }}/data"
+valkey_conf_path: "{{ valkey_base_path }}/conf"
+
+valkey_user: "valkey"
+valkey_user_uid: '999'
+valkey_user_gid: '999'
+valkey_bind_addr: "127.0.0.1 ::1"
+valkey_port: 6379
+valkey_container_name: "valkey"
+valkey_password: ""
+valkey_server_binary: "valkey-server"
+valkey_conf_name: "valkey.conf"
+
+valkey_client_output_buffer_limit_pubsub: "32mb 8mb 60"
+valkey_hz: 10
+valkey_aof_rewrite_incremental_fsync: "yes"
+
+#valkey_exporter_port: 9121
+#valkey_exporter_version: "v1.43.0"
+#valkey_exporter_bind_addr: "{{ global_bind_addr }}"
+#valkey_service_bind_addr: "{{ valkey_bind_addr }}"
+
+#valkey_consul_token: "{{ vault_dict_users_secret[\"consul_\" + valkey_consul_service_name | default('valkey') + \"_token\"] }}"
+#docker_compose_app_path: "{{ docker_compose_path }}"
+
+folder_apps:
+  - valkey
