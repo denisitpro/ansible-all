@@ -3,11 +3,15 @@
 infisical_project_id: "8d5fd91d-c4b6-4089-b5be-6910bb10a654"
 
 infisical_extend_g1:
-  - name: psql_postgres_password
-    secret_name: "PSQL_POSTGRES_PASSWORD"
-  - name: menon_postgres_password
-    secret_name: "MENON_POSTGRES_PASSWORD"
+  # - name: psql_postgres_password
+  #   secret_name: "PSQL_POSTGRES_PASSWORD"
+  # - name: menon_postgres_password
+  #   secret_name: "MENON_POSTGRES_PASSWORD"
   - name: menon_admin_token
     secret_name: "MENON_ADMIN_TOKEN"
   - name: menon_x402_payto
     secret_name: "MENON_X402_PAYTO"
+  # - name: menon_x402_database_url
+  #   secret_name: "MENON_X402_DATABASE_URL"
+  - name: menon_x402_database_url
+    secret_name: "MENON_X402_DATABASE_PASS"

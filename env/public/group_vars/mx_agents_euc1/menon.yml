@@ -7,8 +7,8 @@ menon_processor_version: "0.1.8"
 menon_api_version: "0.1.9"
 menon_store_version: "0.1.9"
 
-# x402 prototype: Postgres is external. This role does not start one.
 menon_postgres_enabled: false
+
 # Secrets MENON_POSTGRES_PASSWORD and MENON_ADMIN_TOKEN: same Infisical refs as mx_euc1.
 menon_postgres_password: "{{ infisical_dict_users_secret_g1.menon_postgres_password }}"
 menon_admin_token: "{{ infisical_dict_users_secret_g1.menon_admin_token }}"
@@ -35,10 +35,11 @@ menon_mx_tls_enabled: true
 
 # x402. store opens the external database. api proxies. mx talks to Valkey.
 menon_x402_api_enabled: true
-menon_x402_domain: "acu-lux.top"
+menon_x402_domain: "x402.ai-get.top"
 menon_x402_tiers: "1h"
 menon_x402_payto: "{{ infisical_dict_users_secret_g1.menon_x402_payto }}"
-menon_x402_mx_hostname: "mail.acu-lux.top"
+menon_x402_mx_hostname: "mail.ai-get.top"
+menon_x402_database_url: "{{ infisical_dict_users_secret_g1.menon_x402_database_url }}"
 
 menon_store_enabled: true
 menon_cleaner_enabled: false
