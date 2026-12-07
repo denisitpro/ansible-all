@@ -2,44 +2,73 @@
 - name: Install prerequisites - Ubuntu
   ansible.builtin.apt:
     name:
-      - apt-transport-https
+      # Obsolete on Ubuntu 26.04+ (HTTPS is built into apt; role uses keyring + deb822)
+      # - apt-transport-https
       - ca-certificates
       - curl
-      - gnupg2
-      - software-properties-common
+      # - gnupg2
+      # - software-properties-common
     update_cache: true
 
-
-- name: Install Docker - components Ubuntu
+# Official Docker docs: uninstall distro packages before installing CE
+# https://docs.docker.com/engine/install/ubuntu/#uninstall-old-versions
+- name: Remove conflicting Ubuntu Docker packages
   ansible.builtin.apt:
     name:
+      - docker.io
+      - docker-compose
+      - docker-compose-v2
+      - docker-doc
+      - docker-buildx
+      - podman-docker
+      - containerd
+      - runc
+    state: absent
+
+# Official packages in one shot (docs.docker.com/engine/install/ubuntu/)
+- name: Install Docker Engine packages - Ubuntu
+  ansible.builtin.apt:
+    name:
+      - docker-ce
+      - docker-ce-cli
       - containerd.io
       - docker-buildx-plugin
       - docker-compose-plugin
     update_cache: true
 
-- name: Install Docker -  Ubuntu latest version
-  ansible.builtin.apt:
-    name:
-      - docker-ce
-      - docker-ce-cli
-    update_cache: true
+# Old split install (same packages, two steps) — superseded by the task above
+# - name: Install Docker - components Ubuntu
+#   ansible.builtin.apt:
+#     name:
+#       - containerd.io
+#       - docker-buildx-plugin
+#       - docker-compose-plugin
+#     update_cache: true
+#
+# - name: Install Docker -  Ubuntu latest version
+#   ansible.builtin.apt:
+#     name:
+#       - docker-ce
+#       - docker-ce-cli
+#     update_cache: true
 
 - name: Enable docker to startup
   ansible.builtin.systemd:
     name: docker
     enabled: true
 
-- name: create path
-  ansible.builtin.file:
-    path: "/etc/bash_completion.d"
-    owner: root
-    group: root
-    mode: "0644"
-    state: directory
+# Only needed for the obsolete get_url autocomplete below; docker-ce-cli ships completion
+# - name: create path
+#   ansible.builtin.file:
+#     path: "/etc/bash_completion.d"
+#     owner: root
+#     group: root
+#     mode: "0644"
+#     state: directory
 
-- name: add autocompleate docker-ce
-  ansible.builtin.get_url:
-    url: https://raw.githubusercontent.com/docker/docker-ce/master/components/cli/contrib/completion/bash/docker
-    dest: /etc/bash_completion.d/docker.sh
-    mode: "0644"
+# Obsolete: docker-ce-cli ships bash completion; old docker-ce GitHub URL is stale
+# - name: add autocompleate docker-ce
+#   ansible.builtin.get_url:
+#     url: https://raw.githubusercontent.com/docker/docker-ce/master/components/cli/contrib/completion/bash/docker
+#     dest: /etc/bash_completion.d/docker.sh
+#     mode: "0644"
