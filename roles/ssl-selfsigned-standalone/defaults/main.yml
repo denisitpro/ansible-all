@@ -1,5 +1,6 @@
 ---
-# Simplified variables for local self-signed certificate generation
+# Local self-signed PEMs via openssl CLI (no community.crypto).
+# Sibling pattern: roles/menon-install/tasks/08-tls-openssl.yml
 
 ssl_path: /opt/ssl/selfsign
 ssl_privkey_path: "{{ ssl_path }}/privkey.pem"
@@ -16,12 +17,12 @@ ssl_subject_alt_name:
 
 # Certificate parameters
 ssl_common_name: "{{ ansible_fqdn }}"
-ssl_cert_not_after: "+3650d"  # 10 years
-ssl_cert_not_before: "-1d"
-ssl_privkey_type: "ECC"
-ssl_curve: secp256r1
+# Validity in days for openssl -days (was community.crypto +3650d)
+ssl_cert_days: 3650
 
 # Key type selector: "ecc" (default) or "rsa"
 ssl_selfsign_type: "ecc"
-# RSA key size, used only when ssl_selfsign_type == "rsa"
+# ECDSA curve when ssl_selfsign_type == "ecc" (aligned with menon-install)
+ssl_curve: secp384r1
+# RSA key size when ssl_selfsign_type == "rsa"
 ssl_privkey_size: 4096
