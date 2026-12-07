@@ -1,12 +1,14 @@
 ---
-# Image tags (menon-api workshop version-*.txt / Hub).
+# Immutable Hub tags. Last successful docker-build on main:
+# mx 0.1.10-b8a0f0c, api 0.1.9-b4b8553, processor 0.1.8-de659c3.
+# menon-web 0.1.10-6a166b5 (tag 0.1.10). menon-api:0.1.10 is an older dispatch, not this api.
 menon_version: "0.1.5"
 
-menon_mx_version: "0.1.10"
-menon_processor_version: "0.1.8"
-menon_api_version: "0.1.9"
+menon_mx_version: "0.1.10-b8a0f0c"
+menon_processor_version: "0.1.8-de659c3"
+menon_api_version: "0.1.9-b4b8553"
 
-menon_web_version: "0.1.10"
+menon_web_version: "0.1.10-6a166b5"
 
 # Shared local Postgres (psql.yml, host network).
 # Secrets MENON_POSTGRES_PASSWORD and MENON_ADMIN_TOKEN in the mx-euc1 Infisical project (path /).

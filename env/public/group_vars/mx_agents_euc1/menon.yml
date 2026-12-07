@@ -1,13 +1,16 @@
 ---
-# Image tags (menon-api workshop version-*.txt / Hub).
+# Immutable Hub tags. Last successful docker-build on main:
+# mx 0.1.10-b8a0f0c, api 0.1.9-b4b8553, processor 0.1.8-de659c3, cleaner 0.1.0-f6aec9d.
+# menon-api:0.1.10 is an older workflow_dispatch (de659c3) and is not the api pin.
 menon_version: "0.1.5"
 
-menon_mx_version: "0.1.10"
-menon_processor_version: "0.1.8"
-menon_api_version: "0.1.9"
-menon_cleaner_version: "0.1.0"
+menon_mx_version: "0.1.10-b8a0f0c"
+menon_processor_version: "0.1.8-de659c3"
+menon_api_version: "0.1.9-b4b8553"
+menon_cleaner_version: "0.1.0-f6aec9d"
 
-# Shared local Postgres (psql.yml, host network).
+# External Postgres (shared psql on the host). The role must not start its own.
+menon_postgres_enabled: false
 # Secrets MENON_POSTGRES_PASSWORD and MENON_ADMIN_TOKEN: same Infisical refs as mx_euc1.
 menon_postgres_password: "{{ infisical_dict_users_secret_g1.menon_postgres_password }}"
 menon_admin_token: "{{ infisical_dict_users_secret_g1.menon_admin_token }}"
