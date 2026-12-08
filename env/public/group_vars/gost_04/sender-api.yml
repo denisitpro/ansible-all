@@ -1,5 +1,5 @@
 ---
-sender_api_version: "0.8.0-07cbc67"
+sender_api_version: "0.9.0-32aefd3"
 # Replaces the code default. Keep the native app origin or iOS passkeys stop working. desk-ru is the RU mirror (msk1 angie).
 sender_api_webauthn_origins: "https://notixy.app,https://desk.notixy.app,https://desk-ru.notixy.app"
 # Subscribe link: default client web origin and the RU entry hosts (msk1 angie names) mapped to the RU PWA mirror.
@@ -22,3 +22,11 @@ sender_api_notixy_token: "{{ infisical_dict_users_secret_g1.sender_api_notixy_to
 sender_api_internal_token: "{{ notixy_api_sender_api_token }}"
 sender_api_bootstrap_operator_login: "{{ infisical_dict_users_secret_g1.sender_api_bootstrap_operator_login | default('') }}"
 sender_api_bootstrap_operator_password: "{{ infisical_dict_users_secret_g1.sender_api_bootstrap_operator_password | default('') }}"
+# Recovery email (Resend) from Infisical; empty (not yet put) leaves the feature off. Both values or neither.
+sender_api_resend_api_key: "{{ infisical_dict_users_secret_g1.sender_api_resend_api_key | default('') }}"
+sender_api_resend_from: "{{ infisical_dict_users_secret_g1.sender_api_resend_from | default('') }}"
+# Desk APNs: the same Apple key and team as notixy-api (notixy-api.yml); the topic is the Desk app bundle id, not notixy's.
+sender_api_apns_key_id: "{{ notixy_api_apns_key_id }}"
+sender_api_apns_team_id: "{{ notixy_api_apns_team_id }}"
+sender_api_apns_p8: "{{ notixy_api_apns_p8 | replace('\n', '\\n') }}"
+sender_api_apns_topic: "app.heaven8.notixy.sender.all"
