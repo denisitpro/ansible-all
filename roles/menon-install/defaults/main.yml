@@ -1,83 +1,77 @@
 ---
+# Versions
 menon_version: "latest"
 menon_mx_version: "{{ menon_version }}"
 menon_api_version: "{{ menon_version }}"
-# store image tracks api tags until a separate version-store.txt exists upstream.
 menon_store_version: "{{ menon_api_version }}"
-# Kept for group_vars that still pin them; compose no longer starts these services.
+# group_vars may still pin these; compose does not start processor/cleaner services.
 menon_processor_version: "{{ menon_version }}"
 menon_cleaner_version: "{{ menon_version }}"
+menon_clickhouse_version: "26.8.57.3"
+menon_postgres_image: "postgres:18.4-alpine3.24"
 
-menon_uid: 1008
-menon_gid: 1008
-
+# Paths
 menon_compose_path: "/opt/docker/menon"
+
 menon_base_path: "/opt/menon"
 menon_tls_path: "{{ menon_base_path }}/tls"
+menon_postgres_data_path: "{{ menon_base_path }}/postgres"
+# Empty omits MENON_ATTACHMENT_DIR and the store volume.
+menon_attachment_dir: "{{ menon_base_path }}/attachments"
+menon_mx_tls_cert: "{{ menon_tls_path }}/mx.crt"
+menon_mx_tls_key: "{{ menon_tls_path }}/mx.key"
 
-# Local Postgres in this role's compose (one instance, one database).
-# false = external/shared DB: set menon_database_url (and optional menon_x402_database_url) in group_vars.
-# true  = role starts postgres; still set menon_database_url to 127.0.0.1:menon_postgres_port.
-# Default false so hosts with shared psql-cluster-install do not get a second Postgres on 5432.
+# Must match image USER (distroless/static nonroot and mx setcap stage).
+menon_uid: 65532
+menon_gid: 65532
+
+# false = external DB (set DSN in group_vars). true = role starts postgres in compose.
 menon_postgres_enabled: false
 menon_postgres_uid: 70
 menon_postgres_gid: 70
-menon_postgres_data_path: "{{ menon_base_path }}/postgres"
-menon_postgres_image: "postgres:18.4-alpine3.24"
 menon_postgres_user: "menon"
 menon_postgres_db: "menon"
 menon_postgres_port: 5432
 menon_postgres_password: "{{ vault_dict_users_secret_g2.menon_postgres.password | default('changeme') }}"
 
-# DSN for store only (mx/api do not open Postgres).
-# Mail: menon_database_url. x402: menon_x402_database_url (see menon_x402_api_enabled).
+# DSN for store only. Mail: menon_database_url. x402: menon_x402_database_url when menon_x402_api_enabled.
 menon_database_url: ""
-# Optional port overrides (code defaults: mx 2525, api 8080).
 menon_mx_port: ""
 menon_api_port: ""
+# Empty omits MENON_API_LISTEN_HOST → product default [::].
+menon_api_listen_host: ""
+# Empty omits → product defaults (on, ::1, 9091).
+menon_mx_metrics: ""
+menon_mx_metrics_host: ""
+menon_mx_metrics_port: ""
 
-# Optional read-only browser reader (denisitpro/menon-web). Off by default; turn on in group_vars.
 menon_web_enabled: false
-# menon_web_version / menon_web_port / menon_web_api_url — set in group_vars or compose | default()
 
-# Optional ClickHouse session analytics (#196). Off by default.
 menon_clickhouse_enabled: false
-menon_clickhouse_version: "26.8.57.3"
-# Empty = omit MENON_CLICKHOUSE_URL (mx does not dial CH).
+# Empty = omit MENON_CLICKHOUSE_URL.
 menon_clickhouse_url: ""
 
-# Optional x402 overrides. Empty = omit from store env (code defaults apply).
 menon_x402_domain: ""
 menon_x402_tiers: ""
-# When true, store opens MENON_X402_DATABASE_URL only (not MENON_DATABASE_URL).
+# true → store opens MENON_X402_DATABASE_URL only (not MENON_DATABASE_URL).
 menon_x402_api_enabled: false
-# Empty = fall back to menon_database_url (same local or external DB as mail).
-# Set explicitly for a separate external x402 DSN.
+# Empty → fall back to menon_database_url.
 menon_x402_database_url: ""
 menon_x402_payto: ""
-# Empty = omit. Code default is off.
 menon_x402_mx_hostname: ""
 
-# Pipeline (#258): external Valkey (roles/valkey-docker-install) + menon-store + mx(REDIS) + api(STORE proxy).
-# store owns the DSN, migrations, queue drain, and cleaner loop.
-# mx never opens Postgres. api never opens Postgres.
-# Postgres stays external unless menon_postgres_enabled.
-# Valkey is not started by this role — deploy roles/valkey-docker-install (or equivalent).
+# Valkey is external (valkey-docker-install). store owns DSN/migrations/drain/cleaner; mx/api do not open Postgres.
 menon_redis_url: "127.0.0.1:6379"
 menon_store_listen: "127.0.0.1:8082"
 menon_store_url: "http://127.0.0.1:8082"
-# Empty = omit MENON_CLEANER_INTERVAL on store (one-shot then exit). Prefer e.g. 10m.
+# Empty = omit MENON_CLEANER_INTERVAL (one-shot then exit).
 menon_cleaner_interval: ""
 menon_under_attack: false
 menon_maintenance_from: ""
 menon_maintenance_until: ""
-menon_attachment_dir: ""
-# Optional accept-queue caps for mx (0 / empty = omit, code default off).
 menon_redis_queue_max_count: ""
 menon_redis_queue_max_bytes: ""
 
-# Opportunistic STARTTLS (#195). When enabled, role generates self-signed PEMs if missing.
+# When true, role generates self-signed PEMs under menon_tls_path if missing.
 menon_mx_tls_enabled: false
-menon_mx_tls_cert: "{{ menon_tls_path }}/mx.crt"
-menon_mx_tls_key: "{{ menon_tls_path }}/mx.key"
 menon_mx_tls_cn: "{{ inventory_hostname }}"
