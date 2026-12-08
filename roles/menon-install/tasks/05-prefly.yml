@@ -28,3 +28,13 @@
     owner: "{{ menon_postgres_uid }}"
     group: "{{ menon_postgres_gid }}"
   when: menon_postgres_enabled | bool
+
+# store (uid menon_uid) writes attachment payloads here; cleaner unlinks under the same root.
+- name: create folder menon attachments
+  ansible.builtin.file:
+    path: "{{ menon_attachment_dir }}"
+    state: directory
+    mode: '0750'
+    owner: "{{ menon_uid }}"
+    group: "{{ menon_gid }}"
+  when: menon_attachment_dir | default('') | length > 0

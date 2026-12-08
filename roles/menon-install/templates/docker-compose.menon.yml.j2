@@ -32,6 +32,10 @@ services:
     network_mode: host
     env_file:
       - menon-store.remote.env
+{% if menon_attachment_dir | default('') | length > 0 %}
+    volumes:
+      - {{ menon_attachment_dir }}:{{ menon_attachment_dir }}
+{% endif %}
     restart: "{{ menon_restart | default('always') }}"
     logging:
       driver: json-file
@@ -102,7 +106,9 @@ services:
   clickhouse:
     image: clickhouse/clickhouse-server:{{ menon_clickhouse_version | default('26.8.57.3') }}
     container_name: menon-clickhouse
-    network_mode: host
+    ports:
+      - "127.0.0.1:8123:8123"
+      - "127.0.0.1:9000:9000"
     ulimits:
       nofile:
         soft: 262144
