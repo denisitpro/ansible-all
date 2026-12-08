@@ -50,3 +50,13 @@ sender_api_valkey_db: 0
 sender_api_valkey_username: ""
 sender_api_valkey_password: ""
 sender_api_cache_ttl: "15s"
+
+# Recovery email (Resend). Set both or neither: a partial set stops sender-api at start.
+sender_api_resend_api_key: ""
+sender_api_resend_from: ""
+# Desk APNs push. Set all four or none: a partial set stops sender-api at start.
+# The p8 goes into an env file, so its PEM lines are joined with a literal \n (one line).
+sender_api_apns_key_id: ""
+sender_api_apns_team_id: ""
+sender_api_apns_p8: ""
+sender_api_apns_topic: ""
