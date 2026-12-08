@@ -112,6 +112,3 @@ infisical_extend_g1:
   - name: sender_api_resend_api_key
     project_id: "7e8540ce-b062-4a06-8e3a-1531ccafdfa7"
     secret_name: "SENDER_API_RESEND_API_KEY"
-  - name: sender_api_resend_from
-    project_id: "7e8540ce-b062-4a06-8e3a-1531ccafdfa7"
-    secret_name: "SENDER_API_RESEND_FROM"
