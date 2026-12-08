@@ -1,7 +1,7 @@
 ---
-menon_mx_version: "0.1.13-96fe0c0"
-menon_api_version: "0.1.14-be14a0d"
-menon_store_version: "0.1.3-be14a0d"
+menon_mx_version: "0.1.14-ef6ef1b"
+menon_api_version: "0.1.15-ef6ef1b"
+menon_store_version: "0.1.4-ef6ef1b"
 
 menon_postgres_enabled: false
 

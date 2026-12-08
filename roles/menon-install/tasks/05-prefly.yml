@@ -34,7 +34,7 @@
   ansible.builtin.file:
     path: "{{ menon_attachment_dir }}"
     state: directory
-    mode: '0750'
+    mode: '0755'
     owner: "{{ menon_uid }}"
     group: "{{ menon_gid }}"
   when: menon_attachment_dir | default('') | length > 0
