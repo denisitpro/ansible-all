@@ -53,7 +53,7 @@ sender_api_cache_ttl: "15s"
 
 # Recovery email (Resend). Set both or neither: a partial set stops sender-api at start.
 sender_api_resend_api_key: ""
-sender_api_resend_from: ""
+sender_api_resend_from: "no-reply@example.com"
 # Desk APNs push. Set all four or none: a partial set stops sender-api at start.
 # The p8 goes into an env file, so its PEM lines are joined with a literal \n (one line).
 sender_api_apns_key_id: ""

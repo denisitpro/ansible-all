@@ -22,9 +22,9 @@ sender_api_notixy_token: "{{ infisical_dict_users_secret_g1.sender_api_notixy_to
 sender_api_internal_token: "{{ notixy_api_sender_api_token }}"
 sender_api_bootstrap_operator_login: "{{ infisical_dict_users_secret_g1.sender_api_bootstrap_operator_login | default('') }}"
 sender_api_bootstrap_operator_password: "{{ infisical_dict_users_secret_g1.sender_api_bootstrap_operator_password | default('') }}"
-# Recovery email (Resend) from Infisical; empty (not yet put) leaves the feature off. Both values or neither.
+# Recovery email (Resend): the key is an Infisical secret, the from-address a plain value. Key and from are both set or both empty.
 sender_api_resend_api_key: "{{ infisical_dict_users_secret_g1.sender_api_resend_api_key | default('') }}"
-sender_api_resend_from: "{{ infisical_dict_users_secret_g1.sender_api_resend_from | default('') }}"
+sender_api_resend_from: "no-reply@notixy.app"
 # Desk APNs: the same Apple key and team as notixy-api (notixy-api.yml); the topic is the Desk app bundle id, not notixy's.
 sender_api_apns_key_id: "{{ notixy_api_apns_key_id }}"
 sender_api_apns_team_id: "{{ notixy_api_apns_team_id }}"
