@@ -43,6 +43,23 @@ services:
         max-size: 100m
         max-file: '2'
 
+  menon-cleaner:
+    image: denisitpro/menon-cleaner:{{ menon_cleaner_version }}
+    container_name: menon-cleaner
+    network_mode: host
+    env_file:
+      - menon-cleaner.remote.env
+{% if menon_attachment_dir | default('') | length > 0 %}
+    volumes:
+      - {{ menon_attachment_dir }}:{{ menon_attachment_dir }}
+{% endif %}
+    restart: "{{ menon_restart | default('always') }}"
+    logging:
+      driver: json-file
+      options:
+        max-size: 100m
+        max-file: '2'
+
   menon-mx:
     image: denisitpro/menon-mx:{{ menon_mx_version }}
     container_name: menon-mx
