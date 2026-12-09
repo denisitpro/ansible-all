@@ -29,6 +29,15 @@
     group: "{{ menon_postgres_gid }}"
   when: menon_postgres_enabled | bool
 
+- name: create folder menon clickhouse data
+  ansible.builtin.file:
+    path: "{{ menon_clickhouse_data_path }}"
+    state: directory
+    mode: '0750'
+    owner: "{{ menon_clickhouse_uid }}"
+    group: "{{ menon_clickhouse_gid }}"
+  when: menon_clickhouse_enabled | bool
+
 # store (uid menon_uid) writes attachment payloads here; cleaner unlinks under the same root.
 - name: create folder menon attachments
   ansible.builtin.file:

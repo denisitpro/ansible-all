@@ -123,9 +123,17 @@ services:
   clickhouse:
     image: clickhouse/clickhouse-server:{{ menon_clickhouse_version | default('26.8.57.3') }}
     container_name: menon-clickhouse
+{% if menon_clickhouse_password | default('') | length > 0 %}
+    environment:
+      CLICKHOUSE_USER: "{{ menon_clickhouse_user }}"
+      CLICKHOUSE_PASSWORD: "{{ menon_clickhouse_password }}"
+      CLICKHOUSE_DB: "menon"
+{% endif %}
     ports:
       - "127.0.0.1:8123:8123"
       - "127.0.0.1:9000:9000"
+    volumes:
+      - {{ menon_clickhouse_data_path }}:/var/lib/clickhouse
     ulimits:
       nofile:
         soft: 262144

@@ -9,3 +9,7 @@ infisical_extend_g1:
     secret_name: "MENON_X402_PAYTO"
   - name: menon_x402_database_url
     secret_name: "MENON_X402_DATABASE_URL"
+  - name: menon_clickhouse_user
+    secret_name: "CLICKHOUSE_USER"
+  - name: menon_clickhouse_password
+    secret_name: "CLICKHOUSE_PASSWORD"
