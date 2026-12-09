@@ -16,6 +16,10 @@ menon_compose_path: "/opt/docker/menon"
 menon_base_path: "/opt/menon"
 menon_tls_path: "{{ menon_base_path }}/tls"
 menon_postgres_data_path: "{{ menon_base_path }}/postgres"
+menon_clickhouse_data_path: "{{ menon_base_path }}/clickhouse"
+# Image user 'clickhouse' (uid/gid 101 per the official image, from memory: check on the first run).
+menon_clickhouse_uid: 101
+menon_clickhouse_gid: 101
 # Empty omits MENON_ATTACHMENT_DIR and the store volume.
 menon_attachment_dir: "{{ menon_base_path }}/attachments"
 menon_mx_tls_cert: "{{ menon_tls_path }}/mx.crt"
@@ -50,6 +54,9 @@ menon_web_enabled: false
 menon_clickhouse_enabled: false
 # Empty = omit MENON_CLICKHOUSE_URL.
 menon_clickhouse_url: ""
+# Without a password the clickhouse image disables network access for 'default' and mx gets 401.
+menon_clickhouse_user: "menon"
+menon_clickhouse_password: ""
 
 menon_x402_domain: ""
 menon_x402_tiers: ""
@@ -60,7 +67,8 @@ menon_x402_database_url: ""
 menon_x402_payto: ""
 menon_x402_mx_hostname: ""
 
-# Valkey is external (valkey-docker-install). store owns DSN/migrations/drain; mx/api do not open Postgres. Expiry deletion is the separate menon-cleaner service.
+# Valkey is external (valkey-docker-install). store owns DSN/migrations/drain; mx/api do not open Postgres.
+# Expiry deletion is the separate menon-cleaner service.
 menon_redis_url: "127.0.0.1:6379"
 menon_store_listen: "127.0.0.1:8082"
 menon_store_url: "http://127.0.0.1:8082"
