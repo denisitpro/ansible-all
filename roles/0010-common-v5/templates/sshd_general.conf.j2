@@ -8,16 +8,21 @@ AddressFamily inet
 AddressFamily inet6
 {% endif %}
 
-{% if required_ssh_hw_key is defined %}
+{% if ssh_support_ssh_rsa is defined and ssh_support_ssh_rsa %}
 HostKey /etc/ssh/ssh_host_rsa_key
 {% endif %}
 HostKey /etc/ssh/ssh_host_ed25519_key
 
 # Ciphers and keying
 RekeyLimit 1G 1H
-KexAlgorithms curve25519-sha256@libssh.org,diffie-hellman-group18-sha512,diffie-hellman-group16-sha512,diffie-hellman-group14-sha256
-Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes192-ctr
-MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-512,hmac-sha2-256
+# sshd 9.6 (24.04) refuses the whole file on an unknown KEX name: mlkem768x25519 needs 10.0, the bare sntrup name needs 9.9.
+{% if ansible_facts['distribution_version'] is version('26.04', '>=') %}
+KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,curve25519-sha256,diffie-hellman-group18-sha512,diffie-hellman-group16-sha512
+{% else %}
+KexAlgorithms sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org,diffie-hellman-group18-sha512,diffie-hellman-group16-sha512
+{% endif %}
+Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com
+MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,umac-128-etm@openssh.com
 SyslogFacility AUTHPRIV
 
 # user sessions
@@ -86,8 +91,8 @@ Port {{ssh_override_port}}
 {% if required_ssh_hw_key is defined %}
 PubkeyAcceptedKeyTypes sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com
 {% elif ssh_support_ssh_rsa is defined and ssh_support_ssh_rsa %}
-PubkeyAcceptedAlgorithms ssh-rsa,rsa-sha2-512,rsa-sha2-256,ssh-ed25519,ecdsa-sha2-nistp256,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com
+PubkeyAcceptedAlgorithms ssh-rsa,rsa-sha2-512,rsa-sha2-256,ssh-ed25519,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com
 PubkeyAcceptedKeyTypes=+ssh-rsa
 {% else %}
-PubkeyAcceptedAlgorithms ssh-ed25519,ecdsa-sha2-nistp256,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com
+PubkeyAcceptedAlgorithms ssh-ed25519,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com
 {% endif %}
