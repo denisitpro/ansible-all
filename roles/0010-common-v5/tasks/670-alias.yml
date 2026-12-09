@@ -1,7 +1,7 @@
 ---
 - name: Add alias 'jctl' for journalctl no-pager by user command
   ansible.builtin.lineinfile:
-    path: "{{ ansible_env.HOME }}/.bashrc"
+    path: "{{ ansible_facts['env']['HOME'] }}/.bashrc"
     regexp: '^alias jctl='
     line: "alias jctl='journalctl --no-pager -xeu'"
     mode: "0644"
