@@ -4,7 +4,7 @@ menon_version: "latest"
 menon_mx_version: "{{ menon_version }}"
 menon_api_version: "{{ menon_version }}"
 menon_store_version: "{{ menon_api_version }}"
-# group_vars may still pin these; compose does not start processor/cleaner services.
+# Compose starts the cleaner (its own process, cmd/cleaner); it does not start the processor.
 menon_processor_version: "{{ menon_version }}"
 menon_cleaner_version: "{{ menon_version }}"
 menon_clickhouse_version: "26.8.57.3"
@@ -60,11 +60,11 @@ menon_x402_database_url: ""
 menon_x402_payto: ""
 menon_x402_mx_hostname: ""
 
-# Valkey is external (valkey-docker-install). store owns DSN/migrations/drain/cleaner; mx/api do not open Postgres.
+# Valkey is external (valkey-docker-install). store owns DSN/migrations/drain; mx/api do not open Postgres. Expiry deletion is the separate menon-cleaner service.
 menon_redis_url: "127.0.0.1:6379"
 menon_store_listen: "127.0.0.1:8082"
 menon_store_url: "http://127.0.0.1:8082"
-# Empty = omit MENON_CLEANER_INTERVAL (one-shot then exit).
+# Cleaner only. Empty = omit MENON_CLEANER_INTERVAL: one pass then exit, and restart:always loops the container.
 menon_cleaner_interval: ""
 menon_under_attack: false
 menon_maintenance_from: ""

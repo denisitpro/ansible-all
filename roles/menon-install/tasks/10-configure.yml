@@ -13,6 +13,13 @@
     mode: "0600"
   notify: recreate-docker menon-install
 
+- name: copy env-file - menon-cleaner
+  ansible.builtin.template:
+    src: "menon-cleaner.remote.env.j2"
+    dest: "{{ menon_compose_path }}/menon-cleaner.remote.env"
+    mode: "0600"
+  notify: recreate-docker menon-install
+
 - name: copy env-file - menon-api
   ansible.builtin.template:
     src: "menon-api.remote.env.j2"

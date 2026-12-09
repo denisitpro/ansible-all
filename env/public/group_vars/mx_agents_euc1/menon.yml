@@ -1,7 +1,8 @@
 ---
-menon_mx_version: "0.1.14-ef6ef1b"
-menon_api_version: "0.1.15-ef6ef1b"
-menon_store_version: "0.1.4-ef6ef1b"
+menon_mx_version: "0.1.15"
+menon_api_version: "0.1.16"
+menon_store_version: "0.1.5"
+menon_cleaner_version: "0.1.2"
 
 menon_postgres_enabled: false
 
@@ -45,5 +46,5 @@ menon_x402_payto: "{{ infisical_dict_users_secret_g1.menon_x402_payto }}"
 menon_x402_mx_hostname: "mail.ai-get.top"
 menon_x402_database_url: "{{ infisical_dict_users_secret_g1.menon_x402_database_url }}"
 
-# store runs the cleaner loop.
+# menon-cleaner service runs the expiry loop (store deletes nothing by expiry).
 menon_cleaner_interval: "10m"
