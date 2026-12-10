@@ -26,3 +26,10 @@
     dest: "{{ menon_compose_path }}/menon-api.remote.env"
     mode: "0600"
   notify: recreate-docker menon-install
+
+- name: copy env-file - menon-admin
+  ansible.builtin.template:
+    src: "menon-admin.remote.env.j2"
+    dest: "{{ menon_compose_path }}/menon-admin.remote.env"
+    mode: "0600"
+  notify: recreate-docker menon-install

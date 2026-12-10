@@ -1,8 +1,9 @@
 ---
-menon_mx_version: "0.1.15"
-menon_api_version: "0.1.16"
-menon_store_version: "0.1.5"
-menon_cleaner_version: "0.1.2"
+menon_mx_version: "0.1.17-9ecd393"
+menon_api_version: "0.1.18-9ecd393"
+menon_store_version: "0.1.7-9ecd393"
+menon_cleaner_version: "0.1.4-9ecd393"
+menon_admin_version: "0.1.1-9ecd393"
 
 menon_postgres_enabled: false
 
@@ -18,8 +19,7 @@ menon_mx_port: 25
 # Angie → 127.0.0.1:8080; keep API off the public interfaces.
 menon_api_listen_host: "127.0.0.1"
 # Metrics separate from SMTP; loopback only (#302).
-menon_mx_metrics: "on"
-menon_mx_metrics_host: "127.0.0.1"
+menon_mx_metrics_listen: "127.0.0.1:9091"
 
 # logs level
 menon_log_level: debug
