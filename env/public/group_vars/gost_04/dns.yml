@@ -1,6 +1,5 @@
 ---
-# Host DoT only. CoreDNS ConfigMap is patched from the master play.
 dns_management: "apply"
 dns_over_tls_enabled: true
-dns_over_tls_servers:
-  - "2a01:4f8:1c19:48d8::1#d64-euc1.kobx.org"
+# dns_over_tls_servers:
+#   - "2a01:4f8:1c19:48d8::1#d64-euc1.kobx.org"
