@@ -1,0 +1,7 @@
+---
+- name: Copy compose-file - valkey
+  ansible.builtin.template:
+    src: "docker-compose.valkey.yml.j2"
+    dest: "{{ valkey_compose_path }}/docker-compose.yml"
+    mode: "0600"
+  notify: recreate-docker valkey
