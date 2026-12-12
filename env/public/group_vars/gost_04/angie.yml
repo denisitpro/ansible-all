@@ -17,6 +17,32 @@ upstream_multi:
     - { name: "sender_api", server: "127.0.0.1", port: 8091, fail_timeout: 30, max_fails: 30, conf: "nginx-multi-g3.conf.j2", keepalive: 32 }
     - { name: "sender_web", server: "127.0.0.1", port: 8092, fail_timeout: 30, max_fails: 30, conf: "nginx-multi-g3.conf.j2", keepalive: 32 }
     - { name: "notixy_pwa", server: "127.0.0.1", port: 8093, fail_timeout: 30, max_fails: 30, conf: "nginx-multi-g3.conf.j2", keepalive: 32 }
+    - { name: "traktor", server: "127.0.0.1", port: 6969, fail_timeout: 30, max_fails: 30, conf: "nginx-multi-g3.conf.j2", keepalive: 32 }
+
+# Cloudflare edge ranges, from https://www.cloudflare.com/ips-v4 and /ips-v6 (fetched 2026-12-12).
+cloudflare_edge_cidrs:
+  - 173.245.48.0/20
+  - 103.21.244.0/22
+  - 103.22.200.0/22
+  - 103.31.4.0/22
+  - 141.101.64.0/18
+  - 108.162.192.0/18
+  - 190.93.240.0/20
+  - 188.114.96.0/20
+  - 197.234.240.0/22
+  - 198.41.128.0/17
+  - 162.158.0.0/15
+  - 104.16.0.0/13
+  - 104.24.0.0/14
+  - 172.64.0.0/13
+  - 131.0.72.0/22
+  - 2400:cb00::/32
+  - 2606:4700::/32
+  - 2803:f800::/32
+  - 2405:b500::/32
+  - 2405:8100::/32
+  - 2a06:98c0::/29
+  - 2c0f:f248::/32
 
 nginx_access_log_format: extend_json
 nginx_logs_stdout: true
@@ -92,3 +118,10 @@ nginx:
       upstream_protocol: http
       upstream_name: "notixy_pwa"
       client_max_body_size: 50M
+    - servername: "earth-1.beta-82.win"
+      domain: "selfsign"
+      config_file: "angie2-general-g4.conf.j2"
+      upstream_protocol: http
+      upstream_name: "traktor"
+      client_max_body_size: 1M
+      real_ip_from: "{{ cloudflare_edge_cidrs }}"
