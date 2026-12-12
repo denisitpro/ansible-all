@@ -1,0 +1,40 @@
+---
+- name: Create traktor compose directory
+  ansible.builtin.file:
+    path: "{{ traktor_compose_path }}"
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+
+- name: Create persistent key directory for the distroless nonroot user
+  ansible.builtin.file:
+    path: "{{ traktor_data_path }}"
+    state: directory
+    owner: '65532'
+    group: '65532'
+    mode: '0750'
+
+- name: Render traktor environment file
+  ansible.builtin.template:
+    src: traktor.remote.env.j2
+    dest: "{{ traktor_compose_path }}/traktor.remote.env"
+    owner: root
+    group: root
+    mode: '0600'
+  notify: Restart traktor
+
+- name: Render traktor compose file
+  ansible.builtin.template:
+    src: docker-compose.traktor.yml.j2
+    dest: "{{ traktor_compose_path }}/docker-compose.yml"
+    owner: root
+    group: root
+    mode: '0600'
+  notify: Restart traktor
+
+- name: Ensure traktor is running
+  community.docker.docker_compose_v2:
+    project_src: "{{ traktor_compose_path }}"
+    state: present
+    pull: always

@@ -1,0 +1,6 @@
+---
+traktor_image: "denisitpro/traktor-2"
+traktor_version: "latest"
+
+traktor_compose_path: "/opt/docker/traktor"
+traktor_data_path: "/opt/docker/traktor/data"
