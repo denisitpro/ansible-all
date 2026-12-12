@@ -19,7 +19,6 @@ upstream_multi:
     - { name: "notixy_pwa", server: "127.0.0.1", port: 8093, fail_timeout: 30, max_fails: 30, conf: "nginx-multi-g3.conf.j2", keepalive: 32 }
     - { name: "traktor", server: "127.0.0.1", port: 6969, fail_timeout: 30, max_fails: 30, conf: "nginx-multi-g3.conf.j2", keepalive: 32 }
 
-# Cloudflare edge ranges, from https://www.cloudflare.com/ips-v4 and /ips-v6 (fetched 2026-12-12).
 cloudflare_edge_cidrs:
   - 173.245.48.0/20
   - 103.21.244.0/22
