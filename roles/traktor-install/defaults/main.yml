@@ -3,14 +3,7 @@ traktor_image: "denisitpro/traktor-2"
 traktor_version: "latest"
 
 traktor_compose_path: "/opt/docker/traktor"
-traktor_data_path: "/opt/docker/traktor/data"
 
-# Only values that differ from the binary's own defaults (traktor/docs/reference/config.md);
-# every other TRAKTOR_* variable is left to the code.
-# Host network behind a local reverse proxy: listeners on loopback (code default binds all interfaces).
-traktor_http_listen: "127.0.0.1:6969"
-traktor_udp_listen: "127.0.0.1:6969"
-traktor_admin_listen: "127.0.0.1:6970"
-traktor_crypto_listen: "127.0.0.1:6971"
-# The local proxy names the client in X-Forwarded-For (code default: unset, header ignored).
-traktor_http_trusted_proxy: "127.0.0.1/32,::1/128"
+
+traktor_base_path: /opt/valkey
+traktor_data_path: "{{ traktor_base_path }}/data"

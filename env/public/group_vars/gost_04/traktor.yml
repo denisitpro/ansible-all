@@ -1,2 +1,11 @@
 ---
 traktor_version: "0.1.1"
+
+traktor_contact_sockets: >-
+  {{ ((['[' ~ ansible_default_ipv6.address ~ ']:6971'] if ansible_default_ipv6.address is defined else [])
+  + ([ansible_default_ipv4.address ~ ':6971'] if ansible_default_ipv4.address is defined else []))
+  | join(',') }}
+
+traktor_snapshot_rpc: "https://rpc.testnet.arc.io"
+traktor_snapshot_chain_id: 5042002
+traktor_snapshot_key: "{{ infisical_dict_users_secret_g1.traktor_arc_key }}"

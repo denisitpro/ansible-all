@@ -12,8 +12,11 @@
 
 - name: create persistent key directory for the distroless nonroot user
   ansible.builtin.file:
-    path: "{{ traktor_data_path }}"
+    path: "{{ item }}"
     state: directory
+    mode: '0755'
     owner: '65532'
     group: '65532'
-    mode: '0750'
+  with_items:
+    - "{{ traktor_base_path }}"
+    - "{{ traktor_data_path }}"
