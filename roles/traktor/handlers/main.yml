@@ -1,0 +1,5 @@
+---
+- name: Restart traktor
+  community.docker.docker_compose_v2:
+    project_src: "{{ traktor_compose_path }}"
+    state: restarted

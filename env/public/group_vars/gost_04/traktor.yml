@@ -1,0 +1,4 @@
+---
+# Public IP literals included in the crypto descriptor. Set on the deployment host before
+# crypto clients rely on this descriptor; empty keeps the application's loopback fallback.
+traktor_contact_sockets: ""
