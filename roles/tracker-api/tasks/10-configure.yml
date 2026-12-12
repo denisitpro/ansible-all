@@ -4,4 +4,4 @@
     src: "tracker-api.remote.env.j2"
     dest: "{{ tracker_api_compose_path }}/tracker-api.remote.env"
     mode: "0600"
-  notify: restart-docker tracker-api
+  notify: recreate-docker tracker-api

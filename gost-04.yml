@@ -14,6 +14,7 @@
     - tracker-api
     - notixy-api
     - sender-api
+    - traktor-install
     - angie-install-g2
 # use cloudflare firewall
     # - ufw-base-configure

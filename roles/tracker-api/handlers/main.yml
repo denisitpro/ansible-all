@@ -1,5 +1,7 @@
 ---
-- name: restart-docker tracker-api
+- name: recreate-docker tracker-api
   community.docker.docker_compose_v2:
     project_src: "{{ tracker_api_compose_path }}"
-    state: restarted
+    state: present
+    recreate: always
+  listen: "recreate-docker tracker-api"
