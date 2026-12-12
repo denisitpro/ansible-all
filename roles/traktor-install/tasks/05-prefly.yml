@@ -1,0 +1,19 @@
+---
+- name: create docker folder
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    mode: '0775'
+    owner: root
+    group: root
+  with_items:
+    - "/opt/docker"
+    - "{{ traktor_compose_path }}"
+
+- name: create persistent key directory for the distroless nonroot user
+  ansible.builtin.file:
+    path: "{{ traktor_data_path }}"
+    state: directory
+    owner: '65532'
+    group: '65532'
+    mode: '0750'

@@ -1,0 +1,7 @@
+---
+- name: recreate-docker traktor
+  community.docker.docker_compose_v2:
+    project_src: "{{ traktor_compose_path }}"
+    state: present
+    recreate: always
+  listen: "recreate-docker traktor"

@@ -1,0 +1,7 @@
+---
+- name: copy env-file - traktor
+  ansible.builtin.template:
+    src: "traktor.remote.env.j2"
+    dest: "{{ traktor_compose_path }}/traktor.remote.env"
+    mode: "0600"
+  notify: recreate-docker traktor
