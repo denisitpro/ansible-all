@@ -24,11 +24,12 @@
   ansible.builtin.fail:
     msg: >-
       Gate425 could not read the requested secrets for provider {{ _infisical_gate425_provider.0 }}
-      (exit {{ _infisical_gate425_exit_code }}).
-  when: _infisical_gate425_exit_code != 0
-  loop: "{{ _infisical_gate425_result.results | map(attribute='rc', default='unavailable') | list }}"
+      (exit {{ _infisical_gate425_result_item.rc | default('unavailable') }}).
+      {{ _infisical_gate425_result_item.stderr | default('') | trim }}
+  when: _infisical_gate425_result_item.rc | default(1) != 0
+  loop: "{{ _infisical_gate425_result.results }}"
   loop_control:
-    loop_var: _infisical_gate425_exit_code
+    loop_var: _infisical_gate425_result_item
 
 - name: Check that Gate425 returned all requested output names
   ansible.builtin.assert:
