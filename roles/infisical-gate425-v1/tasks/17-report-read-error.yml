@@ -1,0 +1,24 @@
+---
+- name: Identify missing secrets in the failed request
+  block:
+    - name: Match missing output names to the request
+      ansible.builtin.set_fact:
+        _infisical_gate425_missing: >-
+          {{ _infisical_gate425_read.infisical_gate425_batch
+             | selectattr('name', 'in', ((_infisical_gate425_read.stdout | from_json).missing
+                                        | default([]) | map(attribute='name') | list))
+             | list }}
+      no_log: true
+  rescue:
+    - name: Handle a Gate425 error without a JSON response
+      ansible.builtin.set_fact:
+        _infisical_gate425_missing: []
+
+- name: Report the failed request by name
+  ansible.builtin.fail:
+    msg: |-
+      Gate425 provider {{ _infisical_gate425_identity }} failed (rc={{ _infisical_gate425_read.rc | default('unknown') }}).
+      {{ 'Missing secrets' if _infisical_gate425_missing else 'Secrets in the failed request (Gate425 did not identify a specific secret)' }}:
+      {% for secret in _infisical_gate425_missing or _infisical_gate425_read.infisical_gate425_batch %}
+      - {{ secret.secret_name }} (output {{ secret.name }})
+      {% endfor %}

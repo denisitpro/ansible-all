@@ -12,8 +12,8 @@ infisical_extend_g1:
     environment: "prod"
     secret_path: "/"
     secret_name: "MENON_ADMIN_TOKEN"
-  - name: menon_x402_paytoaaaaa
-    secret_name: "AAAAAAANON_X402_PAYTO"
+  # - name: menon_x402_paytoaaaaa
+  #   secret_name: "AAAAAAANON_X402_PAYTO"
   - name: menon_x402_payto
     secret_name: "MENON_X402_PAYTO"
   - name: menon_x402_database_url
