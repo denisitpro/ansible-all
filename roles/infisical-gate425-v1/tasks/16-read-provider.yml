@@ -18,9 +18,19 @@
   loop_control:
     loop_var: infisical_gate425_batch
   register: _infisical_gate425_result
+  failed_when: false
   changed_when: false
   check_mode: false
   no_log: true
+
+- name: Report failed Gate425 reads
+  ansible.builtin.include_tasks: 17-report-read-error.yml
+  loop: "{{ range(_infisical_gate425_result.results | length) | list }}"
+  loop_control:
+    loop_var: _infisical_gate425_index
+  vars:
+    _infisical_gate425_read: "{{ _infisical_gate425_result.results[_infisical_gate425_index] }}"
+  when: _infisical_gate425_read.rc | default(1) != 0
 
 - name: Set Infisical secret values
   ansible.builtin.set_fact:
