@@ -1,0 +1,30 @@
+---
+- name: Get named secrets from Gate425 on the controller
+  ansible.builtin.command:
+    argv:
+      - "{{ infisical_gate425_executable }}"
+      - infisical-secrets
+      - --identity
+      - "{{ _infisical_gate425_identity }}"
+      - --request
+      - "-"
+    stdin: "{{ infisical_gate425_batch | to_json }}"
+    stdin_add_newline: false
+    expand_argument_vars: false
+  loop: >-
+    {{ _infisical_gate425_by_name.values()
+       | selectattr('identity', 'equalto', _infisical_gate425_identity)
+       | map(attribute='secret') | batch(500) | list }}
+  loop_control:
+    loop_var: infisical_gate425_batch
+  register: _infisical_gate425_result
+  changed_when: false
+  check_mode: false
+  no_log: true
+
+- name: Set Infisical secret values
+  ansible.builtin.set_fact:
+    _infisical_gate425_values: >-
+      {{ _infisical_gate425_values | combine((item.stdout | from_json).secrets) }}
+  loop: "{{ _infisical_gate425_result.results }}"
+  no_log: true

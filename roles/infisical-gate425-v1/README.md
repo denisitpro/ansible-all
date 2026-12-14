@@ -4,7 +4,7 @@ Run this role from an Ansible controller with Gate425 configured and the `gate42
 
 Set `infisical_gate425_identity` or the controller's `GATE425_INFISICAL_IDENTITY` environment variable to a Gate425 Infisical provider ID. Use `identity` on an individual entry when it needs another provider.
 
-The role reads `infisical_global_g1`, `infisical_extend_g1` and `infisical_g1_role_override` in that order. When entries share an output `name`, only the last entry is requested. Each entry supplies the Infisical `secret_name`. The `project_id`, `environment` and `secret_path` fields default to `infisical_project_id`, `infisical_environment` (initially `prod`) and `/`, respectively.
+The role reads `infisical_global_g1`, `infisical_extend_g1` and `infisical_g1_role_override` in that order. When entries share an output `name`, only the last entry is requested. Each entry supplies the Infisical `secret_name`. The `identity`, `project_id`, `environment` and `secret_path` fields default to `infisical_gate425_identity`, `infisical_project_id`, `infisical_environment` (initially `prod`) and `infisical_secret_path` (initially `/`), respectively. The role checks that every requested output has a non-empty value.
 
 ```yaml
 infisical_gate425_identity: app-project

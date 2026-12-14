@@ -1,0 +1,22 @@
+---
+- name: Set Infisical request state
+  ansible.builtin.set_fact:
+    _infisical_gate425_by_name: {}
+    _infisical_gate425_values: {}
+
+- name: Set Infisical request by output name
+  ansible.builtin.set_fact:
+    _infisical_gate425_by_name: >-
+      {{ _infisical_gate425_by_name | combine({(item.name | trim): request}) }}
+  vars:
+    request:
+      identity: "{{ item.identity | default(infisical_gate425_identity) | trim }}"
+      secret:
+        name: "{{ item.name | trim }}"
+        secret_name: "{{ item.secret_name }}"
+        project_id: "{{ item.project_id | default(infisical_project_id) }}"
+        environment: "{{ item.environment | default(infisical_environment) }}"
+        secret_path: "{{ item.secret_path | default(infisical_secret_path) }}"
+  loop: "{{ (infisical_global_g1 | default([])) + (infisical_extend_g1 | default([])) + (infisical_g1_role_override | default([])) }}"
+  loop_control:
+    label: "{{ item.name }}"
