@@ -1,0 +1,50 @@
+---
+- name: Read named secrets with Gate425 on the controller
+  ansible.builtin.command:
+    argv:
+      - "{{ infisical_gate425_executable }}"
+      - infisical-secrets
+      - --identity
+      - "{{ _infisical_gate425_provider.0 }}"
+      - --request
+      - "-"
+    stdin: "{{ infisical_gate425_batch | to_json }}"
+    stdin_add_newline: false
+    expand_argument_vars: false
+  loop: "{{ _infisical_gate425_provider.1 | map(attribute='secret') | batch(500) | list }}"
+  loop_control:
+    loop_var: infisical_gate425_batch
+  register: _infisical_gate425_result
+  changed_when: false
+  failed_when: false
+  check_mode: false
+  no_log: true
+
+- name: Fail if Gate425 could not read the provider's requested secrets
+  ansible.builtin.fail:
+    msg: >-
+      Gate425 could not read the requested secrets for provider {{ _infisical_gate425_provider.0 }}
+      (exit {{ _infisical_gate425_exit_code }}).
+  when: _infisical_gate425_exit_code != 0
+  loop: "{{ _infisical_gate425_result.results | map(attribute='rc', default='unavailable') | list }}"
+  loop_control:
+    loop_var: _infisical_gate425_exit_code
+
+- name: Check that Gate425 returned all requested output names
+  ansible.builtin.assert:
+    that:
+      - _infisical_gate425_reply.secrets is mapping
+      - (_infisical_gate425_reply.secrets.keys() | list | sort(case_sensitive=true)) ==
+        (item.infisical_gate425_batch | map(attribute='name') | list | sort(case_sensitive=true))
+    quiet: true
+  vars:
+    _infisical_gate425_reply: "{{ item.stdout | from_json }}"
+  loop: "{{ _infisical_gate425_result.results }}"
+  no_log: true
+
+- name: Accumulate the provider's secret values
+  ansible.builtin.set_fact:
+    _infisical_gate425_values: >-
+      {{ _infisical_gate425_values | combine((item.stdout | from_json).secrets) }}
+  loop: "{{ _infisical_gate425_result.results }}"
+  no_log: true
