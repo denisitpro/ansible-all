@@ -1,0 +1,15 @@
+---
+- hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    infisical_gate425_app: /Applications/Gate425.app
+    infisical_gate425_executable: "{{ playbook_dir }}/.codex-fake-gate425.sh"
+    infisical_gate425_identity: test-identity
+    infisical_project_id: test-project
+    infisical_environment: prod
+    infisical_extend_g1:
+      - name: foo
+        secret_name: FOO
+  roles:
+    - infisical-gate425-v1
