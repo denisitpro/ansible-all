@@ -5,4 +5,13 @@
   become: false
   tags: ['always', 'infisical', 'infisical-check', 'vault']
   block:
+    - name: Start Gate425 on the controller
+      ansible.builtin.command:
+        argv:
+          - open
+          - -gj
+          - "{{ infisical_gate425_app }}"
+      changed_when: false
+      check_mode: false
+
     - ansible.builtin.import_tasks: 15-get-secrets.yml

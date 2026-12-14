@@ -1,5 +1,6 @@
 ---
-infisical_gate425_executable: gate425
+infisical_gate425_app: /Applications/Gate425.app
+infisical_gate425_executable: "{{ infisical_gate425_app }}/Contents/MacOS/gate425"
 infisical_gate425_identity: "{{ lookup('ansible.builtin.env', 'GATE425_INFISICAL_IDENTITY') }}"
 infisical_project_id: ""
 infisical_environment: "prod"
