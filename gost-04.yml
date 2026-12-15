@@ -2,10 +2,10 @@
 - hosts: gost_04
   become: true
   roles:
-    - infisical-get-secrets-direct-g1
+    - infisical-gate425-v1
     - 0010-common-v5
     - docker-install
-    - tips-backend
+    # - tips-backend
     - kora-install
     - tg-notify-bot
     - redis-docker-install

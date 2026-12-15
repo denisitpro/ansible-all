@@ -1,5 +1,5 @@
 ---
-sender_api_version: "0.9.0-32aefd3"
+sender_api_version: "0.10.0-5b897f5"
 # Replaces the code default. Keep the native app origin or iOS passkeys stop working. desk-ru is the RU mirror (msk1 angie).
 sender_api_webauthn_origins: "https://notixy.app,https://desk.notixy.app,https://desk-ru.notixy.app"
 # Subscribe link: default client web origin and the RU entry hosts (msk1 angie names) mapped to the RU PWA mirror.
