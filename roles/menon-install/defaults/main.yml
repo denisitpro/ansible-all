@@ -61,6 +61,8 @@ menon_clickhouse_password: ""
 
 menon_x402_domain: ""
 menon_x402_tiers: ""
+# Comma-separated CAIP-2 ids (eip155:8453,eip155:42161,eip155:1329). Empty → not passed, binary default.
+menon_x402_networks: ""
 # true → store opens MENON_X402_DATABASE_URL only (not MENON_DATABASE_URL).
 menon_x402_api_enabled: false
 # Empty → fall back to menon_database_url.
