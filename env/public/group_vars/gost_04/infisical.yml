@@ -1,117 +1,120 @@
 ---
-infisical_project_id: "3195d55d-4423-4e4f-b74c-4d6c03f56aec"
+infisical_gate425_identity: "8c771cc5-974b-4f91-aa0c-701f76e6318f"
+# infisical_project_id: "980bc895-5757-47ed-9201-039add4f91fc" # main project notixy-ios-v2
 
 infisical_extend_g1:
-  # Kora secrets live in the dev environment of the default project.
-  - name: tg_notify_bot_token
-    environment: "dev"
-    secret_name: "TELEGRAM_BOT_TOKEN"
-  - name: tg_notify_bot_chat_id
-    environment: "dev"
-    secret_name: "KORA_NOTIFY_BOT_TELEGRAM_CHAT_ID"
-  - name: kora_rpc_url_devnet
-    environment: "dev"
-    secret_name: "KORA_RPC_URL_DEVNET"
-  - name: kora_rpc_url_mainnet
-    environment: "dev"
-    secret_name: "KORA_RPC_URL_MAINNET"
-  - name: kora_jupiter_api_key
-    environment: "dev"
-    secret_name: "KORA_JUPITER_API_KEY"
-  # Shared Postgres superuser (postgres) on this host. Environment prod, path /.
+#   # Kora secrets live in the dev environment of the default project.
+#   - name: tg_notify_bot_token
+#     environment: "dev"
+#     secret_name: "TELEGRAM_BOT_TOKEN"
+#   - name: tg_notify_bot_chat_id
+#     environment: "dev"
+#     secret_name: "KORA_NOTIFY_BOT_TELEGRAM_CHAT_ID"
+#   - name: kora_rpc_url_devnet
+#     environment: "dev"
+#     secret_name: "KORA_RPC_URL_DEVNET"
+#   - name: kora_rpc_url_mainnet
+#     environment: "dev"
+#     secret_name: "KORA_RPC_URL_MAINNET"
+#   - name: kora_jupiter_api_key
+#     environment: "dev"
+#     secret_name: "KORA_JUPITER_API_KEY"
+#   # Shared Postgres superuser (postgres) on this host. Environment prod, path /.
 
 
-# ### rate hub API
-  # Keyless CoinGecko on this host (2026-10-28), see rate-hub.yml.
-  # - name: rate_hub_coingecko_api_key
-  #   project_id: "5df29da8-f050-4b03-9e68-2ec39fc6567c"
-  #   secret_name: "COINGECKO_API_KEY"
-  - name: rate_hub_api_keys
-    project_id: "5df29da8-f050-4b03-9e68-2ec39fc6567c"
-    secret_name: "RATE_HUB_API_KEYS"
-  - name: rate_hub_postgres_password
-    project_id: "5df29da8-f050-4b03-9e68-2ec39fc6567c"
-    secret_name: "RATE_HUB_POSTGRES_PASSWORD"
+# # ### rate hub API
+#   # Keyless CoinGecko on this host (2026-10-28), see rate-hub.yml.
+#   # - name: rate_hub_coingecko_api_key
+#   #   project_id: "5df29da8-f050-4b03-9e68-2ec39fc6567c"
+#   #   secret_name: "COINGECKO_API_KEY"
+#   - name: rate_hub_api_keys
+#     project_id: "5df29da8-f050-4b03-9e68-2ec39fc6567c"
+#     secret_name: "RATE_HUB_API_KEYS"
+#   - name: rate_hub_postgres_password
+#     project_id: "5df29da8-f050-4b03-9e68-2ec39fc6567c"
+#     secret_name: "RATE_HUB_POSTGRES_PASSWORD"
 
-#### Sigma Tracker API secrets
-  - name: tracker_api_database_url
-    project_id: "9f303575-7a4d-4d7e-ac90-7a72cda2c7f1"  # sigma-tracker
-    secret_name: "SIGMA_TRACKER_API_DATABASE_URL"
-  - name: tracker_api_apns_key_id
-    project_id: "9f303575-7a4d-4d7e-ac90-7a72cda2c7f1"  # sigma-tracker
-    secret_name: "SIGMA_TRACKER_API_APNS_KEY_ID"
-  - name: tracker_api_apns_p8
-    project_id: "9f303575-7a4d-4d7e-ac90-7a72cda2c7f1"  # sigma-tracker
-    secret_name: "SIGMA_TRACKER_API_APNS_P8"
-  - name: tracker_api_apns_team_id
-    project_id: "9f303575-7a4d-4d7e-ac90-7a72cda2c7f1"  # sigma-tracker
-    secret_name: "APNS_TEAM_ID"
-  - name: tracker_api_rate_hub_api_key
-    project_id: "9f303575-7a4d-4d7e-ac90-7a72cda2c7f1"  # sigma-tracker
-    secret_name: "SIGMA_TRACKER_API_RATE_HUB_API_KEY"
-  - name: tracker_api_notixy_send_key
-    project_id: "9f303575-7a4d-4d7e-ac90-7a72cda2c7f1"  # sigma-tracker
-    secret_name: "SIGMA_TRACKER_API_NOTIXY_SEND_KEY"
-  - name: tracker_api_ankr_api_key
-    project_id: "9f303575-7a4d-4d7e-ac90-7a72cda2c7f1"  # sigma-tracker
-    secret_path: "/"
-    secret_name: "ANKR_API_KEY"
-  - name: tracker_api_helius_api_key
-    project_id: "9f303575-7a4d-4d7e-ac90-7a72cda2c7f1"  # sigma-tracker
-    secret_path: "/"
-    secret_name: "HELIUS_API_KEY"
+# #### Sigma Tracker API secrets
+#   - name: tracker_api_database_url
+#     project_id: "9f303575-7a4d-4d7e-ac90-7a72cda2c7f1"  # sigma-tracker
+#     secret_name: "SIGMA_TRACKER_API_DATABASE_URL"
+#   - name: tracker_api_apns_key_id
+#     project_id: "9f303575-7a4d-4d7e-ac90-7a72cda2c7f1"  # sigma-tracker
+#     secret_name: "SIGMA_TRACKER_API_APNS_KEY_ID"
+#   - name: tracker_api_apns_p8
+#     project_id: "9f303575-7a4d-4d7e-ac90-7a72cda2c7f1"  # sigma-tracker
+#     secret_name: "SIGMA_TRACKER_API_APNS_P8"
+#   - name: tracker_api_apns_team_id
+#     project_id: "9f303575-7a4d-4d7e-ac90-7a72cda2c7f1"  # sigma-tracker
+#     secret_name: "APNS_TEAM_ID"
+#   - name: tracker_api_rate_hub_api_key
+#     project_id: "9f303575-7a4d-4d7e-ac90-7a72cda2c7f1"  # sigma-tracker
+#     secret_name: "SIGMA_TRACKER_API_RATE_HUB_API_KEY"
+#   - name: tracker_api_notixy_send_key
+#     project_id: "9f303575-7a4d-4d7e-ac90-7a72cda2c7f1"  # sigma-tracker
+#     secret_name: "SIGMA_TRACKER_API_NOTIXY_SEND_KEY"
+#   - name: tracker_api_ankr_api_key
+#     project_id: "9f303575-7a4d-4d7e-ac90-7a72cda2c7f1"  # sigma-tracker
+#     secret_path: "/"
+#     secret_name: "ANKR_API_KEY"
+#   - name: tracker_api_helius_api_key
+#     project_id: "9f303575-7a4d-4d7e-ac90-7a72cda2c7f1"  # sigma-tracker
+#     secret_path: "/"
+#     secret_name: "HELIUS_API_KEY"
 
 
-#### Notixy API secrets (default project of this host, path "/")
+# #### Notixy API secrets (default project of this host, path "/")
   - name: notixy_api_database_url
-    project_id: "7e8540ce-b062-4a06-8e3a-1531ccafdfa7"
+    project_id: "980bc895-5757-47ed-9201-039add4f91fc"
     secret_name: "NOTIXY_API_DATABASE_URL"
   - name: notixy_api_postgres_password
-    project_id: "7e8540ce-b062-4a06-8e3a-1531ccafdfa7"
+    project_id: "980bc895-5757-47ed-9201-039add4f91fc"
     secret_name: "NOTIXY_API_POSTGRES_PASSWORD"
   - name: notixy_api_send_token
-    project_id: "7e8540ce-b062-4a06-8e3a-1531ccafdfa7"
+    project_id: "980bc895-5757-47ed-9201-039add4f91fc"
     secret_name: "NOTIXY_API_SEND_TOKEN"
   - name: notixy_api_apns_key_id
-    project_id: "7e8540ce-b062-4a06-8e3a-1531ccafdfa7"
+    project_id: "980bc895-5757-47ed-9201-039add4f91fc"
     secret_name: "NOTIXY_API_APNS_KEY_ID"
   - name: notixy_api_apns_p8
-    project_id: "7e8540ce-b062-4a06-8e3a-1531ccafdfa7"
+    project_id: "980bc895-5757-47ed-9201-039add4f91fc"
     secret_name: "NOTIXY_API_APNS_P8"
   - name: notixy_api_apns_team_id
-    project_id: "7e8540ce-b062-4a06-8e3a-1531ccafdfa7"
+    project_id: "980bc895-5757-47ed-9201-039add4f91fc"
     secret_name: "NOTIXY_API_APNS_TEAM_ID"
   - name: notixy_api_sender_api_token
-    project_id: "7e8540ce-b062-4a06-8e3a-1531ccafdfa7"
+    project_id: "980bc895-5757-47ed-9201-039add4f91fc"
     secret_name: "NOTIXY_API_SENDER_API_TOKEN"
   - name: notixy_api_webpush_vapid_public_key
-    project_id: "7e8540ce-b062-4a06-8e3a-1531ccafdfa7"
+    project_id: "980bc895-5757-47ed-9201-039add4f91fc"
     secret_name: "NOTIXY_API_WEBPUSH_VAPID_PUBLIC_KEY"
   - name: notixy_api_webpush_vapid_private_key
-    project_id: "7e8540ce-b062-4a06-8e3a-1531ccafdfa7"
+    project_id: "980bc895-5757-47ed-9201-039add4f91fc"
     secret_name: "NOTIXY_API_WEBPUSH_VAPID_PRIVATE_KEY"
 
 #### Sender API secrets (same project as Notixy API)
   - name: psql_postgres_password
-    project_id: "7e8540ce-b062-4a06-8e3a-1531ccafdfa7"
+    project_id: "980bc895-5757-47ed-9201-039add4f91fc"
     secret_name: "PSQL_POSTGRES_PASSWORD"
   - name: sender_api_notixy_token
-    project_id: "7e8540ce-b062-4a06-8e3a-1531ccafdfa7"
+    project_id: "980bc895-5757-47ed-9201-039add4f91fc"
     secret_name: "SENDER_API_NOTIXY_TOKEN"
   - name: sender_api_postgres_password
-    project_id: "7e8540ce-b062-4a06-8e3a-1531ccafdfa7"
+    project_id: "980bc895-5757-47ed-9201-039add4f91fc"
     secret_name: "SENDER_API_POSTGRES_PASSWORD"
   - name: sender_api_bootstrap_operator_login
-    project_id: "7e8540ce-b062-4a06-8e3a-1531ccafdfa7"
+    project_id: "980bc895-5757-47ed-9201-039add4f91fc"
     secret_name: "SENDER_API_BOOTSTRAP_OPERATOR_LOGIN"
   - name: sender_api_bootstrap_operator_password
-    project_id: "7e8540ce-b062-4a06-8e3a-1531ccafdfa7"
+    project_id: "980bc895-5757-47ed-9201-039add4f91fc"
     secret_name: "SENDER_API_BOOTSTRAP_OPERATOR_PASSWORD"
 
 #### new resend (APNs reuses the notixy_api_apns_* secrets)
   - name: sender_api_resend_api_key
-    project_id: "7e8540ce-b062-4a06-8e3a-1531ccafdfa7"
+    project_id: "980bc895-5757-47ed-9201-039add4f91fc"
     secret_name: "SENDER_API_RESEND_API_KEY"
-  - name: traktor_arc_key
-    project_id: "PLACEHOLDER_TRAKTOR_INFISICAL_PROJECT_ID"
-    secret_name: "TRAKTOR_ARC_KEY"
+
+#### TRAKTOR SECTIONS
+  # - name: traktor_arc_key
+  #   project_id: "PLACEHOLDER_TRAKTOR_INFISICAL_PROJECT_ID"
+  #   secret_name: "TRAKTOR_ARC_KEY"

@@ -45,6 +45,7 @@ menon_redis_url: "127.0.0.1:6379"
 menon_x402_api_enabled: true
 menon_x402_domain: "ai-get.top"
 menon_x402_tiers: "1h,1h-name,1d"
+menon_x402_networks: "eip155:8453,eip155:42161"
 menon_x402_payto: "{{ infisical_dict_users_secret_g1.menon_x402_payto }}"
 menon_x402_mx_hostname: "mail.ai-get.top"
 menon_x402_database_url: "{{ infisical_dict_users_secret_g1.menon_x402_database_url }}"

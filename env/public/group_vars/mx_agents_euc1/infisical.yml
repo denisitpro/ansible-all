@@ -1,19 +1,17 @@
 ---
 # Infisical project for menon. Secrets are read through Gate425 on the
 # controller; entries may override the default identity below.
-infisical_project_id: "8d5fd91d-c4b6-4089-b5be-6910bb10a654"
+infisical_project_id: "20eed765-260f-47a9-b810-7e7fc3c8224c"
 infisical_environment: "prod"
-infisical_gate425_identity: "c040a931-28a8-40e9-9851-6b62f7676f1d"
+infisical_gate425_identity: "8c771cc5-974b-4f91-aa0c-701f76e6318f"
 
 infisical_extend_g1:
   - name: menon_admin_token
-    identity: "c040a931-28a8-40e9-9851-6b62f7676f1d"
-    project_id: "8d5fd91d-c4b6-4089-b5be-6910bb10a654"
+    identity: "8c771cc5-974b-4f91-aa0c-701f76e6318f"
+    project_id: "20eed765-260f-47a9-b810-7e7fc3c8224c"
     environment: "prod"
     secret_path: "/"
     secret_name: "MENON_ADMIN_TOKEN"
-  # - name: menon_x402_paytoaaaaa
-  #   secret_name: "AAAAAAANON_X402_PAYTO"
   - name: menon_x402_payto
     secret_name: "MENON_X402_PAYTO"
   - name: menon_x402_database_url
