@@ -1,5 +1,5 @@
 ---
-sender_api_version: "0.10.0-5b897f5"
+sender_api_version: "0.11.0"
 # Replaces the code default. Keep the native app origin or iOS passkeys stop working. desk-ru is the RU mirror (msk1 angie).
 sender_api_webauthn_origins: "https://notixy.app,https://desk.notixy.app,https://desk-ru.notixy.app"
 # Subscribe link: default client web origin and the RU entry hosts (msk1 angie names) mapped to the RU PWA mirror.
@@ -8,7 +8,7 @@ sender_api_client_web_url_by_host: "sender-api-ru.sky-1.org=https://ru.client.no
 # Purge worker container (sender-api#590) on for this env.
 sender_api_purge_enabled: true
 # Loopback port of the sender-web container. Angie upstream sender_web points here.
-sender_web_version: "0.8.0-cc7c44c"
+sender_web_version: "0.9.0"
 sender_web_port: 8092
 sender_web_api_url: "http://127.0.0.1:8091"
 
