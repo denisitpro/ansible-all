@@ -16,6 +16,3 @@
     - sender-api
     - traktor-install
     - angie-install-g2
-# use cloudflare firewall
-    # - ufw-base-configure
-    # - ufw-rules-tf-g2

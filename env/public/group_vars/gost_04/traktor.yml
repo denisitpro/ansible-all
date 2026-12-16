@@ -1,10 +1,24 @@
 ---
 traktor_version: "0.3.0"
 
+# Chain write to Arc testnet (traktor-2: docs/reference/arc-test-wallet.md; operations.md, "Chain link
+# batches"). The code knows the registry contract of chain 5042002. The wallet key is the Infisical
+# entry traktor_arc_key (infisical.yml); while that entry is commented out the key is empty and the
+# role leaves the chain writer off.
+traktor_snapshot_rpc: "https://rpc.testnet.arc.io"
+traktor_snapshot_chain_id: 5042002
+traktor_snapshot_key: "{{ (infisical_dict_users_secret_g1 | default({})).traktor_arc_key | default('') }}"
+
+# HTTPS-only announcer: the angie vhost earth-1.beta-82.win behind Cloudflare is the only way in
+# (traktor-2: traktor/docs/reference/config.md, "HTTPS-only announcer"). No d32t and no UDP socket
+# is bound, and the contact names the URL alone, so the descriptor carries no address of this host.
+# TRAKTOR_CONTACT_SOCKETS stays unset: with the crypto listen off it refuses to start.
 traktor_env:
-  # angie vhost earth-1.beta-82.win behind Cloudflare
   TRAKTOR_CRYPTO_URL: "https://earth-1.beta-82.win/"
-  TRAKTOR_CONTACT_SOCKETS: >-
-    {{ ((['[' ~ ansible_default_ipv6.address ~ ']:6971'] if ansible_default_ipv6.address is defined else [])
-    + ([ansible_default_ipv4.address ~ ':6971'] if ansible_default_ipv4.address is defined else []))
-    | join(',') }}
+  TRAKTOR_CRYPTO_LISTEN: "off"
+  TRAKTOR_UDP_LISTEN: "off"
+  # Both run on UDP and default to true: with the crypto listen off either one refuses to start.
+  TRAKTOR_DHT32: false
+  TRAKTOR_INTRODUCER: false
+  # The BEP 5 DHT is a separate switch; on, it binds :6881 on every address.
+  TRAKTOR_DHT: false

@@ -1,4 +1,17 @@
 ---
+# traktor-2 snapshot.ReadKeyFile: the key file must be 32 bytes of hex (64 digits, optional 0x). Any other
+# length makes the process exit at start ("chain key: snapshot: key file: want 32 bytes of hex") and
+# docker restarts it in a loop. Stop here, before anything is written to the host.
+- name: assert the chain wallet key is 64 hex digits - traktor
+  ansible.builtin.assert:
+    that: traktor_snapshot_key | trim is match('^(0[xX])?[0-9a-fA-F]{64}$')
+    fail_msg: >-
+      The chain wallet key (Infisical traktor_arc_key) is not 32 bytes of hex: it has
+      {{ (traktor_snapshot_key | trim | regex_replace('^0[xX]', '')) | length }} usable characters, want 64.
+      Fix the secret value; traktor exits at start with this key.
+    quiet: true
+  when: traktor_snapshot_key | default('') | length > 0
+
 - name: create docker folder
   ansible.builtin.file:
     path: "{{ item }}"
