@@ -6,5 +6,9 @@ traktor_compose_path: "/opt/docker/traktor"
 traktor_base_path: /opt/traktor
 traktor_data_path: "{{ traktor_base_path }}/data"
 
+# Chain write: on only when a group gives the wallet key (one line of 32-byte hex, from Infisical).
+# The group then also sets traktor_snapshot_rpc and traktor_snapshot_chain_id.
+traktor_snapshot_key: ""
+
 # Any other TRAKTOR_* variable of a group, rendered as is. Only what differs from the program's default.
 traktor_env: {}

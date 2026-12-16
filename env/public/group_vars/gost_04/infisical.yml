@@ -62,59 +62,59 @@ infisical_extend_g1:
 #     secret_path: "/"
 #     secret_name: "HELIUS_API_KEY"
 
-
-# #### Notixy API secrets (default project of this host, path "/")
-  - name: notixy_api_database_url
-    project_id: "980bc895-5757-47ed-9201-039add4f91fc"
-    secret_name: "NOTIXY_API_DATABASE_URL"
-  - name: notixy_api_postgres_password
-    project_id: "980bc895-5757-47ed-9201-039add4f91fc"
-    secret_name: "NOTIXY_API_POSTGRES_PASSWORD"
-  - name: notixy_api_send_token
-    project_id: "980bc895-5757-47ed-9201-039add4f91fc"
-    secret_name: "NOTIXY_API_SEND_TOKEN"
-  - name: notixy_api_apns_key_id
-    project_id: "980bc895-5757-47ed-9201-039add4f91fc"
-    secret_name: "NOTIXY_API_APNS_KEY_ID"
-  - name: notixy_api_apns_p8
-    project_id: "980bc895-5757-47ed-9201-039add4f91fc"
-    secret_name: "NOTIXY_API_APNS_P8"
-  - name: notixy_api_apns_team_id
-    project_id: "980bc895-5757-47ed-9201-039add4f91fc"
-    secret_name: "NOTIXY_API_APNS_TEAM_ID"
-  - name: notixy_api_sender_api_token
-    project_id: "980bc895-5757-47ed-9201-039add4f91fc"
-    secret_name: "NOTIXY_API_SENDER_API_TOKEN"
-  - name: notixy_api_webpush_vapid_public_key
-    project_id: "980bc895-5757-47ed-9201-039add4f91fc"
-    secret_name: "NOTIXY_API_WEBPUSH_VAPID_PUBLIC_KEY"
-  - name: notixy_api_webpush_vapid_private_key
-    project_id: "980bc895-5757-47ed-9201-039add4f91fc"
-    secret_name: "NOTIXY_API_WEBPUSH_VAPID_PRIVATE_KEY"
-
-#### Sender API secrets (same project as Notixy API)
-  - name: psql_postgres_password
-    project_id: "980bc895-5757-47ed-9201-039add4f91fc"
-    secret_name: "PSQL_POSTGRES_PASSWORD"
-  - name: sender_api_notixy_token
-    project_id: "980bc895-5757-47ed-9201-039add4f91fc"
-    secret_name: "SENDER_API_NOTIXY_TOKEN"
-  - name: sender_api_postgres_password
-    project_id: "980bc895-5757-47ed-9201-039add4f91fc"
-    secret_name: "SENDER_API_POSTGRES_PASSWORD"
-  - name: sender_api_bootstrap_operator_login
-    project_id: "980bc895-5757-47ed-9201-039add4f91fc"
-    secret_name: "SENDER_API_BOOTSTRAP_OPERATOR_LOGIN"
-  - name: sender_api_bootstrap_operator_password
-    project_id: "980bc895-5757-47ed-9201-039add4f91fc"
-    secret_name: "SENDER_API_BOOTSTRAP_OPERATOR_PASSWORD"
-
-#### new resend (APNs reuses the notixy_api_apns_* secrets)
-  - name: sender_api_resend_api_key
-    project_id: "980bc895-5757-47ed-9201-039add4f91fc"
-    secret_name: "SENDER_API_RESEND_API_KEY"
+# 
+# # #### Notixy API secrets (default project of this host, path "/")
+#   - name: notixy_api_database_url
+#     project_id: "980bc895-5757-47ed-9201-039add4f91fc"
+#     secret_name: "NOTIXY_API_DATABASE_URL"
+#   - name: notixy_api_postgres_password
+#     project_id: "980bc895-5757-47ed-9201-039add4f91fc"
+#     secret_name: "NOTIXY_API_POSTGRES_PASSWORD"
+#   - name: notixy_api_send_token
+#     project_id: "980bc895-5757-47ed-9201-039add4f91fc"
+#     secret_name: "NOTIXY_API_SEND_TOKEN"
+#   - name: notixy_api_apns_key_id
+#     project_id: "980bc895-5757-47ed-9201-039add4f91fc"
+#     secret_name: "NOTIXY_API_APNS_KEY_ID"
+#   - name: notixy_api_apns_p8
+#     project_id: "980bc895-5757-47ed-9201-039add4f91fc"
+#     secret_name: "NOTIXY_API_APNS_P8"
+#   - name: notixy_api_apns_team_id
+#     project_id: "980bc895-5757-47ed-9201-039add4f91fc"
+#     secret_name: "NOTIXY_API_APNS_TEAM_ID"
+#   - name: notixy_api_sender_api_token
+#     project_id: "980bc895-5757-47ed-9201-039add4f91fc"
+#     secret_name: "NOTIXY_API_SENDER_API_TOKEN"
+#   - name: notixy_api_webpush_vapid_public_key
+#     project_id: "980bc895-5757-47ed-9201-039add4f91fc"
+#     secret_name: "NOTIXY_API_WEBPUSH_VAPID_PUBLIC_KEY"
+#   - name: notixy_api_webpush_vapid_private_key
+#     project_id: "980bc895-5757-47ed-9201-039add4f91fc"
+#     secret_name: "NOTIXY_API_WEBPUSH_VAPID_PRIVATE_KEY"
+# 
+# #### Sender API secrets (same project as Notixy API)
+#   - name: psql_postgres_password
+#     project_id: "980bc895-5757-47ed-9201-039add4f91fc"
+#     secret_name: "PSQL_POSTGRES_PASSWORD"
+#   - name: sender_api_notixy_token
+#     project_id: "980bc895-5757-47ed-9201-039add4f91fc"
+#     secret_name: "SENDER_API_NOTIXY_TOKEN"
+#   - name: sender_api_postgres_password
+#     project_id: "980bc895-5757-47ed-9201-039add4f91fc"
+#     secret_name: "SENDER_API_POSTGRES_PASSWORD"
+#   - name: sender_api_bootstrap_operator_login
+#     project_id: "980bc895-5757-47ed-9201-039add4f91fc"
+#     secret_name: "SENDER_API_BOOTSTRAP_OPERATOR_LOGIN"
+#   - name: sender_api_bootstrap_operator_password
+#     project_id: "980bc895-5757-47ed-9201-039add4f91fc"
+#     secret_name: "SENDER_API_BOOTSTRAP_OPERATOR_PASSWORD"
+# 
+# #### new resend (APNs reuses the notixy_api_apns_* secrets)
+#   - name: sender_api_resend_api_key
+#     project_id: "980bc895-5757-47ed-9201-039add4f91fc"
+#     secret_name: "SENDER_API_RESEND_API_KEY"
 
 #### TRAKTOR SECTIONS
-  # - name: traktor_arc_key
-  #   project_id: "PLACEHOLDER_TRAKTOR_INFISICAL_PROJECT_ID"
-  #   secret_name: "TRAKTOR_ARC_KEY"
+  - name: traktor_arc_key
+    project_id: "767c84a4-ee66-473b-bb51-07fec1b32722"
+    secret_name: "TRAKTOR_ARC_KEY"
