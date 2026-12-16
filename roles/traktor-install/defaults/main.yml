@@ -3,7 +3,8 @@ traktor_image: "denisitpro/traktor-2"
 traktor_version: "latest"
 
 traktor_compose_path: "/opt/docker/traktor"
-
-
-traktor_base_path: /opt/valkey
+traktor_base_path: /opt/traktor
 traktor_data_path: "{{ traktor_base_path }}/data"
+
+# Any other TRAKTOR_* variable of a group, rendered as is. Only what differs from the program's default.
+traktor_env: {}
