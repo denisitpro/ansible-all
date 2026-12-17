@@ -48,6 +48,12 @@ nginx:
       config_file: "angie2-remote-proxy-g1.conf.j2"
       proxy_target: "sigma-tracker-api.sky-1.org"
       client_max_body_size: 50M
+    # Same remote-proxy logic → gost_04 earth-1
+    - servername: "earth-2.beta-82.win"
+      domain: "acme"
+      config_file: "angie2-remote-proxy-g1.conf.j2"
+      proxy_target: "earth-1.beta-82.win"
+      client_max_body_size: 50M
     - servername: "notixy.top"
       domain: "acme"
       config_file: "angie2-remote-proxy-g1.conf.j2"
