@@ -10,7 +10,7 @@ nginx_logs_stdout: true
 
 nginx:
   vhosts:
-    - servername: "fsn1-brain-01.beta-82.win"
+    - servername: "brain.beta-82.win"
       domain: "selfsign"
       config_file: "angie2-general-g4.conf.j2"
       upstream_protocol: http
