@@ -1,0 +1,4 @@
+---
+pgvector_container: psql
+pgvector_admin_user: postgres
+pgvector_database: ""
