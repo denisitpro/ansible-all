@@ -1,0 +1,14 @@
+---
+psql_main_version: 18
+psql_node_data_path: "{{ psql_base_path }}/db/{{ psql_main_version }}"
+psql_docker_data_path: "/var/lib/postgresql/{{ psql_main_version }}/docker"
+psql_docker_user_uid: 70
+psql_docker_user_gid: 70
+psql_hba_acl_allow_all: false
+psql_default_db_password: "{{ m3_postgres_admin_password }}"
+psql_users:
+  - name: m3
+    password: "{{ m3_postgres_password }}"
+psql_db:
+  - name: m3
+    owner: m3

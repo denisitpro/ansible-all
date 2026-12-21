@@ -5,3 +5,11 @@
     dest: "{{ m3_compose_path }}/docker-compose.yml"
     mode: '0600'
   notify: recreate-docker m3-install
+
+- name: apply M3 configuration
+  ansible.builtin.meta: flush_handlers
+
+- name: start M3
+  community.docker.docker_compose_v2:
+    project_src: "{{ m3_compose_path }}"
+    state: present

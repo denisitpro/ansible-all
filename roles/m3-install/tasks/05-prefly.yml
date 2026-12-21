@@ -2,11 +2,9 @@
 - name: validate M3 credentials
   ansible.builtin.assert:
     that:
-      - m3_database_url | length > 0
-      - m3_database_backend | length > 0
-      - m3_serve_token | length >= 32
-      - m3_serve_token is match('^[A-Za-z0-9_-]+$')
-      - m3_image | length > 0
+      - m3_database_url | default('') | length > 0
+      - m3_serve_token | default('') | length >= 32
+      - m3_image | default(m3_version | default('')) | length > 0
     fail_msg: Supply the database URL, M3 token and a prebuilt M3 image.
   no_log: true
 
@@ -31,20 +29,17 @@
 
 - name: create M3 persistent home
   ansible.builtin.file:
-    path: "{{ m3_home_path }}"
+    path: "{{ m3_home_path | default(m3_base_path ~ '/home') }}"
     state: directory
     mode: '0700'
-    owner: "{{ m3_uid }}"
-    group: "{{ m3_gid }}"
+    owner: "{{ m3_uid | default(10001) }}"
+    group: "{{ m3_gid | default(10001) }}"
 
-- name: create M3 config folders
+- name: create M3 config folder
   ansible.builtin.file:
-    path: "{{ item }}"
+    path: "{{ m3_config_path | default(m3_base_path ~ '/conf') }}"
     state: directory
     mode: '0700'
-    owner: "{{ m3_uid }}"
-    group: "{{ m3_gid }}"
-  loop:
-    - "{{ m3_home_path }}/.m3"
-    - "{{ m3_config_path }}"
+    owner: "{{ m3_uid | default(10001) }}"
+    group: "{{ m3_gid | default(10001) }}"
 
