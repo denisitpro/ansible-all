@@ -1,0 +1,19 @@
+---
+- name: copy M3 config
+  ansible.builtin.template:
+    src: m3_config.toml.j2
+    dest: "{{ m3_config_path }}/m3_config.toml"
+    owner: "{{ m3_uid }}"
+    group: "{{ m3_gid }}"
+    mode: '0600'
+  notify: recreate-docker m3-install
+
+- name: copy M3 secrets
+  ansible.builtin.template:
+    src: m3_secrets.toml.j2
+    dest: "{{ m3_config_path }}/m3_secrets.toml"
+    owner: "{{ m3_uid }}"
+    group: "{{ m3_gid }}"
+    mode: '0600'
+  no_log: true
+  notify: recreate-docker m3-install

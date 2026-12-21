@@ -1,0 +1,15 @@
+---
+- ansible.builtin.import_tasks: 05-prefly.yml
+  tags:
+    - m3
+    - m3-prefly
+
+- ansible.builtin.import_tasks: 10-configure.yml
+  tags:
+    - m3
+    - m3-config
+
+- ansible.builtin.import_tasks: 15-launch.yml
+  tags:
+    - m3
+    - m3-compose

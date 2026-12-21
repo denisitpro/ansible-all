@@ -1,0 +1,16 @@
+## {{ ansible_managed }} ##
+
+services:
+  m3:
+    image: {{ m3_image }}
+    container_name: m3
+    network_mode: host
+    command: ["serve", "--host", "127.0.0.1", "--port", "{{ m3_port }}"]
+    volumes:
+      - {{ m3_home_path }}:/data
+    restart: "{{ m3_restart | default('always') }}"
+    logging:
+      driver: json-file
+      options:
+        max-size: 100m
+        max-file: '2'

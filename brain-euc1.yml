@@ -1,0 +1,40 @@
+---
+- hosts: brain_euc1
+  become: true
+  vars:
+    psql_main_version: 18
+    psql_node_data_path: "{{ psql_base_path }}/db/{{ psql_main_version }}"
+    psql_docker_data_path: "/var/lib/postgresql/{{ psql_main_version }}/docker"
+    psql_docker_user_uid: 70
+    psql_docker_user_gid: 70
+    psql_hba_acl_allow_all: false
+    psql_default_db_password: "{{ m3_postgres_admin_password }}"
+    psql_users:
+      - name: m3
+        password: "{{ m3_postgres_password }}"
+    psql_db:
+      - name: m3
+        owner: m3
+    m3_database_backend: postgres
+    m3_database_url: "postgresql://m3:{{ m3_postgres_password | urlencode }}@127.0.0.1:{{ psql_port }}/m3"
+  pre_tasks:
+    - name: Check credentials and image inputs
+      ansible.builtin.assert:
+        that:
+          - m3_postgres_admin_password | default('') | length >= 20
+          - m3_postgres_password | default('') | length >= 20
+          - m3_postgres_admin_password | default('') is match('^[A-Za-z0-9_-]+$')
+          - m3_postgres_password | default('') is match('^[A-Za-z0-9_-]+$')
+          - m3_serve_token | default('') | length >= 32
+          - m3_serve_token | default('') is match('^[A-Za-z0-9_-]+$')
+          - m3_image | default('') | length > 0
+        fail_msg: Supply PostgreSQL credentials, M3 token and a prebuilt M3 image.
+      no_log: true
+  roles:
+    # - local-users-management-g2
+    # - infisical-gate425-v1
+    - 0010-common-v5
+    - docker-install
+    - psql-compose-install
+    - m3-install
+

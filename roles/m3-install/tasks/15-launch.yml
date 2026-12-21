@@ -1,0 +1,7 @@
+---
+- name: copy compose-file - M3
+  ansible.builtin.template:
+    src: docker-compose.m3.yml.j2
+    dest: "{{ m3_compose_path }}/docker-compose.yml"
+    mode: '0600'
+  notify: recreate-docker m3-install

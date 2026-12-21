@@ -1,0 +1,11 @@
+---
+- name: recreate-docker m3-install
+  community.docker.docker_compose_v2:
+    project_src: "{{ m3_compose_path }}"
+    state: present
+    recreate: always
+
+- name: restart-docker m3-install
+  community.docker.docker_compose_v2:
+    project_src: "{{ m3_compose_path }}"
+    state: restarted
