@@ -108,7 +108,7 @@ infisical_extend_g1:
 #   - name: sender_api_bootstrap_operator_password
 #     project_id: "980bc895-5757-47ed-9201-039add4f91fc"
 #     secret_name: "SENDER_API_BOOTSTRAP_OPERATOR_PASSWORD"
-# 
+#
 # #### new resend (APNs reuses the notixy_api_apns_* secrets)
 #   - name: sender_api_resend_api_key
 #     project_id: "980bc895-5757-47ed-9201-039add4f91fc"

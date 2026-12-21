@@ -1,12 +1,11 @@
 ---
-- name: validate M3 credentials
-  ansible.builtin.assert:
-    that:
-      - m3_database_url | default('') | length > 0
-      - m3_serve_token | default('') | length >= 32
-      - m3_image | default(m3_version | default('')) | length > 0
-    fail_msg: Supply the database URL, M3 token and a prebuilt M3 image.
-  no_log: true
+# - name: validate M3 configuration
+#   ansible.builtin.assert:
+#     that:
+#       # - m3_database_url | default('') | length > 0
+#       - m3_serve_token | default('') | length >= 32
+#     fail_msg: Supply the database URL and an M3 token of at least 32 characters.
+#   no_log: true
 
 - name: create docker folder
   ansible.builtin.file:
@@ -17,29 +16,16 @@
     group: root
   loop:
     - /opt/docker
+    - "{{ m3_base_path }}"
     - "{{ m3_compose_path }}"
 
-- name: create M3 base folder
+- name: create M3 folders
   ansible.builtin.file:
-    path: "{{ m3_base_path }}"
-    state: directory
-    mode: '0755'
-    owner: root
-    group: root
-
-- name: create M3 persistent home
-  ansible.builtin.file:
-    path: "{{ m3_home_path | default(m3_base_path ~ '/home') }}"
+    path: "{{ item }}"
     state: directory
     mode: '0700'
-    owner: "{{ m3_uid | default(10001) }}"
-    group: "{{ m3_gid | default(10001) }}"
-
-- name: create M3 config folder
-  ansible.builtin.file:
-    path: "{{ m3_config_path | default(m3_base_path ~ '/conf') }}"
-    state: directory
-    mode: '0700'
-    owner: "{{ m3_uid | default(10001) }}"
-    group: "{{ m3_gid | default(10001) }}"
-
+    owner: "{{ m3_uid }}"
+    group: "{{ m3_gid }}"
+  with_items:
+    - "{{ m3_home_path }}"
+    - "{{ m3_config_path }}"

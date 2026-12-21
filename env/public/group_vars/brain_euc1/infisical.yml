@@ -1,0 +1,11 @@
+---
+infisical_gate425_identity: "8c771cc5-974b-4f91-aa0c-701f76e6318f"
+infisical_project_id: "4fd5bfb2-7f83-46ee-928c-834ec8ad733b"
+
+infisical_extend_g1:
+  - name: m3_serve_token
+    secret_name: "M3_SERVE_TOKEN"
+  - name: m3_postgres_password
+    secret_name: "M3_POSTGRES_PASSWORD"
+  - name: m3_postgres_admin_password
+    secret_name: "M3_POSTGRES_ADMIN_PASSWORD"

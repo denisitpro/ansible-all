@@ -1,3 +1,6 @@
 ---
 m3_version: "2026.10.25.0-48b94aa"
-m3_database_url: "postgresql://m3:{{ m3_postgres_password | urlencode }}@127.0.0.1:{{ psql_port }}/m3"
+m3_serve_token: "{{ infisical_dict_users_secret_g1.m3_serve_token }}"
+m3_postgres_password: "{{ infisical_dict_users_secret_g1.m3_postgres_password }}"
+m3_postgres_admin_password: "{{ infisical_dict_users_secret_g1.m3_postgres_admin_password }}"
+m3_database_url: "postgresql://m3:{{ m3_postgres_password | urlencode }}@127.0.0.1:{{ m3_postgres_port }}/m3"
