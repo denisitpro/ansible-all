@@ -27,15 +27,6 @@
     - psql-docker
     - psql-ssl
 
-# todo need refactore
-# - name: Import consul
-#   ansible.builtin.import_tasks: 30-consul.yml
-#   when: consul_service_reg is defined
-#   tags:
-#     - psql
-#     - psql-docker
-#     - psql-consul
-
 - name: Import compose
   ansible.builtin.import_tasks: 40-compose.yml
   tags:

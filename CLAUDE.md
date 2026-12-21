@@ -22,3 +22,12 @@ Default posture in this repo: **edit code only**. The model is a helper in the o
 - Agents work in the main working tree (`/Users/gamma/git/personal/ansible-all`) on the branch currently checked out — no `isolation: "worktree"`. The owner reviews changes in place.
 - Agent briefs carry the line `WORKTREE-OPT-OUT: /Users/gamma/git/personal/ansible-all (repo rule)` so the PreToolUse hook allows the non-isolated agent.
 - One writing agent at a time in this tree.
+
+## Naming
+
+- Name files and directories in lowercase kebab-case, including Ansible templates and generated config filenames (for example, `m3-config.toml.j2` → `m3-config.toml`). Name Ansible variables in snake_case. Keep underscores in variable names only; do not use them in filenames or directory names. Preserve names required by external applications or formats when they are not chosen by this repository (for example, keys inside an application config file).
+
+## Trace integrations end to end
+
+- Before reporting an integration change complete, trace the value or behavior from its source through every intermediate layer to the final consumer. Compare with a working example in this repository. For secrets, verify the declaration name, provider output key, inventory variable mapping, and role or template consumer all match. Editing only one layer is not completion. If a value is missing, complete independent wiring and leave a clear placeholder for the owner.
+

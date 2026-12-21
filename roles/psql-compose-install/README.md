@@ -38,6 +38,6 @@ psql_replica_nodes:
 - "<DNS имя реплики2>"
 
 5 - переключить старые реплики на новый мастер -
-ansible-playbook psql-dev-c3-dev.yml -i inventory site.yml -t psql-replication \
+ansible-playbook -i inventory site.yml -t psql-replication \
 --limit <имена реплик для переключения> \
 -e psql_force_create_replica=true
