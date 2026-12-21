@@ -5,7 +5,16 @@ services:
     image: "{{ m3_image | default('denisitpro/m3-memory') }}:{{ m3_version | default('latest') }}"
     container_name: m3
     network_mode: host
-    command: ["serve", "--host", "{{ m3_bind_addr | default('127.0.0.1') }}", "--port", "{{ m3_port | default(8080) }}"]
+    command:
+      - serve
+      - --host
+      - "{{ m3_bind_addr | default('127.0.0.1') }}"
+      - --port
+      - "{{ m3_port | default(8080) }}"
+{% if m3_public_host is defined %}
+      - --public-host
+      - "{{ m3_public_host }}"
+{% endif %}
     environment:
       M3_CONFIG_ROOT: /config
     volumes:
