@@ -1,0 +1,19 @@
+## {{ ansible_managed }} ##
+
+services:
+  m3:
+    image: {{ m3_image | default('denisitpro/m3-memory:' ~ (m3_version | default(''))) }}
+    container_name: m3
+    network_mode: host
+    command: ["serve", "--host", "{{ m3_bind_addr | default('127.0.0.1') }}", "--port", "{{ m3_port | default(8080) }}"]
+    environment:
+      M3_CONFIG_ROOT: /config
+    volumes:
+      - {{ m3_home_path | default(m3_base_path ~ '/home') }}:/data
+      - {{ m3_config_path | default(m3_base_path ~ '/conf') }}:/config:ro
+    restart: "{{ m3_restart | default('always') }}"
+    logging:
+      driver: json-file
+      options:
+        max-size: 100m
+        max-file: '2'

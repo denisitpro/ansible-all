@@ -1,0 +1,2 @@
+[db]
+backend = {{ m3_database_backend | default('postgres') | to_json }}

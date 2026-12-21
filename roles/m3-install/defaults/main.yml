@@ -1,0 +1,3 @@
+---
+m3_compose_path: "/opt/docker/m3"
+m3_base_path: "/opt/m3"

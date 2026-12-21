@@ -1,0 +1,3 @@
+---
+m3_version: "2026.10.25.0-48b94aa"
+m3_database_url: "postgresql://m3:{{ m3_postgres_password | urlencode }}@127.0.0.1:{{ psql_port }}/m3"
