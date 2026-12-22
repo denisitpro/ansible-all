@@ -1,0 +1,15 @@
+---
+- ansible.builtin.import_tasks: 05-prefly.yml
+  tags:
+    - surrealdb
+    - surrealdb-prefly
+
+- ansible.builtin.import_tasks: 10-configure.yml
+  tags:
+    - surrealdb
+    - surrealdb-config
+
+- ansible.builtin.import_tasks: 15-launch.yml
+  tags:
+    - surrealdb
+    - surrealdb-compose

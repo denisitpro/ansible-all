@@ -1,0 +1,16 @@
+---
+surrealdb_image: "surrealdb/surrealdb"
+surrealdb_version: "v4.1.2"
+surrealdb_compose_path: "/opt/docker/surrealdb"
+surrealdb_base_path: "/opt/surrealdb"
+surrealdb_data_path: "{{ surrealdb_base_path }}/data"
+# nonroot user of the official image
+surrealdb_uid: 65532
+surrealdb_gid: 65532
+surrealdb_bind_addr: "127.0.0.1"
+surrealdb_port: 8000
+# SurrealKV block cache, bytes (512 MiB). Unset, it takes about half of the host RAM.
+surrealdb_block_cache_bytes: 536870912
+# Root credentials create the first root user only; changing them later does not rotate it.
+surrealdb_root_user: "root"
+surrealdb_root_password: "changeme"

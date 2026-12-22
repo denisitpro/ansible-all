@@ -8,4 +8,5 @@
     - psql-compose-install
     - pgvector-install
     - m3-memory-install
+    - surrealdb-install
     - angie-install-g2

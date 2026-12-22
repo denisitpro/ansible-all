@@ -1,0 +1,15 @@
+---
+- name: copy compose-file - SurrealDB
+  ansible.builtin.template:
+    src: docker-compose.surrealdb.yml.j2
+    dest: "{{ surrealdb_compose_path }}/docker-compose.yml"
+    mode: '0600'
+  notify: recreate-docker surrealdb-install
+
+- name: apply SurrealDB configuration
+  ansible.builtin.meta: flush_handlers
+
+- name: start SurrealDB
+  community.docker.docker_compose_v2:
+    project_src: "{{ surrealdb_compose_path }}"
+    state: present
