@@ -7,5 +7,5 @@
     - docker-install
     - psql-compose-install
     - pgvector-install
-    - m3-install
+    - m3-memory-install
     - angie-install-g2
