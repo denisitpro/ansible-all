@@ -9,7 +9,7 @@ menon_cleaner_version: "0.1.9-022ea19"
 # set false, and first delete rows 23 and 24 from schema_migrations (the Go store refuses
 # to start on migrations it does not know).
 menon_x402_rattle_enabled: true
-menon_x402_rattle_version: "0.2.0-e1ef44d"
+menon_x402_rattle_version: "0.2.1-34dd5ba"
 menon_compose_remove_orphans: true
 
 menon_postgres_enabled: false
