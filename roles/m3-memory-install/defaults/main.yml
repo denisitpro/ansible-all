@@ -1,8 +1,10 @@
 ---
 m3_compose_path: "/opt/docker/m3"
 m3_base_path: "/opt/m3"
-m3_home_path: "{{ m3_base_path }}/home"
+m3_server_path: "{{ m3_base_path }}/server"
+m3_embedder_path: "{{ m3_base_path }}/embedder"
 m3_config_path: "{{ m3_base_path }}/conf"
 m3_uid: 10001
 m3_gid: 10001
 m3_postgres_port: 5432
+m3_embedder_enabled: true

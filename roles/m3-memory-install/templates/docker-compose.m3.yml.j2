@@ -1,0 +1,53 @@
+## {{ ansible_managed }} ##
+
+services:
+  m3-serve:
+    image: "{{ m3_image | default('denisitpro/m3-memory') }}:{{ m3_version | default('latest') }}"
+    container_name: m3
+    network_mode: host
+    command:
+      - serve
+      - --host
+      - "{{ m3_bind_addr | default('127.0.0.1') }}"
+      - --port
+      - "{{ m3_port | default(8080) }}"
+{% if m3_public_host is defined %}
+      - --public-host
+      - "{{ m3_public_host }}"
+{% endif %}
+    environment:
+      M3_CONFIG_ROOT: /config
+    volumes:
+      - "{{ m3_server_path }}:/data/.m3/engine"
+      - "{{ m3_config_path }}:/config:ro"
+    restart: "{{ m3_restart | default('always') }}"
+    logging:
+      driver: json-file
+      options:
+        max-size: 100m
+        max-file: '2'
+{% if m3_embedder_enabled %}
+
+  m3-embedder:
+    image: "{{ m3_image | default('denisitpro/m3-memory') }}:{{ m3_version | default('latest') }}"
+    container_name: m3-embedder
+    network_mode: host
+    entrypoint:
+      - /data/.local/lib/python3.15/site-packages/m3_core_rs/m3-embed-server
+    command:
+      - "--set={embed.gguf=^/data/.m3/models/bge-m3-Q4_K_M.gguf^}"
+    volumes:
+      - "{{ m3_embedder_path }}:/data/.local/state"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8082/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+    restart: "{{ m3_restart | default('always') }}"
+    logging:
+      driver: json-file
+      options:
+        max-size: 100m
+        max-file: '2'
+{% endif %}
