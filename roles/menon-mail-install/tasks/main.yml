@@ -1,0 +1,15 @@
+---
+- ansible.builtin.import_tasks: 05-prefly.yml
+  tags:
+    - menon-mail
+    - menon-mail-prefly
+
+- ansible.builtin.import_tasks: 10-configure.yml
+  tags:
+    - menon-mail
+    - menon-mail-config
+
+- ansible.builtin.import_tasks: 15-launch.yml
+  tags:
+    - menon-mail
+    - menon-mail-compose

@@ -1,0 +1,45 @@
+## {{ ansible_managed }} ##
+
+services:
+  menon-mail:
+    image: denisitpro/menon-mail:{{ menon_mail_version }}
+    container_name: menon-mail
+    # Host networking: the read API listens on loopback only.
+    network_mode: host
+    # Do not add no-new-privileges: it drops the file capability that binds :25.
+    cap_add:
+      - NET_BIND_SERVICE
+    # Positional: SMTP listen, spool file, accepted recipient, greeting hostname.
+    command:
+      - "[::]:{{ menon_mx_port }}"
+      - "{{ menon_base_path }}/mail/smtp-spool.bin"
+      - "{{ menon_mail_recipient }}"
+      - "{{ inventory_hostname }}"
+      - "--http"
+      - "127.0.0.1:{{ menon_api_port | default(8080, true) }}"
+    env_file:
+      - menon-mail.remote.env
+    volumes:
+      - {{ menon_base_path }}/mail:{{ menon_base_path }}/mail
+    restart: "{{ menon_restart | default('always') }}"
+    logging:
+      driver: json-file
+      options:
+        max-size: 100m
+        max-file: '2'
+
+{% if menon_web_enabled | bool %}
+  menon-web:
+    image: denisitpro/menon-web:{{ menon_web_version | default('latest') }}
+    container_name: menon-web
+    network_mode: host
+    environment:
+      PORT: "{{ menon_web_port | default(8081) }}"
+      MENON_API_URL: "{{ menon_web_api_url | default('http://127.0.0.1:8080') }}"
+    restart: "{{ menon_restart | default('always') }}"
+    logging:
+      driver: json-file
+      options:
+        max-size: 100m
+        max-file: '2'
+{% endif %}
