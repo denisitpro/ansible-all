@@ -11,6 +11,15 @@ menon_admin_version: "{{ menon_version }}"
 menon_clickhouse_version: "26.8.57.3"
 menon_postgres_image: "postgres:18.4-alpine3.24"
 
+# Rattle X402. true -> one menon-x402 container replaces the Go store, api, mx and cleaner,
+# menon-admin runs from the same image, a one-shot menon-x402-migrate runs before both.
+# X402 only: needs menon_x402_database_url and the other menon_x402_* values.
+menon_x402_rattle_enabled: false
+menon_x402_rattle_version: ""
+# true -> compose removes containers that are no longer in the file. Required when switching
+# between the Go and Rattle services (either way): the leftovers keep ports 25 and 8080.
+menon_compose_remove_orphans: false
+
 # Paths
 menon_compose_path: "/opt/docker/menon"
 

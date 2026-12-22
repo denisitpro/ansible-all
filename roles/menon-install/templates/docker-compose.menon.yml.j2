@@ -26,6 +26,78 @@ services:
         max-file: '2'
 
 {% endif %}
+{% if menon_x402_rattle_enabled | default(false) | bool %}
+  # Applies the SQL migrations and exits; menon-x402 and menon-admin wait for it.
+  menon-x402-migrate:
+    image: denisitpro/menon-x402:{{ menon_x402_rattle_version }}
+    container_name: menon-x402-migrate
+    network_mode: host
+    command: ["--migrate"]
+    env_file:
+      - menon-x402.remote.env
+{% if menon_postgres_enabled | default(false) | bool %}
+    depends_on:
+      postgres:
+        condition: service_healthy
+{% endif %}
+    restart: "no"
+    logging:
+      driver: json-file
+      options:
+        max-size: 100m
+        max-file: '2'
+
+  # HTTP API, MCP, SMTP :25 and the expiry cleaner in one process.
+  menon-x402:
+    image: denisitpro/menon-x402:{{ menon_x402_rattle_version }}
+    container_name: menon-x402
+    network_mode: host
+    # The image default listens on [::]:8080, which is public with host networking.
+    command:
+      - "{{ menon_api_listen_host | default('127.0.0.1', true) }}:{{ menon_api_port | default(8080, true) }}"
+      - /opt/menon-x402/share/menon/openapi.json
+      - /opt/menon-x402/share/menon/openapi.yaml
+    cap_add:
+      - NET_BIND_SERVICE
+    env_file:
+      - menon-x402.remote.env
+{% if menon_attachment_dir | default('') | length > 0 or menon_mx_tls_enabled | default(false) | bool %}
+    volumes:
+{% if menon_attachment_dir | default('') | length > 0 %}
+      - {{ menon_attachment_dir }}:{{ menon_attachment_dir }}
+{% endif %}
+{% if menon_mx_tls_enabled | default(false) | bool %}
+      - {{ menon_tls_path }}:{{ menon_tls_path }}:ro
+{% endif %}
+{% endif %}
+    depends_on:
+      menon-x402-migrate:
+        condition: service_completed_successfully
+    restart: "{{ menon_restart | default('always') }}"
+    logging:
+      driver: json-file
+      options:
+        max-size: 100m
+        max-file: '2'
+
+  # Admin API (feedback only): loopback by default ([::1]:8081).
+  menon-admin:
+    image: denisitpro/menon-x402:{{ menon_x402_rattle_version }}
+    container_name: menon-admin
+    network_mode: host
+    entrypoint: ["/opt/menon-x402/bin/x402_admin"]
+    env_file:
+      - menon-admin.remote.env
+    depends_on:
+      menon-x402-migrate:
+        condition: service_completed_successfully
+    restart: "{{ menon_restart | default('always') }}"
+    logging:
+      driver: json-file
+      options:
+        max-size: 100m
+        max-file: '2'
+{% else %}
   menon-store:
     image: denisitpro/menon-store:{{ menon_store_version }}
     container_name: menon-store
@@ -116,6 +188,7 @@ services:
       options:
         max-size: 100m
         max-file: '2'
+{% endif %}
 
 {% if menon_web_enabled | bool %}
   menon-web:

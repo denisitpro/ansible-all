@@ -11,6 +11,16 @@
         mode: '0600'
       notify: recreate-docker m3-install
 
+    - name: configure M3 shared embedder
+      ansible.builtin.template:
+        src: m3-embed-config.json.j2
+        dest: "{{ m3_config_path }}/.embed_config.json"
+        owner: "{{ m3_uid }}"
+        group: "{{ m3_gid }}"
+        mode: '0600'
+      when: m3_embedder_enabled | bool
+      notify: recreate-docker m3-install
+
     - name: copy M3 secrets
       ansible.builtin.template:
         src: m3_secrets.toml.j2
