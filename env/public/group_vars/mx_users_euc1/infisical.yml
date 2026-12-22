@@ -1,13 +1,13 @@
 ---
 # Infisical project for menon (mx-euc1).
-infisical_project_id: ""
+infisical_project_id: "b6e71872-5ffe-4f1a-bcac-d8938badcfd5"
 infisical_environment: "prod"
 infisical_gate425_identity: "8c771cc5-974b-4f91-aa0c-701f76e6318f"
 
 infisical_extend_g1:
   - name: psql_postgres_password
-    secret_name: "PSQL_POSTGRES_PASSWORD"
+    secret_name: "MENON_MAIL_PSQL_POSTGRES_PASSWORD"
   - name: menon_postgres_password
-    secret_name: "MENON_POSTGRES_PASSWORD"
+    secret_name: "MENON_MAIL_POSTGRES_PASSWORD"
   - name: menon_admin_token
-    secret_name: "MENON_ADMIN_TOKEN"
+    secret_name: "MENON_MAIL_ADMIN_TOKEN"

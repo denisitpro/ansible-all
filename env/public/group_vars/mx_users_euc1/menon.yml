@@ -7,7 +7,7 @@ menon_api_version: "0.1.9"
 menon_web_version: "0.1.10"
 
 # Shared local Postgres (psql.yml, host network).
-# Secrets MENON_POSTGRES_PASSWORD and MENON_ADMIN_TOKEN in the mx-euc1 Infisical project (path /).
+# Secrets MENON_MAIL_POSTGRES_PASSWORD and MENON_MAIL_ADMIN_TOKEN in the mx-euc1 Infisical project (path /).
 menon_postgres_password: "{{ infisical_dict_users_secret_g1.menon_postgres_password }}"
 menon_admin_token: "{{ infisical_dict_users_secret_g1.menon_admin_token }}"
 menon_postgres_port: 5432
