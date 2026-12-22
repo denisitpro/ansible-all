@@ -1,11 +1,9 @@
 ---
 # Version numbers from menon-api main version-*.txt and menon-web tag 0.1.10.
 menon_version: "0.1.5"
-
 menon_mx_version: "0.1.10"
 menon_processor_version: "0.1.8"
 menon_api_version: "0.1.9"
-
 menon_web_version: "0.1.10"
 
 # Shared local Postgres (psql.yml, host network).
