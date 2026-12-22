@@ -1,0 +1,22 @@
+---
+- name: create docker folder
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    mode: '0775'
+    owner: root
+    group: root
+  with_items:
+    - "/opt/docker"
+    - "{{ menon_compose_path }}"
+
+- name: create folder menon mail spool
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    mode: '0755'
+    owner: "{{ menon_uid }}"
+    group: "{{ menon_gid }}"
+  with_items:
+    - "{{ menon_base_path }}"
+    - "{{ menon_base_path }}/mail"

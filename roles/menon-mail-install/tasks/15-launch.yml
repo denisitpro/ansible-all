@@ -1,0 +1,7 @@
+---
+- name: copy compose-file - menon-mail
+  ansible.builtin.template:
+    src: "docker-compose.menon-mail.yml.j2"
+    dest: "{{ menon_compose_path }}/docker-compose.yml"
+    mode: "0600"
+  notify: recreate-docker menon-mail-install
