@@ -1,6 +1,8 @@
 ---
 # Infisical project for menon (mx-euc1).
-infisical_project_id: "8d5fd91d-c4b6-4089-b5be-6910bb10a654"
+infisical_project_id: ""
+infisical_environment: "prod"
+infisical_gate425_identity: "8c771cc5-974b-4f91-aa0c-701f76e6318f"
 
 infisical_extend_g1:
   - name: psql_postgres_password
