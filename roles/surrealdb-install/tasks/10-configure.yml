@@ -1,0 +1,8 @@
+---
+- name: copy SurrealDB env-file
+  no_log: true
+  ansible.builtin.template:
+    src: surrealdb.env.j2
+    dest: "{{ surrealdb_compose_path }}/surrealdb.env"
+    mode: '0600'
+  notify: recreate-docker surrealdb-install

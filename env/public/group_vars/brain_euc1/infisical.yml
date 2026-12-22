@@ -9,3 +9,5 @@ infisical_extend_g1:
     secret_name: "M3_POSTGRES_PASSWORD"
   - name: m3_postgres_admin_password
     secret_name: "M3_POSTGRES_ADMIN_PASSWORD"
+  - name: surrealdb_root_password
+    secret_name: "SURREALDB_ROOT_PASSWORD"

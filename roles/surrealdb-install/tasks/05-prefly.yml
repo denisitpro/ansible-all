@@ -1,0 +1,20 @@
+---
+- name: create docker folder
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    mode: '0775'
+    owner: root
+    group: root
+  loop:
+    - /opt/docker
+    - "{{ surrealdb_base_path }}"
+    - "{{ surrealdb_compose_path }}"
+
+- name: create SurrealDB data folder
+  ansible.builtin.file:
+    path: "{{ surrealdb_data_path }}"
+    state: directory
+    mode: '0700'
+    owner: "{{ surrealdb_uid }}"
+    group: "{{ surrealdb_gid }}"

@@ -1,0 +1,34 @@
+## {{ ansible_managed }} ##
+
+services:
+  surrealdb:
+    image: "{{ surrealdb_image }}:{{ surrealdb_version }}"
+    container_name: surrealdb
+    network_mode: host
+    command:
+      - start
+      - --bind
+      - "{{ surrealdb_bind_addr }}:{{ surrealdb_port }}"
+      - "surrealkv:///data/db?sync=every"
+    env_file:
+      - surrealdb.env
+    environment:
+      SURREAL_SURREALKV_BLOCK_CACHE_CAPACITY: "{{ surrealdb_block_cache_bytes }}"
+{% if surrealdb_public_host is defined %}
+      # HTTP /mcp accepts only loopback Host headers unless the public name is listed.
+      SURREAL_MCP_ALLOWED_HOSTS: "{{ surrealdb_public_host }},localhost,127.0.0.1"
+{% endif %}
+    volumes:
+      - "{{ surrealdb_data_path }}:/data"
+    healthcheck:
+      test: ["CMD", "/surreal", "isready", "--endpoint", "http://127.0.0.1:{{ surrealdb_port }}"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    restart: "{{ surrealdb_restart | default('always') }}"
+    logging:
+      driver: json-file
+      options:
+        max-size: 100m
+        max-file: '2'
