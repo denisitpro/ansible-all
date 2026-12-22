@@ -5,6 +5,12 @@ menon_mx_version: "0.1.22-022ea19"
 menon_admin_version: "0.1.7-022ea19"
 menon_cleaner_version: "0.1.9-022ea19"
 
+# Rattle X402 instead of the Go services above. The Go versions stay for the rollback:
+# set false, and first delete rows 23 and 24 from schema_migrations (the Go store refuses
+# to start on migrations it does not know).
+menon_x402_rattle_enabled: true
+menon_x402_rattle_version: "0.2.0-e1ef44d"
+menon_compose_remove_orphans: true
 
 menon_postgres_enabled: false
 

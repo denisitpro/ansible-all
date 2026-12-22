@@ -5,6 +5,7 @@
     state: present
     recreate: always
     pull: always
+    remove_orphans: "{{ menon_compose_remove_orphans | bool }}"
 
 - name: restart-docker menon-install
   community.docker.docker_compose_v2:

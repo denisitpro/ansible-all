@@ -27,6 +27,14 @@
     mode: "0600"
   notify: recreate-docker menon-install
 
+- name: copy env-file - menon-x402 (Rattle)
+  ansible.builtin.template:
+    src: "menon-x402.remote.env.j2"
+    dest: "{{ menon_compose_path }}/menon-x402.remote.env"
+    mode: "0600"
+  notify: recreate-docker menon-install
+  when: menon_x402_rattle_enabled | bool
+
 - name: copy env-file - menon-admin
   ansible.builtin.template:
     src: "menon-admin.remote.env.j2"
