@@ -1,0 +1,8 @@
+---
+- name: recreate-docker menon-mail-install
+  community.docker.docker_compose_v2:
+    project_src: "{{ menon_compose_path }}"
+    state: present
+    recreate: always
+    pull: always
+    remove_orphans: "{{ menon_compose_remove_orphans | bool }}"

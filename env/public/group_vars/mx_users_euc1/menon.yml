@@ -34,3 +34,9 @@ menon_clickhouse_url: "http://127.0.0.1:8123/menon"
 
 # Opportunistic STARTTLS — role generates self-signed PEMs under menon_tls_path if missing.
 menon_mx_tls_enabled: true
+
+# menon-mail (role menon-mail-install): Rattle receiver, one address, same compose path as the old stack.
+menon_mail_version: "0.2.0-e1ef44d"
+menon_mail_recipient: "box@{{ inventory_hostname }}"
+# Removes the old stack's containers, they hold ports 25 and 8080.
+menon_compose_remove_orphans: true

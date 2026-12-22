@@ -1,0 +1,25 @@
+---
+# Prototype: the Rattle MAIL receiver (menon-api, menon/mail). Receive only, one recipient,
+# plain SMTP without TLS, append-only spool file, no database.
+# Variable names and values follow menon-install.
+
+menon_mail_version: "0.2.0-e1ef44d"
+# The one accepted address, exact and case-sensitive.
+menon_mail_recipient: "box@{{ inventory_hostname }}"
+
+menon_compose_path: "/opt/docker/menon"
+menon_compose_remove_orphans: false
+menon_base_path: "/opt/menon"
+menon_uid: 65532
+menon_gid: 65532
+
+menon_mx_port: 25
+# The read API listens on loopback only (the binary refuses anything else).
+menon_api_port: ""
+# Bearer of the read API.
+menon_admin_token: ""
+
+menon_web_enabled: false
+menon_web_version: "0.1.10"
+menon_web_port: 8081
+menon_web_api_url: "http://127.0.0.1:8080"
