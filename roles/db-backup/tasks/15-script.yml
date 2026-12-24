@@ -1,0 +1,8 @@
+---
+- name: Copy backup script
+  ansible.builtin.template:
+    src: db-backup.sh.j2
+    dest: "{{ db_backup_path }}/db-backup.sh"
+    owner: root
+    group: root
+    mode: "0700"

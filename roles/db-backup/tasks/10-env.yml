@@ -1,0 +1,24 @@
+---
+- name: Copy env files
+  ansible.builtin.template:
+    src: "{{ item }}.j2"
+    dest: "{{ db_backup_path }}/{{ item }}"
+    owner: root
+    group: root
+    mode: "0600"
+  loop:
+    - backup.env
+    - s3.env
+  no_log: true
+
+- name: Copy database env files
+  ansible.builtin.template:
+    src: pg.env.j2
+    dest: "{{ db_backup_path }}/pg-{{ item.name }}.env"
+    owner: root
+    group: root
+    mode: "0600"
+  loop: "{{ (db_backup_pg_instances if db_backup_pg_enabled else []) + db_backup_pg_urls }}"
+  loop_control:
+    label: "{{ item.name }}"
+  no_log: true

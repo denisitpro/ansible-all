@@ -1,4 +1,21 @@
 ---
-- ansible.builtin.import_tasks: 10-config.yml
+- ansible.builtin.import_tasks: 05-prefly.yml
   tags:
     - db-backup
+    - db-backup-env
+    - db-backup-script
+
+- ansible.builtin.import_tasks: 10-env.yml
+  tags:
+    - db-backup
+    - db-backup-env
+
+- ansible.builtin.import_tasks: 15-script.yml
+  tags:
+    - db-backup
+    - db-backup-script
+
+- ansible.builtin.import_tasks: 20-cron.yml
+  tags:
+    - db-backup
+    - db-backup-cron

@@ -1,0 +1,29 @@
+---
+# An hour after brain_euc1 (03:17): both write to the same bucket.
+db_backup_cron_hour: "4"
+db_backup_age_recipient: "age1jdl2n5h48j8mr3ehx2u4yp7kvpyvt5y8awrjvlkud8nxnfrnje0sz3g5rr"
+# R2 bucket from tf-pets-v2 env/r2-s3-backup-euc1: objects locked 3 days, deleted after 7.
+db_backup_s3_endpoint: "https://2072ea6551b6bb8f1c8a7c46f123a7d8.r2.cloudflarestorage.com"
+db_backup_s3_bucket: "s3-backup-euc1"
+db_backup_s3_region: "auto"
+db_backup_s3_access_key_id: "{{ gate425_dict_secret_g1.s3_access_key_id }}"
+db_backup_s3_secret_access_key: "{{ gate425_dict_secret_g1.s3_secret_access_key }}"
+
+db_backup_pg_instances:
+  - name: psql
+    user: "{{ db_backup_pg_user }}"
+    password: "{{ db_backup_pg_password }}"
+    port: "{{ db_backup_pg_port }}"
+    data_path: "{{ db_backup_pg_data_path }}"
+  - name: ratehub
+    user: "{{ rate_hub_postgres_user | default('ratehub') }}"
+    password: "{{ rate_hub_postgres_password }}"
+    port: "{{ rate_hub_postgres_port }}"
+    data_path: "{{ rate_hub_postgres_data_path }}"
+
+# Supabase, the same URLs the apps read (notixy-api.yml, tracker-api.yml).
+db_backup_pg_urls:
+  - name: notixy
+    url: "{{ notixy_api_database_url }}"
+  - name: tracker
+    url: "{{ tracker_api_database_url }}"

@@ -1,0 +1,11 @@
+---
+- name: Create backup directories
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0700"
+  loop:
+    - "{{ db_backup_path }}"
+    - "{{ db_backup_path }}/spool"

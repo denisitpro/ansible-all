@@ -23,6 +23,15 @@ db_backup_pg_password: "{{ psql_default_db_password | default('changeme') }}"
 db_backup_pg_port: "{{ psql_port | default(5432) }}"
 # Data and config, copied live: this archive may not restore, the dump is the reliable one.
 db_backup_pg_data_path: "{{ psql_base_path | default('/opt/psql') }}"
+# Local instances, two archives each: <name>_dump (pg-all, needs a superuser) and <name>_files.
+db_backup_pg_instances:
+  - name: psql
+    user: "{{ db_backup_pg_user }}"
+    password: "{{ db_backup_pg_password }}"
+    port: "{{ db_backup_pg_port }}"
+    data_path: "{{ db_backup_pg_data_path }}"
+# Remote databases, one <name>_dump of the database in `url` each. Entries: name, url.
+db_backup_pg_urls: []
 
 db_backup_surrealdb_enabled: false
 db_backup_surrealdb_container_name: "surrealdb"

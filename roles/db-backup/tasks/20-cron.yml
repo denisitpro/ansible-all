@@ -1,0 +1,8 @@
+---
+- name: Schedule backup
+  ansible.builtin.cron:
+    name: db-backup
+    hour: "{{ db_backup_cron_hour }}"
+    minute: "{{ db_backup_cron_minute }}"
+    job: "{{ db_backup_path }}/db-backup.sh >> {{ db_backup_log_file }} 2>&1"
+    user: root

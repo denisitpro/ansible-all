@@ -30,8 +30,17 @@ run() {
 }
 
 {% if db_backup_pg_enabled %}
-run psql_dump -e BACKUP_MODE=pg-all --network host "${s3[@]}"
-run psql_files -e BACKUP_MODE=files -v "{{ db_backup_pg_data_path }}:/source:ro" "${s3[@]}"
+{% for db in db_backup_pg_instances %}
+run {{ db.name }}_dump -e BACKUP_MODE=pg-all --env-file "$dir/pg-{{ db.name }}.env" --network host "${s3[@]}"
+run {{ db.name }}_files -e BACKUP_MODE=files -v "{{ db.data_path }}:/source:ro" "${s3[@]}"
+{% endfor %}
+
+{% endif %}
+{% if db_backup_pg_urls %}
+# Host network: the direct hosts of remote databases may be IPv6 only.
+{% for db in db_backup_pg_urls %}
+run {{ db.name }}_dump -e BACKUP_MODE=pg --env-file "$dir/pg-{{ db.name }}.env" --network host "${s3[@]}"
+{% endfor %}
 
 {% endif %}
 {% if db_backup_surrealdb_enabled %}
