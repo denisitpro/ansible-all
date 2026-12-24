@@ -1,0 +1,45 @@
+---
+- name: Select Gate425 KV requests
+  ansible.builtin.set_fact:
+    _gate425_kv_requests: "{{ gate425_extend_g1 | selectattr('type', 'equalto', 'kv') | list }}"
+    gate425_dict_secret_g1: {}
+
+- name: Get KV values from Gate425 on the controller
+  ansible.builtin.command:
+    argv: >-
+      {{ [infisical_gate425_executable, 'kv-env', '--source', _gate425_kv_source]
+         + (_gate425_kv_requests | selectattr('source', 'equalto', _gate425_kv_source)
+            | map(attribute='key') | unique | list) }}
+    expand_argument_vars: false
+  loop: "{{ _gate425_kv_requests | map(attribute='source') | unique | list }}"
+  loop_control:
+    loop_var: _gate425_kv_source
+  register: _gate425_kv_result
+  failed_when: false
+  changed_when: false
+  check_mode: false
+  no_log: true
+
+- name: Report failed Gate425 KV reads
+  ansible.builtin.fail:
+    msg: >-
+      Gate425 KV source {{ item._gate425_kv_source }} failed (rc={{ item.rc | default('unknown') }}):
+      {{ item.stderr | default('') }}
+  loop: "{{ _gate425_kv_result.results }}"
+  loop_control:
+    label: "{{ item._gate425_kv_source }}"
+  when: item.rc | default(1) != 0
+
+# kv-env prints `export KEY='value'` per key, a quote inside a value written as '\''.
+- name: Set Gate425 KV outputs
+  ansible.builtin.set_fact:
+    gate425_dict_secret_g1: "{{ gate425_dict_secret_g1 | combine({item.name: value}) }}"
+  vars:
+    stdout: >-
+      {{ (_gate425_kv_result.results | selectattr('_gate425_kv_source', 'equalto', item.source) | first).stdout }}
+    pattern: "(?m)^export {{ item.key }}='((?:[^']|'\\\\'')*)'$"
+    value: "{{ stdout | regex_findall(pattern) | first | replace(\"'\\\\''\", \"'\") }}"
+  loop: "{{ _gate425_kv_requests }}"
+  loop_control:
+    label: "{{ item.name }}"
+  no_log: true

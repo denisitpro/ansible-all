@@ -11,3 +11,13 @@ infisical_extend_g1:
     secret_name: "M3_POSTGRES_ADMIN_PASSWORD"
   - name: surrealdb_root_password
     secret_name: "SURREALDB_ROOT_PASSWORD"
+
+gate425_extend_g1:
+  - name: s3_access_key_id
+    type: kv
+    source: r2-s3-backup-euc1-rw
+    key: access_key_id
+  - name: s3_secret_access_key
+    type: kv
+    source: r2-s3-backup-euc1-rw
+    key: secret_access_key

@@ -7,3 +7,12 @@
   block:
     - ansible.builtin.import_tasks: 10-prepare-requests.yml
     - ansible.builtin.import_tasks: 15-get-secrets.yml
+
+- name: Read KV values through Gate425
+  delegate_to: localhost
+  connection: local
+  become: false
+  when: gate425_extend_g1 | selectattr('type', 'equalto', 'kv') | list | length > 0
+  tags: ['always', 'infisical', 'infisical-check', 'vault']
+  block:
+    - ansible.builtin.import_tasks: 20-get-kv.yml

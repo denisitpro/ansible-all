@@ -5,3 +5,4 @@ infisical_gate425_identity: "{{ lookup('ansible.builtin.env', 'GATE425_INFISICAL
 infisical_project_id: ""
 infisical_environment: "prod"
 infisical_secret_path: "/"
+gate425_extend_g1: []

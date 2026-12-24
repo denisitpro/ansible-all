@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+# {{ ansible_managed }}
+# One docker run of {{ db_backup_image }} per archive. A failed job does not stop the others; exit 1 if any failed.
+set -uo pipefail
+
+image="{{ db_backup_image }}:{{ db_backup_version }}"
+dir="{{ db_backup_path }}"
+s3=(--env-file "$dir/s3.env")
+failed=0
+
+log() { echo "$(date -u +%FT%TZ) $*"; }
+
+# run JOB [docker run args]
+run() {
+  local job=$1 rc
+  shift
+  log "$job start"
+  timeout {{ db_backup_timeout }} docker run --rm --name "db-backup-$job" --env-file "$dir/backup.env" \
+    -e "BACKUP_NAME={{ inventory_hostname_short }}_$job" "$@" "$image"
+  rc=$?
+  if [[ $rc -eq 0 ]]; then
+    log "$job done"
+  else
+    log "$job FAILED rc=$rc"
+    # timeout kills the docker client only, the container may live on
+    docker rm -f "db-backup-$job" >/dev/null 2>&1
+    failed=1
+  fi
+  return $rc
+}
+
+{% if db_backup_pg_enabled %}
+run psql_dump -e BACKUP_MODE=pg-all --network host "${s3[@]}"
+run psql_files -e BACKUP_MODE=files -v "{{ db_backup_pg_data_path }}:/source:ro" "${s3[@]}"
+
+{% endif %}
+{% if db_backup_surrealdb_enabled %}
+run surrealdb_dump -e BACKUP_MODE=surreal --network host --tmpfs /work "${s3[@]}"
+
+# Files are copied with the server stopped, to a local archive; the upload runs after the start.
+rm -f "$dir"/spool/*.age
+trap 'docker start {{ db_backup_surrealdb_container_name }} >/dev/null' EXIT
+packed=1
+if docker stop -t 60 {{ db_backup_surrealdb_container_name }} >/dev/null; then
+  run surrealdb_files -e BACKUP_MODE=files --network none \
+    -v "{{ db_backup_surrealdb_data_path }}:/source:ro" -v "$dir/spool:/backup"
+  packed=$?
+else
+  log "surrealdb_files FAILED: surrealdb did not stop"
+  failed=1
+fi
+if ! docker start {{ db_backup_surrealdb_container_name }} >/dev/null; then
+  log "surrealdb start FAILED"
+  failed=1
+fi
+trap - EXIT
+# A failed upload keeps the archive in spool until the next run.
+if [[ $packed -eq 0 ]] && run surrealdb_upload -e BACKUP_MODE=upload -v "$dir/spool:/backup:ro" "${s3[@]}"; then
+  rm -f "$dir"/spool/*.age
+fi
+
+{% endif %}
+exit $failed
