@@ -10,3 +10,4 @@
     - m3-memory-install
     - surrealdb-install
     - angie-install-g2
+    - db-backup

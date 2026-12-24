@@ -22,3 +22,15 @@ infisical_extend_g1:
 ```
 
 Include the role with `ansible.builtin.include_role` and `name: infisical-gate425-v1`. After all reads succeed, the role sets `infisical_dict_users_secret_g1` and `infisical_list_users_secret_g1`. Each inventory host uses its own request configuration. The role accepts the `always`, `infisical`, `infisical-check` and `vault` tags.
+
+## Gate425 KV
+
+`gate425_extend_g1` lists values read directly from Gate425: output `name`, `type`, `source`, `key` in that source. `type` selects the Gate425 command; the only one now is `kv` (`gate425 kv-env`), entries of another type are not read. Each source is read with one `gate425 kv-env` call. The role sets `gate425_dict_secret_g1` (output name to value). With an empty list (default) nothing is called and the variable is not set.
+
+```yaml
+gate425_extend_g1:
+  - name: s3_access_key_id
+    type: kv
+    source: example-kv-source
+    key: access_key_id
+```

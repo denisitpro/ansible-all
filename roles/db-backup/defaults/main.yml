@@ -1,0 +1,32 @@
+---
+db_backup_image: "denisitpro/pg-backup"
+db_backup_version: "19.0-r4"
+db_backup_path: "/opt/db-backup"
+db_backup_log_file: "/var/log/db-backup.log"
+db_backup_cron_hour: "3"
+db_backup_cron_minute: "17"
+# Limit of one docker run.
+db_backup_timeout: "1h"
+# age public key; the private key never goes to a host.
+db_backup_age_recipient: "age1changeme"
+
+db_backup_s3_endpoint: "https://s3.example.com"
+db_backup_s3_bucket: "changeme"
+db_backup_s3_region: ""
+db_backup_s3_prefix: "{{ inventory_hostname_short }}"
+db_backup_s3_access_key_id: "changeme"
+db_backup_s3_secret_access_key: "changeme"
+
+db_backup_pg_enabled: true
+db_backup_pg_user: "{{ psql_default_db_user | default('postgres') }}"
+db_backup_pg_password: "{{ psql_default_db_password | default('changeme') }}"
+db_backup_pg_port: "{{ psql_port | default(5432) }}"
+# Data and config, copied live: this archive may not restore, the dump is the reliable one.
+db_backup_pg_data_path: "{{ psql_base_path | default('/opt/psql') }}"
+
+db_backup_surrealdb_enabled: false
+db_backup_surrealdb_container_name: "surrealdb"
+db_backup_surrealdb_user: "{{ surrealdb_root_user | default('root') }}"
+db_backup_surrealdb_password: "{{ surrealdb_root_password | default('changeme') }}"
+db_backup_surrealdb_port: "{{ surrealdb_port | default(8000) }}"
+db_backup_surrealdb_data_path: "{{ surrealdb_data_path | default('/opt/surrealdb/data') }}"

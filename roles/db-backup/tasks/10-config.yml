@@ -1,0 +1,39 @@
+---
+- name: Create backup directories
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0700"
+  loop:
+    - "{{ db_backup_path }}"
+    - "{{ db_backup_path }}/spool"
+
+- name: Copy env files
+  ansible.builtin.template:
+    src: "{{ item }}.j2"
+    dest: "{{ db_backup_path }}/{{ item }}"
+    owner: root
+    group: root
+    mode: "0600"
+  loop:
+    - backup.env
+    - s3.env
+  no_log: true
+
+- name: Copy backup script
+  ansible.builtin.template:
+    src: db-backup.sh.j2
+    dest: "{{ db_backup_path }}/db-backup.sh"
+    owner: root
+    group: root
+    mode: "0700"
+
+- name: Schedule backup
+  ansible.builtin.cron:
+    name: db-backup
+    hour: "{{ db_backup_cron_hour }}"
+    minute: "{{ db_backup_cron_minute }}"
+    job: "{{ db_backup_path }}/db-backup.sh >> {{ db_backup_log_file }} 2>&1"
+    user: root
