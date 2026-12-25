@@ -1,0 +1,36 @@
+##### ANSIBLE generated config
+## {{ ansible_managed }} ##
+##### not change hands
+####  your changes will be lost
+#
+# Port 80 only: hands HTTP-01 challenges to a service that orders its own certificate.
+# Required item fields:
+#   servername:    certificate hostname
+#   upstream_name: host:port of the service challenge listener
+
+server {
+{% if nginx_bind_addr_ipv4 is defined %}
+    listen {{ nginx_bind_addr_ipv4 }}:{{ item.http_port | default("80") }};
+{% else %}
+    listen {{ item.http_port | default("80") }};
+    listen {{ nginx_bind_addr_ipv6 | default('[::]') }}:{{ item.http_port | default("80") }};
+{% endif %}
+    server_name {{ item.servername }};
+
+{% if nginx_logs_stdout is defined %}
+    access_log  /dev/stdout  {{ item.log_format | default(nginx_access_log_format | default("extended")) }};
+    error_log   /dev/stdout {{nginx_error_log_format | default('')}};
+{% else %}
+    access_log  {{ nginx_log_path | default('/var/log/angie') }}/{{ item.servername.split(' ')[0] }}-access.log  {{ item.log_format | default(nginx_access_log_format | default("extend_json")) }};
+    error_log   {{ nginx_log_path | default('/var/log/angie') }}/{{ item.servername.split(' ')[0] }}-error.log {{nginx_error_log_format | default('')}};
+{% endif %}
+
+    location /.well-known/acme-challenge/ {
+        proxy_set_header Host $host;
+        proxy_pass http://{{ item.upstream_name }};
+    }
+
+    location / {
+        return 404;
+    }
+}

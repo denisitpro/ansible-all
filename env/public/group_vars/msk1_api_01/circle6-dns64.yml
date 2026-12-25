@@ -1,0 +1,6 @@
+---
+# DoT DNS64. The AAAA record of this name must point to this host.
+circle6_dns64_domain: "dns-1.ai-get.top"
+
+# hz
+circle6_dns64_acme_email: "devops@ai-get.top"

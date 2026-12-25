@@ -1,0 +1,7 @@
+---
+- name: copy compose file - circle6-dns64
+  ansible.builtin.template:
+    src: "docker-compose.circle6-dns64.yml.j2"
+    dest: "{{ circle6_dns64_compose_path }}/docker-compose.yml"
+    mode: "0600"
+  notify: recreate-docker circle6-dns64

@@ -1,0 +1,22 @@
+---
+circle6_dns64_image: "denisitpro/circle6"
+circle6_dns64_version: "0.18.0"
+
+circle6_dns64_compose_path: "/opt/docker/circle6-dns64"
+circle6_dns64_acme_cache_path: "/opt/circle6-dns64/acme"
+
+# DoT (TCP 853). circle6 binds IPv6 only.
+circle6_dns64_listen_address: "::"
+
+# Certificate name. Set per host.
+circle6_dns64_domain: "dns64.example.com"
+
+# Let's Encrypt refuses example.com contacts: set a real address before deploy.
+circle6_dns64_acme_email: "changeme@example.com"
+# Loopback HTTP-01 listener, the Angie vhost on port 80 proxies to it.
+circle6_dns64_acme_port: 8402
+
+circle6_dns64_upstreams:
+  - {address: "2606:4700:4700::1111", tls_name: "cloudflare-dns.com"}
+  - {address: "2001:4860:4860::8888", tls_name: "dns.google"}
+  - {address: "2a10:50c0::ad1:ff", tls_name: "dns.adguard-dns.com"}

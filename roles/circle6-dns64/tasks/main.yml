@@ -1,0 +1,16 @@
+---
+- ansible.builtin.import_tasks: 05-prefly.yml
+  tags:
+    - circle6-dns64
+    - circle6-dns64-prefly
+
+- ansible.builtin.import_tasks: 10-configure.yml
+  tags:
+    - circle6-dns64
+    - circle6-dns64-config
+
+- ansible.builtin.import_tasks: 15-launch.yml
+  tags:
+    - circle6-dns64
+    - circle6-dns64-config
+    - circle6-dns64-compose
