@@ -11,12 +11,12 @@ nginx_logs_stdout: true
 
 nginx:
   vhosts:
-    - servername: "brain.beta-82.win"
+    - servername: "brain.heaven8.com"
       domain: "selfsign"
       config_file: "angie2-general-g4.conf.j2"
       upstream_protocol: http
       upstream_name: "m3"
-    - servername: "surrealdb.beta-82.win"
+    - servername: "surrealdb.heaven8.com"
       domain: "selfsign"
       config_file: "angie2-general-g4.conf.j2"
       upstream_protocol: http

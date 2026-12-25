@@ -1,4 +1,4 @@
 ---
 surrealdb_version: "v4.1.2"
-surrealdb_public_host: "surrealdb.beta-82.win"
+surrealdb_public_host: "surrealdb.heaven8.com"
 surrealdb_root_password: "{{ infisical_dict_users_secret_g1.surrealdb_root_password }}"
