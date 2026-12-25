@@ -1,0 +1,16 @@
+// {{ ansible_managed }}
+listen: [
+	{address: "{{ circle6_dns64_listen_address }}", tls: {name: "{{ circle6_dns64_domain }}", acme: true}},
+]
+
+upstreams: [
+{% for upstream in circle6_dns64_upstreams %}
+	{address: "{{ upstream.address }}", protocol: "tls", tls_name: "{{ upstream.tls_name }}"},
+{% endfor %}
+]
+
+acme: {
+	email:  "{{ circle6_dns64_acme_email }}"
+	cache:  "/var/lib/circle6/acme"
+	listen: "[::1]:{{ circle6_dns64_acme_port }}"
+}

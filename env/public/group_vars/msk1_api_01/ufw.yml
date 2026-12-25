@@ -8,3 +8,4 @@ iptables:
     - {name: "ssh any-access-ipv6", protocol: "tcp", port: "22"}
     - {name: "http any-access-ipv6", protocol: "tcp", port: "80"}
     - {name: "https any-access-ipv6", protocol: "tcp", port: "443"}
+    - {name: "dns-over-tls any-access-ipv6", protocol: "tcp", port: "853"}

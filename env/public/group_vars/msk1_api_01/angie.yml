@@ -59,3 +59,7 @@ nginx:
       config_file: "angie2-remote-proxy-g1.conf.j2"
       proxy_target: "notixy.app"
       client_max_body_size: 50M
+    # circle6-dns64 DoT: port 80 only for its own HTTP-01; no domain "acme", Angie does not order this cert
+    - servername: "{{ circle6_dns64_domain }}"
+      config_file: "angie2-acme-http-proxy.conf.j2"
+      upstream_name: "[::1]:{{ circle6_dns64_acme_port }}"

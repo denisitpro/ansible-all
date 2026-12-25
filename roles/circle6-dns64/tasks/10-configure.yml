@@ -1,0 +1,7 @@
+---
+- name: copy config - circle6-dns64
+  ansible.builtin.template:
+    src: "circle6-dns64.cue.j2"
+    dest: "{{ circle6_dns64_compose_path }}/circle6-dns64.cue"
+    mode: "0600"
+  notify: recreate-docker circle6-dns64

@@ -1,0 +1,17 @@
+services:
+  circle6-dns64:
+    image: {{ circle6_dns64_image }}:dns64-{{ circle6_dns64_version }}
+    container_name: circle6-dns64
+    network_mode: host
+    # image user is nonroot, port 853 on the host network needs root
+    user: "0:0"
+    command: ["--config", "/etc/circle6/circle6-dns64.cue"]
+    volumes:
+      - {{ circle6_dns64_compose_path }}/circle6-dns64.cue:/etc/circle6/circle6-dns64.cue:ro
+      - {{ circle6_dns64_acme_cache_path }}:/var/lib/circle6/acme
+    restart: "{{ circle6_dns64_restart | default('always') }}"
+    logging:
+      driver: json-file
+      options:
+        max-size: 100m
+        max-file: '2'

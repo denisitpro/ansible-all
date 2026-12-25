@@ -1,0 +1,19 @@
+---
+- name: create docker folder
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    mode: '0775'
+    owner: root
+    group: root
+  with_items:
+    - "/opt/docker"
+    - "{{ circle6_dns64_compose_path }}"
+
+- name: create folder circle6-dns64 acme cache
+  ansible.builtin.file:
+    path: "{{ circle6_dns64_acme_cache_path }}"
+    state: directory
+    mode: '0700'
+    owner: root
+    group: root
