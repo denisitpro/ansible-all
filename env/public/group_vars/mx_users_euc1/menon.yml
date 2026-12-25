@@ -1,10 +1,14 @@
 ---
 # Version numbers from menon-api main version-*.txt and menon-web tag 0.1.10.
-menon_version: "0.1.5"
-menon_mx_version: "0.1.10"
-menon_processor_version: "0.1.8"
-menon_api_version: "0.1.9"
-menon_web_version: "0.1.10"
+# menon_version: "0.1.5"
+# menon_mx_version: "0.1.10"
+# menon_processor_version: "0.1.8"
+# menon_api_version: "0.1.9"
+
+menon_mail_version: "0.3.0-4f37667"
+
+menon_web_version: "0.2.0-fdf63c3"
+
 
 # Shared local Postgres (psql.yml, host network).
 # Secrets MENON_MAIL_POSTGRES_PASSWORD and MENON_MAIL_ADMIN_TOKEN in the mx-euc1 Infisical project (path /).
@@ -34,7 +38,6 @@ menon_clickhouse_url: "http://127.0.0.1:8123/menon"
 menon_mx_tls_enabled: true
 
 # menon-mail (role menon-mail-install): Rattle receiver, one address, same compose path as the old stack.
-menon_mail_version: "0.2.0-e1ef44d"
 menon_mail_recipient: "box@{{ inventory_hostname }}"
 # Removes the old stack's containers, they hold ports 25 and 8080.
 menon_compose_remove_orphans: true

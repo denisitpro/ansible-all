@@ -1,5 +1,5 @@
 ---
-traktor_version: "0.7.7"
+traktor_version: "0.7.8"
 
 # Chain write to Arc testnet (traktor-2: docs/reference/arc-test-wallet.md; operations.md, "Chain link
 # batches"). The code knows the registry contract of chain 5042002. The wallet key is the Infisical
