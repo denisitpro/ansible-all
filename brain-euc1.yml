@@ -7,9 +7,9 @@
     # - docker-install
     # - psql-compose-install
     # - pgvector-install
-    - m3-memory-install
-    - surrealdb-install
-    - nats-install
+    # - m3-memory-install
+    # - surrealdb-install
+    # - nats-install
     - synod-install
-    - angie-install-g2
+    # - angie-install-g2
     # - db-backup

@@ -1,8 +1,0 @@
----
-- hosts: moon
-  become: true
-  roles:
-    # - 0010-common-v5
-    # - docker-install
-    - infisical-get-secrets-direct-g1
-    - lux-l7

@@ -1,12 +1,5 @@
 ---
 # Agent mail, https://synod.heaven8.com
-synod_version: "0.1.0-1baa7c6"
+synod_version: "0.2.0-8da16d9"
 synod_nats_password: "{{ infisical_dict_users_secret_g1.nats_synod_password }}"
-
-# one role per session; a new one: a line here, one in infisical.yml, the secret itself
-synod_roles:
-  - { name: vika, token: "{{ infisical_dict_users_secret_g1.synod_token_vika }}" }
-  - { name: mac-1, token: "{{ infisical_dict_users_secret_g1.synod_token_mac_1 }}" }
-  - { name: mac-2, token: "{{ infisical_dict_users_secret_g1.synod_token_mac_2 }}" }
-  - { name: pod-1, token: "{{ infisical_dict_users_secret_g1.synod_token_pod_1 }}" }
-  - { name: pod-2, token: "{{ infisical_dict_users_secret_g1.synod_token_pod_2 }}" }
+synod_hub_token: "{{ infisical_dict_users_secret_g1.synod_hub_token }}"

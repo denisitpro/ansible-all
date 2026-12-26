@@ -7,12 +7,12 @@
     mode: '0600'
   notify: recreate-docker synod-install
 
-# read on every request: no restart needed
-- name: copy synod role tokens
-  no_log: true
-  ansible.builtin.template:
-    src: tokens.json.j2
-    dest: "{{ synod_data_path }}/tokens.json"
-    mode: '0600'
-    owner: "{{ synod_uid }}"
-    group: "{{ synod_gid }}"
+# # read on every request: no restart needed
+# - name: copy synod role tokens
+#   no_log: true
+#   ansible.builtin.template:
+#     src: tokens.json.j2
+#     dest: "{{ synod_data_path }}/tokens.json"
+#     mode: '0600'
+#     owner: "{{ synod_uid }}"
+#     group: "{{ synod_gid }}"
