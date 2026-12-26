@@ -1,2 +1,7 @@
 ---
-- import_tasks: shared/handlers/consul.yml
+- name: recreate-docker nats-install
+  community.docker.docker_compose_v2:
+    project_src: "{{ nats_compose_path }}"
+    state: present
+    recreate: always
+    remove_orphans: true

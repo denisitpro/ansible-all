@@ -1,0 +1,8 @@
+---
+# NATS for synod (agent mail), https://github.com/denisitpro/synod
+# Loopback only (role default): synod runs on the same host.
+nats_version: "2.15.4-alpine"
+
+nats_users:
+  - name: synod
+    password: "{{ infisical_dict_users_secret_g1.nats_synod_password }}"

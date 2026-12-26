@@ -9,5 +9,7 @@
     # - pgvector-install
     - m3-memory-install
     - surrealdb-install
+    - nats-install
+    - synod-install
     - angie-install-g2
     # - db-backup

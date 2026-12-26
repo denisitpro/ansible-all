@@ -1,0 +1,7 @@
+---
+- name: copy compose-file - synod
+  ansible.builtin.template:
+    src: docker-compose.synod.yml.j2
+    dest: "{{ synod_compose_path }}/docker-compose.yml"
+    mode: '0600'
+  notify: recreate-docker synod-install

@@ -1,20 +1,15 @@
 ---
-- import_tasks: 05-prefly.yml
+- ansible.builtin.import_tasks: 05-prefly.yml
   tags:
     - nats
+    - nats-prefly
 
-- import_tasks: 10-configure.yml
+- ansible.builtin.import_tasks: 10-configure.yml
   tags:
     - nats
     - nats-config
-    - nats-compose
 
-- import_tasks: 15-launch.yml
+- ansible.builtin.import_tasks: 15-launch.yml
   tags:
     - nats
     - nats-compose
-
-- import_tasks: 20-nats-explorer.yml
-  tags:
-    - nats
-    - nats-explorer

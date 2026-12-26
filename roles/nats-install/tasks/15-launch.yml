@@ -1,5 +1,7 @@
 ---
-- name: run restart compose
-  shell: "docker-compose down && docker-compose up -d"
-  args:
-    chdir: "{{docker_compose_path}}"
+- name: copy compose-file - NATS
+  ansible.builtin.template:
+    src: docker-compose.nats.yml.j2
+    dest: "{{ nats_compose_path }}/docker-compose.yml"
+    mode: '0600'
+  notify: recreate-docker nats-install

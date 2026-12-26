@@ -1,0 +1,19 @@
+---
+# Agent mail gate, https://github.com/denisitpro/synod. NATS is separate (nats-install).
+synod_image: "denisitpro/synod"
+synod_version: "0.1.0-1baa7c6"
+synod_compose_path: "/opt/docker/synod"
+synod_base_path: "/opt/synod"
+synod_data_path: "{{ synod_base_path }}/data"
+# the image user
+synod_uid: 1000
+synod_gid: 1000
+# the gate listens on 127.0.0.1 only
+synod_port: 8790
+
+synod_nats_url: "127.0.0.1:4222"
+synod_nats_user: "synod"
+synod_nats_password: ""
+
+# [{ name: "mac-1", token: "..." }], name: [a-z0-9-]{1,40}, not "hub"
+synod_roles: []

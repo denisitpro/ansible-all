@@ -1,0 +1,15 @@
+---
+- ansible.builtin.import_tasks: 05-prefly.yml
+  tags:
+    - synod
+    - synod-prefly
+
+- ansible.builtin.import_tasks: 10-configure.yml
+  tags:
+    - synod
+    - synod-config
+
+- ansible.builtin.import_tasks: 15-launch.yml
+  tags:
+    - synod
+    - synod-compose
