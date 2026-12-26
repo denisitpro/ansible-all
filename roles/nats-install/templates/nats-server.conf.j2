@@ -1,49 +1,45 @@
-# Client port of 4222 on all interfaces
-host: {{nats_bind_addr}}
-port: 4222
+## {{ ansible_managed }} ##
 
-{% if nats_log_debug is defined %}
-debug:   true
-{% endif %}
+server_name: {{ nats_server_name | to_json }}
+host: {{ nats_bind_addr | to_json }}
+port: {{ nats_client_port }}
+http: "{{ nats_http_addr }}:{{ nats_http_port }}"
+debug: {{ nats_debug | bool | lower }}
 
-# HTTP monitoring port
-monitor_port: 8222
-
-{% if nats.users is defined %}
+{% if nats_users | length > 0 %}
 authorization: {
-    users: [
-{% for user in  nats.users %}
-        {user: {{user.name}}, password: {{ vault_dict_users_secret[user.name] }}},
+  users: [
+{% for user in nats_users %}
+    { user: {{ user.name | to_json }}, password: {{ user.password | to_json }} }
 {% endfor %}
-    ]
+  ]
 }
 {% endif %}
 
-{% if nats_standalone_node is not defined %}
-# This is for clustering multiple servers together.
+{% if nats_jetstream_enabled %}
+jetstream {
+  store_dir: "/data"
+  sync_interval: {{ nats_jetstream_sync_interval }}
+{% if nats_jetstream_max_memory is defined %}
+  max_memory_store: {{ nats_jetstream_max_memory }}
+{% endif %}
+{% if nats_jetstream_max_file is defined %}
+  max_file_store: {{ nats_jetstream_max_file }}
+{% endif %}
+}
+{% endif %}
+
+{% if nats_cluster_routes | length > 0 %}
 cluster {
-  # It is recommended to set a cluster name
-  name: "{{nats_cluster_name}}"
-
-  host: {{nats_bind_addr}}
-  # Route connections to be received on any interface on port 6222
-  port: {{nats_cluster_port}}
-
-  # Routes are protected, so need to use them with --routes flag
-  # e.g. --routes=nats-route://route_user:pwd@otherdockerhost:6222
+  name: {{ nats_cluster_name | to_json }}
+  host: {{ nats_bind_addr | to_json }}
+  port: {{ nats_cluster_port }}
+{% if nats_cluster_user %}
   authorization {
-    user: {{ vault_dict_users_secret.nats_user }}
-    password: {{ vault_dict_users_secret.nats_pass }}
-    timeout: {{nats_cluster_timeout}}
+    user: {{ nats_cluster_user | to_json }}
+    password: {{ nats_cluster_password | to_json }}
   }
-
-  # Routes are actively solicited and connected to from this server.
-  # This Docker image has none by default, but you can pass a
-  # flag to the nats-server docker image to create one to an existing server.
-  routes = [
-    nats-route://{{ vault_dict_users_secret.nats_user }}:{{ vault_dict_users_secret.nats_pass }}@{{nats_host_01| default('host01.example.com') }}:6222
-    nats-route://{{ vault_dict_users_secret.nats_user }}:{{ vault_dict_users_secret.nats_pass }}@{{nats_host_02| default('host02.example.com') }}:6222
-    nats-route://{{ vault_dict_users_secret.nats_user }}:{{ vault_dict_users_secret.nats_pass }}@{{nats_host_03| default('host03.example.com') }}:6222
-  ]
+{% endif %}
+  routes: {{ nats_cluster_routes | to_json }}
 }
 {% endif %}

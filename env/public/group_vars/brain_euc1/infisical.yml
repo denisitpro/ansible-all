@@ -11,6 +11,18 @@ infisical_extend_g1:
     secret_name: "M3_POSTGRES_ADMIN_PASSWORD"
   - name: surrealdb_root_password
     secret_name: "SURREALDB_ROOT_PASSWORD"
+  - name: nats_synod_password
+    secret_name: "NATS_SYNOD_PASSWORD"
+  - name: synod_token_vika
+    secret_name: "SYNOD_TOKEN_VIKA"
+  - name: synod_token_mac_1
+    secret_name: "SYNOD_TOKEN_MAC_1"
+  - name: synod_token_mac_2
+    secret_name: "SYNOD_TOKEN_MAC_2"
+  - name: synod_token_pod_1
+    secret_name: "SYNOD_TOKEN_POD_1"
+  - name: synod_token_pod_2
+    secret_name: "SYNOD_TOKEN_POD_2"
 
 gate425_extend_g1:
   - name: s3_access_key_id

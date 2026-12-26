@@ -1,35 +1,42 @@
 ---
-nats_bind_addr: "{{global_bind_addr}}"
+nats_image: "nats"
+# alpine: the container healthcheck needs wget
+nats_version: "2.15.4-alpine"
+nats_compose_path: "/opt/docker/nats"
+nats_base_path: "/opt/nats"
+nats_conf_path: "{{ nats_base_path }}/conf"
+nats_data_path: "{{ nats_base_path }}/data"
+nats_uid: 10001
+nats_gid: 10001
+nats_server_name: "{{ inventory_hostname }}"
+nats_debug: false
 
-nats_data_path: /opt/nats
-nats_server_image: 2.7.4-alpine3.15
-
+# Loopback by default. Any other address requires nats_users.
+nats_bind_addr: "127.0.0.1"
 nats_client_port: 4222
-nats_http_mgmt_port: 8222
+# monitoring has no authentication, keep it on loopback
+nats_http_addr: "127.0.0.1"
+nats_http_port: 8222
+
+# [{ name: "app", password: "..." }], empty: no authentication
+nats_users: []
+
+nats_jetstream_enabled: true
+# "always": a stored message survives a power loss; "2m" is faster
+nats_jetstream_sync_interval: "always"
+# nats_jetstream_max_memory: "1G"
+# nats_jetstream_max_file: "10G"
+
+# Cluster is off while there are no routes: ["nats-route://user:pass@host:6222"]
+nats_cluster_routes: []
+nats_cluster_name: "nats"
 nats_cluster_port: 6222
-nats_metrics_port: 7777
+nats_cluster_user: ""
+nats_cluster_password: ""
 
-nats_cluster_name: "nats-{{stand_type}}"
-nats_cluster_timeout: 2
-
-nats_service_name: "nats-general"
-
-nats_exporter_image: "0.9.3"
-
-nats_exporter_service_name: "nats-exporter"
-nats_exporter_bind_port: '7777'
-
-nats_exporter_conf:
-  - "-varz" 
-  - "-connz"
-  - "-routez"
-  - "-subz"
-  - "-serverz"
-  - "-leafz"
-  - "-gatewayz"
-  - "-channelz"
-
-nats_exporter_consul_tags:
-  - "{{ nats_exporter_service_name }}"
-  - "{{ stand_type }}"
-  - "prometheus"
+nats_exporter_enabled: false
+nats_exporter_image: "natsio/prometheus-nats-exporter"
+nats_exporter_version: "0.20.3"
+nats_exporter_addr: "127.0.0.1"
+nats_exporter_port: 7777
+nats_exporter_flags: ["-varz", "-connz", "-routez", "-subz", "-leafz", "-jsz=all"]

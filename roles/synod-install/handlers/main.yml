@@ -1,0 +1,6 @@
+---
+- name: recreate-docker synod-install
+  community.docker.docker_compose_v2:
+    project_src: "{{ synod_compose_path }}"
+    state: present
+    recreate: always

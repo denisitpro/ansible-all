@@ -1,43 +1,40 @@
-version: '3.7'
+## {{ ansible_managed }} ##
 
 services:
-  nats.server:
-    image: nats:{{nats_server_image}}
-    container_name: nats.server
-    hostname: nats-{{stand_type}}
+  nats:
+    image: "{{ nats_image }}:{{ nats_version }}"
+    container_name: nats
+    user: "{{ nats_uid }}:{{ nats_gid }}"
+    network_mode: host
+    command: ["--config", "/etc/nats/nats-server.conf"]
     volumes:
-      - {{nats_data_path}}/conf/nats-server.conf:/etc/nats/nats-server.conf
-    network_mode: host
-{% if nats_restart is defined %}
-    restart: always
-{% endif %}
+      - "{{ nats_conf_path }}:/etc/nats:ro"
+      - "{{ nats_data_path }}:/data"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://{{ nats_http_addr }}:{{ nats_http_port }}/healthz"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 10s
+    restart: "{{ nats_restart | default('always') }}"
     logging:
-{% if vector is defined %}
-      driver: fluentd
-      options:
-        fluentd-address: {{vector_srv}}:{{vector_port}}
-        tag: nats
-{% else %}
       driver: json-file
       options:
         max-size: 100m
         max-file: '2'
-{% endif %}
+{% if nats_exporter_enabled %}
 
-  nats.exporter:
-    image: natsio/prometheus-nats-exporter:{{nats_exporter_image}}
-    container_name: nats.exporter
-    hostname: nats.exporter
+  nats-exporter:
+    image: "{{ nats_exporter_image }}:{{ nats_exporter_version }}"
+    container_name: nats-exporter
     network_mode: host
+    command: {{ (['-a', nats_exporter_addr, '-p', nats_exporter_port | string] + nats_exporter_flags + ['http://' ~ nats_http_addr ~ ':' ~ nats_http_port]) | to_json }}
     depends_on:
-      - nats.server
-{% if nats_restart is defined %}
-    restart: always
-{% endif %}
-    command: -a {{ nats_bind_addr }} {% if nats_exporter_conf is defined %}{{ nats_exporter_conf | join(' ') }}{% else %}-varz{% endif %} http://{{ nats_bind_addr }}:{{nats_http_mgmt_port}}
+      - nats
+    restart: "{{ nats_restart | default('always') }}"
     logging:
       driver: json-file
       options:
         max-size: 100m
         max-file: '2'
-
+{% endif %}

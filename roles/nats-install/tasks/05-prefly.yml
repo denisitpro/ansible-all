@@ -1,11 +1,28 @@
 ---
-- import_tasks: shared/tasks/create-dir-docker-compose.yml
-- import_tasks: shared/tasks/copy-security-limits.yml
+- name: refuse an open NATS outside loopback
+  ansible.builtin.assert:
+    that: nats_users | length > 0 or nats_bind_addr in ['127.0.0.1', '::1']
+    fail_msg: "nats_bind_addr is {{ nats_bind_addr }}: set nats_users"
 
-- name: create path nats
-  file:
-    path: "{{item}}"
+- name: create docker folder
+  ansible.builtin.file:
+    path: "{{ item }}"
     state: directory
-  with_items:
-    - "{{nats_data_path}}"
-    - "{{nats_data_path}}/conf"
+    mode: '0755'
+    owner: root
+    group: root
+  loop:
+    - /opt/docker
+    - "{{ nats_base_path }}"
+    - "{{ nats_compose_path }}"
+
+- name: create NATS config and data folders
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    mode: '0700'
+    owner: "{{ nats_uid }}"
+    group: "{{ nats_gid }}"
+  loop:
+    - "{{ nats_conf_path }}"
+    - "{{ nats_data_path }}"

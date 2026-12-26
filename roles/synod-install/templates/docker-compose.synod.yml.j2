@@ -1,0 +1,21 @@
+## {{ ansible_managed }} ##
+
+services:
+  synod:
+    image: "{{ synod_image }}:{{ synod_version }}"
+    container_name: synod
+    network_mode: host
+    env_file:
+      - synod.env
+    environment:
+      HUB_NATS_URL: "{{ synod_nats_url }}"
+      HUB_NATS_USER: "{{ synod_nats_user }}"
+      HUB_PORT: "{{ synod_port }}"
+    volumes:
+      - "{{ synod_data_path }}:/data"
+    restart: "{{ synod_restart | default('always') }}"
+    logging:
+      driver: json-file
+      options:
+        max-size: 100m
+        max-file: '2'
