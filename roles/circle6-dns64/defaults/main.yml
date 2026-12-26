@@ -1,6 +1,6 @@
 ---
 circle6_dns64_image: "denisitpro/circle6"
-circle6_dns64_version: "0.18.0"
+circle6_dns64_version: "dns64-0.18.1"
 
 circle6_dns64_compose_path: "/opt/docker/circle6-dns64"
 circle6_dns64_acme_cache_path: "/opt/circle6-dns64/acme"
