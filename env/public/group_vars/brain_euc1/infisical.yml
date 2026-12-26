@@ -13,23 +13,15 @@ infisical_extend_g1:
     secret_name: "SURREALDB_ROOT_PASSWORD"
   - name: nats_synod_password
     secret_name: "NATS_SYNOD_PASSWORD"
-  - name: synod_token_vika
-    secret_name: "SYNOD_TOKEN_VIKA"
-  - name: synod_token_mac_1
-    secret_name: "SYNOD_TOKEN_MAC_1"
-  - name: synod_token_mac_2
-    secret_name: "SYNOD_TOKEN_MAC_2"
-  - name: synod_token_pod_1
-    secret_name: "SYNOD_TOKEN_POD_1"
-  - name: synod_token_pod_2
-    secret_name: "SYNOD_TOKEN_POD_2"
+  - name: synod_hub_token
+    secret_name: "SYNOD_HUB_TOKEN"
 
-gate425_extend_g1:
-  - name: s3_access_key_id
-    type: kv
-    source: r2-s3-backup-euc1-rw
-    key: access_key_id
-  - name: s3_secret_access_key
-    type: kv
-    source: r2-s3-backup-euc1-rw
-    key: secret_access_key
+# gate425_extend_g1:
+#   - name: s3_access_key_id
+#     type: kv
+#     source: r2-s3-backup-euc1-rw
+#     key: access_key_id
+#   - name: s3_secret_access_key
+#     type: kv
+#     source: r2-s3-backup-euc1-rw
+#     key: secret_access_key

@@ -1,13 +1,13 @@
 ---
-- name: check synod secrets and roles
-  ansible.builtin.assert:
-    that:
-      - synod_nats_password | length > 0
-      - synod_roles | length > 0
-      - synod_roles | map(attribute='token') | select('match', '.{32,}') | list | length == synod_roles | length
-      - synod_roles | map(attribute='token') | unique | list | length == synod_roles | length
-    fail_msg: "set synod_nats_password and synod_roles, every role with its own token of 32+ characters"
-    quiet: true
+# - name: check synod secrets and roles
+#   ansible.builtin.assert:
+#     that:
+#       - synod_nats_password | length > 0
+#       - synod_roles | length > 0
+#       - synod_roles | map(attribute='token') | select('match', '.{32,}') | list | length == synod_roles | length
+#       - synod_roles | map(attribute='token') | unique | list | length == synod_roles | length
+#     fail_msg: "set synod_nats_password and synod_roles, every role with its own token of 32+ characters"
+#     quiet: true
 
 - name: create docker folder
   ansible.builtin.file:

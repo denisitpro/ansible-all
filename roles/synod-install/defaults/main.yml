@@ -14,6 +14,4 @@ synod_port: 8790
 synod_nats_url: "127.0.0.1:4222"
 synod_nats_user: "synod"
 synod_nats_password: ""
-
-# [{ name: "mac-1", token: "..." }], name: [a-z0-9-]{1,40}, not "hub"
-synod_roles: []
+synod_hub_token: ""
