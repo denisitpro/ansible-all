@@ -1,6 +1,6 @@
 services:
   circle6-dns64:
-    image: {{ circle6_dns64_image }}:dns64-{{ circle6_dns64_version }}
+    image: {{ circle6_dns64_image }}:{{ circle6_dns64_version }}
     container_name: circle6-dns64
     network_mode: host
     # image user is nonroot, port 853 on the host network needs root

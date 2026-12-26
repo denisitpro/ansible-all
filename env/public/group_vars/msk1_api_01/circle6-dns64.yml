@@ -4,3 +4,6 @@ circle6_dns64_domain: "dns-1.ai-get.top"
 
 # hz
 circle6_dns64_acme_email: "devops@ai-get.top"
+
+# version
+# circle6_dns64_version: "dns64-0.18.0-90e3854"
