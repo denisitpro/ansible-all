@@ -1,6 +1,6 @@
 // {{ ansible_managed }}
 listen: [
-	{address: "{{ circle6_dns64_listen_address }}", tls: {name: "{{ circle6_dns64_domain }}", acme: true}},
+	{address: "{{ circle6_dns64_listen_address }}", tls: {name: "{{ circle6_dns64_domain }}", acme: true}{% if not (circle6_dns64_listen_dns64 | bool) %}, dns64: {enabled: false}{% endif %}},
 ]
 
 upstreams: [

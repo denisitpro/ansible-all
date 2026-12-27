@@ -11,13 +11,10 @@
     - "{{ exodes_base_path }}"
     - "{{ exodes_compose_path }}"
 
-- name: create exodes data and tls folders
+- name: create exodes data folder
   ansible.builtin.file:
-    path: "{{ item }}"
+    path: "{{ exodes_data_path }}"
     state: directory
     mode: '0700'
     owner: "{{ exodes_uid }}"
     group: "{{ exodes_gid }}"
-  loop:
-    - "{{ exodes_data_path }}"
-    - "{{ exodes_tls_path }}"
