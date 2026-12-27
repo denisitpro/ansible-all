@@ -1,0 +1,7 @@
+---
+- name: copy compose-file - exodes
+  ansible.builtin.template:
+    src: docker-compose.exodes.yml.j2
+    dest: "{{ exodes_compose_path }}/docker-compose.yml"
+    mode: '0600'
+  notify: recreate-docker exodes-install

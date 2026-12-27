@@ -1,0 +1,21 @@
+---
+- name: copy exodes tls certificate and key
+  ansible.builtin.copy:
+    src: "{{ item.src }}"
+    dest: "{{ exodes_tls_path }}/{{ item.name }}"
+    remote_src: true
+    owner: "{{ exodes_uid }}"
+    group: "{{ exodes_gid }}"
+    mode: "{{ item.mode }}"
+  loop:
+    - { src: "{{ exodes_tls_cert_src }}", name: "fullchain.pem", mode: "0644" }
+    - { src: "{{ exodes_tls_key_src }}", name: "privkey.pem", mode: "0600" }
+  notify: recreate-docker exodes-install
+
+- name: copy exodes env-file
+  no_log: true
+  ansible.builtin.template:
+    src: exodes.env.j2
+    dest: "{{ exodes_compose_path }}/exodes.env"
+    mode: '0600'
+  notify: recreate-docker exodes-install

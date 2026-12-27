@@ -1,0 +1,19 @@
+## {{ ansible_managed }} ##
+
+services:
+  exodes:
+    image: "{{ exodes_image }}:{{ exodes_version }}"
+    container_name: exodes
+    # the admin API listens on loopback, a published port would not reach it
+    network_mode: host
+    env_file:
+      - exodes.env
+    volumes:
+      - "{{ exodes_data_path }}:/var/lib/exodes"
+      - "{{ exodes_tls_path }}:/etc/exodes/tls:ro"
+    restart: "{{ exodes_restart | default('always') }}"
+    logging:
+      driver: json-file
+      options:
+        max-size: 100m
+        max-file: '2'

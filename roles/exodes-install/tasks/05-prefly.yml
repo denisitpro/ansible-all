@@ -1,0 +1,23 @@
+---
+- name: create docker folder
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    mode: '0755'
+    owner: root
+    group: root
+  loop:
+    - /opt/docker
+    - "{{ exodes_base_path }}"
+    - "{{ exodes_compose_path }}"
+
+- name: create exodes data and tls folders
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    mode: '0700'
+    owner: "{{ exodes_uid }}"
+    group: "{{ exodes_gid }}"
+  loop:
+    - "{{ exodes_data_path }}"
+    - "{{ exodes_tls_path }}"

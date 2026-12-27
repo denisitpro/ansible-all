@@ -1,0 +1,6 @@
+---
+- name: recreate-docker exodes-install
+  community.docker.docker_compose_v2:
+    project_src: "{{ exodes_compose_path }}"
+    state: present
+    recreate: always
