@@ -1,9 +1,9 @@
 ---
 db_backup_surrealdb_enabled: true
 db_backup_age_recipient: "age1jdl2n5h48j8mr3ehx2u4yp7kvpyvt5y8awrjvlkud8nxnfrnje0sz3g5rr"
-# R2 bucket from tf-pets-v2 env/r2-s3-backup-euc1: objects locked 3 days, deleted after 7.
-db_backup_s3_endpoint: "https://2072ea6551b6bb8f1c8a7c46f123a7d8.r2.cloudflarestorage.com"
-db_backup_s3_bucket: "s3-backup-euc1"
-db_backup_s3_region: "auto"
-db_backup_s3_access_key_id: "{{ gate425_dict_secret_g1.s3_access_key_id }}"
-db_backup_s3_secret_access_key: "{{ gate425_dict_secret_g1.s3_secret_access_key }}"
+# B2 bucket from PassSumo ai-all/s3/B2_AI_MODEL_ARTIFACTS_7D: objects deleted after 7 days.
+db_backup_s3_endpoint: "https://s3.eu-central-003.backblazeb2.com"
+db_backup_s3_bucket: "ai-model-artifacts-7d"
+db_backup_s3_region: "eu-central-003"
+db_backup_s3_access_key_id: "{{ infisical_dict_users_secret_g1.b2_s3_access_key_id | default('changeme') }}"
+db_backup_s3_secret_access_key: "{{ infisical_dict_users_secret_g1.b2_s3_secret_access_key | default('changeme') }}"

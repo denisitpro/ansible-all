@@ -15,6 +15,10 @@ infisical_extend_g1:
     secret_name: "NATS_SYNOD_PASSWORD"
   - name: synod_hub_token
     secret_name: "SYNOD_HUB_TOKEN"
+  - name: b2_s3_access_key_id
+    secret_name: "B2_AI_MODEL_ARTIFACTS_7D_RW_KEY_ID"
+  - name: b2_s3_secret_access_key
+    secret_name: "B2_AI_MODEL_ARTIFACTS_7D_RW_KEY"
 
 # gate425_extend_g1:
 #   - name: s3_access_key_id
