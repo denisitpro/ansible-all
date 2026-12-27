@@ -1,43 +1,27 @@
 ---
-# Version numbers from menon-api main version-*.txt and menon-web tag 0.1.10.
-# menon_version: "0.1.5"
-# menon_mx_version: "0.1.10"
-# menon_processor_version: "0.1.8"
-# menon_api_version: "0.1.9"
+menon_mail_version: "0.4.0"
+menon_web_version: "0.3.0"
 
-menon_mail_version: "0.3.0-4f37667"
-
-menon_web_version: "0.2.0-fdf63c3"
+# The name the MX record of sky-1.org points to.
+menon_mail_hostname: "mail.sky-1.org"
 
 
 # Shared local Postgres (psql.yml, host network).
-# Secrets MENON_MAIL_POSTGRES_PASSWORD and MENON_MAIL_ADMIN_TOKEN in the mx-euc1 Infisical project (path /).
-menon_postgres_password: "{{ infisical_dict_users_secret_g1.menon_postgres_password }}"
-menon_admin_token: "{{ infisical_dict_users_secret_g1.menon_admin_token }}"
+# Default passwords; with the infisical role on, its secrets take over.
+menon_postgres_password: "{{ (infisical_dict_users_secret_g1 | default({})).menon_postgres_password | default('menon') }}"
+menon_admin_token: "{{ (infisical_dict_users_secret_g1 | default({})).menon_admin_token | default('menon-admin') }}"
 menon_postgres_port: 5432
-# All three services run with network_mode: host -> loopback is the host.
+# The mail server runs with network_mode: host -> loopback is the host.
 menon_database_url: "postgres://menon:{{ menon_postgres_password | urlencode }}@127.0.0.1:{{ menon_postgres_port }}/menon?sslmode=disable"
 
-# menon-mx binds 25 directly (CAP_NET_BIND_SERVICE in compose, distroless/non-root).
 menon_mx_port: 25
 
-# logs level
-menon_log_level: debug
-
-# menon-web (read-only browser reader).
+# menon-web (browser mail client).
 menon_web_enabled: true
 menon_web_port: 8081
-menon_web_api_url: "http://127.0.0.1:8080"
-
-# ClickHouse session analytics (optional; mx dials only when URL set).
-menon_clickhouse_enabled: true
-menon_clickhouse_version: "26.8.57.3"
-menon_clickhouse_url: "http://127.0.0.1:8123/menon"
 
 # Opportunistic STARTTLS — role generates self-signed PEMs under menon_tls_path if missing.
 menon_mx_tls_enabled: true
 
-# menon-mail (role menon-mail-install): Rattle receiver, one address, same compose path as the old stack.
-menon_mail_recipient: "box@{{ inventory_hostname }}"
 # Removes the old stack's containers, they hold ports 25 and 8080.
 menon_compose_remove_orphans: true
