@@ -10,13 +10,54 @@
     - "/opt/docker"
     - "{{ menon_compose_path }}"
 
-- name: create folder menon mail spool
+- name: create folder menon base
   ansible.builtin.file:
-    path: "{{ item }}"
+    path: "{{ menon_base_path }}"
     state: directory
     mode: '0755'
     owner: "{{ menon_uid }}"
     group: "{{ menon_gid }}"
+
+- name: create folders menon mail data and tls
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    mode: '0700'
+    owner: "{{ menon_uid }}"
+    group: "{{ menon_gid }}"
   with_items:
-    - "{{ menon_base_path }}"
-    - "{{ menon_base_path }}/mail"
+    - "{{ menon_data_path }}"
+    - "{{ menon_tls_path }}"
+
+- name: generate self-signed STARTTLS certificate
+  ansible.builtin.command:
+    argv:
+      - openssl
+      - req
+      - -x509
+      - -newkey
+      - rsa:2048
+      - -nodes
+      - -days
+      - "825"
+      - -subj
+      - "/CN={{ menon_mail_hostname }}"
+      - -addext
+      - "subjectAltName=DNS:{{ menon_mail_hostname }}"
+      - -keyout
+      - "{{ menon_tls_path }}/key.pem"
+      - -out
+      - "{{ menon_tls_path }}/cert.pem"
+    creates: "{{ menon_tls_path }}/cert.pem"
+  when: menon_mx_tls_enabled | bool
+
+- name: set owner of STARTTLS certificate files
+  ansible.builtin.file:
+    path: "{{ menon_tls_path }}/{{ item }}"
+    owner: "{{ menon_uid }}"
+    group: "{{ menon_gid }}"
+    mode: '0600'
+  with_items:
+    - cert.pem
+    - key.pem
+  when: menon_mx_tls_enabled | bool

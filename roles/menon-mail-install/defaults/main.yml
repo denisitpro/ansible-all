@@ -1,25 +1,36 @@
 ---
-# Prototype: the Rattle MAIL receiver (menon-api, menon/mail). Receive only, one recipient,
-# plain SMTP without TLS, append-only spool file, no database.
-# Variable names and values follow menon-install.
+# Rattle MAIL server (menon-api menon/mail) and its web client (menon-web).
+# Reference install: menon-api deploy/mail/. Settings: menon-api docs/reference/mail-server.md.
+# PostgreSQL 17+ is external (role psql-compose-install). Mailboxes are created through the admin API.
 
-menon_mail_version: "0.2.0-e1ef44d"
-# The one accepted address, exact and case-sensitive.
-menon_mail_recipient: "box@{{ inventory_hostname }}"
+menon_mail_version: "0.4.0"
+# Name in the SMTP greeting and in the self-signed certificate: the name the MX record points to.
+menon_mail_hostname: "{{ inventory_hostname }}"
 
 menon_compose_path: "/opt/docker/menon"
 menon_compose_remove_orphans: false
 menon_base_path: "/opt/menon"
+# Letters: raw messages, attachments and the Web Push key.
+menon_data_path: "{{ menon_base_path }}/mail"
 menon_uid: 65532
 menon_gid: 65532
 
 menon_mx_port: 25
-# The read API listens on loopback only (the binary refuses anything else).
-menon_api_port: ""
-# Bearer of the read API.
-menon_admin_token: ""
+# Mailbox API and MCP, loopback.
+menon_api_port: 8080
+# Admin API, listens on ::1 only.
+menon_admin_port: 8082
+# Bearer of the admin API (loopback only). The default deploys a test host; override it for a real one.
+menon_admin_token: "menon-admin"
+menon_postgres_password: "menon"
+menon_postgres_port: 5432
+menon_database_url: "postgres://menon:{{ menon_postgres_password | urlencode }}@127.0.0.1:{{ menon_postgres_port }}/menon?sslmode=disable"
+
+# STARTTLS. A self-signed pair is generated when the files are absent.
+menon_mx_tls_enabled: true
+menon_tls_path: "{{ menon_base_path }}/tls"
 
 menon_web_enabled: false
-menon_web_version: "0.1.10"
+menon_web_version: "0.3.0"
+# Published on loopback. The front proxy sends /v1/, /mcp and /healthz to the API port, the rest here.
 menon_web_port: 8081
-menon_web_api_url: "http://127.0.0.1:8080"

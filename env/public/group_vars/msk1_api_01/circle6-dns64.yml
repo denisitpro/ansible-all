@@ -9,4 +9,4 @@ circle6_dns64_listen_dns64: false
 circle6_dns64_acme_email: "devops@ai-get.top"
 
 # version
-# circle6_dns64_version: "dns64-0.18.0-90e3854"
+circle6_dns64_version: "dns64-0.19.0-89b5137"
