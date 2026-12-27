@@ -7,6 +7,8 @@ circle6_dns64_acme_cache_path: "/opt/circle6-dns64/acme"
 
 # DoT (TCP 853). circle6 binds IPv6 only.
 circle6_dns64_listen_address: "::"
+# DNS64 synthesis on this listener. false leaves a plain forwarder.
+circle6_dns64_listen_dns64: true
 
 # Certificate name. Set per host.
 circle6_dns64_domain: "dns64.example.com"

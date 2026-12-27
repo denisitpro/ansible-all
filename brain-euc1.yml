@@ -13,5 +13,5 @@
     # - nats-install
     # - synod-install
     - exodes-install
-    # - angie-install-g2
+    - angie-install-g2
     # - db-backup

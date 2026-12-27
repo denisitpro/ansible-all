@@ -2,14 +2,10 @@
 # Secrets broker, https://github.com/denisitpro/exodes. linux/amd64 only.
 # Settings: exodes/settings/env.md in that repo.
 exodes_image: "denisitpro/exodes"
-exodes_version: "0.2.1-ac5b74f"
+exodes_version: "0.2.3-81a6eac"
 exodes_compose_path: "/opt/docker/exodes"
 exodes_base_path: "/opt/exodes"
 exodes_data_path: "{{ exodes_base_path }}/data"
-exodes_tls_path: "{{ exodes_base_path }}/tls"
-# made by ssl-selfsigned-standalone, copied for the image user
-exodes_tls_cert_src: "{{ ssl_cert_path | default('/opt/ssl/selfsign/fullchain.pem') }}"
-exodes_tls_key_src: "{{ ssl_privkey_path | default('/opt/ssl/selfsign/privkey.pem') }}"
 # the image user
 exodes_uid: 65532
 exodes_gid: 65532
