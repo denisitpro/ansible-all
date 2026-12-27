@@ -2,7 +2,8 @@
 - hosts: brain_euc1
   become: true
   roles:
-    - infisical-gate425-v1
+    # - local-ssh-key-management
+    # - infisical-gate425-v1
     # - 0010-common-v5
     # - docker-install
     # - psql-compose-install
@@ -10,6 +11,7 @@
     # - m3-memory-install
     # - surrealdb-install
     # - nats-install
-    - synod-install
+    # - synod-install
+    - exodes-install
     # - angie-install-g2
     # - db-backup
