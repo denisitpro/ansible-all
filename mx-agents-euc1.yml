@@ -9,4 +9,4 @@
     - psql-compose-install
     # - menon-x402-install
     - menon-mail-install
-    - angie-install-g2
+    # - angie-install-g2

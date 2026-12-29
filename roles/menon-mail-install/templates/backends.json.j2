@@ -1,0 +1,10 @@
+{{ {
+  "backends": [{
+    "id": "mail",
+    "kind": "static",
+    "address": "http://[::1]:" ~ menon_inbound_port,
+    "token_file": "/etc/menon-smtp/inbound.token",
+    "priority": 10,
+    "grants": menon_mail_domains
+  }]
+} | to_nice_json }}
