@@ -7,15 +7,28 @@ angie_version: 1.12.6
 upstream_multi:
   upstream:
     - { name: "menon_api", server: "127.0.0.1", port: 8080, fail_timeout: 30, max_fails: 30, conf: "nginx-multi-g3.conf.j2", keepalive: 32 }
+    - { name: "menon_web", server: "127.0.0.1", port: 8081, fail_timeout: 30, max_fails: 30, conf: "nginx-multi-g3.conf.j2", keepalive: 32 }
+#     - { name: "menon_api", server: "127.0.0.1", port: 8080, fail_timeout: 30, max_fails: 30, conf: "nginx-multi-g3.conf.j2", keepalive: 32 }
 
 nginx_access_log_format: extend_json
 nginx_logs_stdout: true
 
 nginx:
   vhosts:
-    - servername: "x402.ai-get.top"
+    - servername: "m1.sky-1.org"
       domain: "selfsign"
       config_file: "angie2-general-g4.conf.j2"
       upstream_protocol: http
-      upstream_name: "menon_api"
+      upstream_name: "menon_web"
+      # The mailbox API and MCP go to the mail server; its admin API is not proxied.
+      locations:
+        - { location: "/v1/", upstream_protocol: http, upstream_name: "menon_api", proxy_read_timeout: 120s }
+        - { location: "= /mcp", upstream_protocol: http, upstream_name: "menon_api", proxy_read_timeout: 120s }
+        - { location: "= /healthz", upstream_protocol: http, upstream_name: "menon_api" }
       # client_max_body_size: 50M
+#     - servername: "x402.ai-get.top"
+#       domain: "selfsign"
+#       config_file: "angie2-general-g4.conf.j2"
+#       upstream_protocol: http
+#       upstream_name: "menon_api"
+#       # client_max_body_size: 50M

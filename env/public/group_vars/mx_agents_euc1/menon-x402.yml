@@ -1,0 +1,60 @@
+# ---
+# menon_api_version: "0.1.24-022ea19"
+# menon_store_version: "0.1.13-022ea19"
+# menon_mx_version: "0.1.22-022ea19"
+# menon_admin_version: "0.1.7-022ea19"
+# menon_cleaner_version: "0.1.9-022ea19"
+
+# # Rattle X402 instead of the Go services above. The Go versions stay for the rollback:
+# # set false, and first delete rows 23 and 24 from schema_migrations (the Go store refuses
+# # to start on migrations it does not know).
+# menon_x402_rattle_enabled: true
+# menon_x402_rattle_version: "0.2.1-34dd5ba"
+# menon_compose_remove_orphans: true
+
+# menon_postgres_enabled: false
+
+# # Secrets MENON_POSTGRES_PASSWORD and MENON_ADMIN_TOKEN: same Infisical refs as mx_euc1.
+# menon_postgres_password: "{{ infisical_dict_users_secret_g1.menon_postgres_password }}"
+# menon_admin_token: "{{ infisical_dict_users_secret_g1.menon_admin_token }}"
+# menon_postgres_port: 5432
+# # Services use network_mode: host -> loopback is the host.
+# # DSN is for store only (x402 path below). mx/api do not open Postgres.
+
+# # menon-mx binds 25 directly (CAP_NET_BIND_SERVICE in compose, distroless/non-root).
+# menon_mx_port: 25
+# # Angie → 127.0.0.1:8080; keep API off the public interfaces.
+# menon_api_listen_host: "127.0.0.1"
+# # Metrics separate from SMTP; loopback only (#302).
+# menon_mx_metrics_listen: "127.0.0.1:9091"
+
+# # logs level
+# menon_log_level: debug
+
+# # Landing out of scope for the agent pilot.
+# menon_web_enabled: false
+
+# # ClickHouse session analytics (optional; mx dials only when URL set).
+# menon_clickhouse_enabled: true
+# menon_clickhouse_version: "26.8.57.3"
+# menon_clickhouse_user: "{{ infisical_dict_users_secret_g1.menon_clickhouse_user }}"
+# menon_clickhouse_password: "{{ infisical_dict_users_secret_g1.menon_clickhouse_password }}"
+# menon_clickhouse_url: "http://{{ menon_clickhouse_user | urlencode }}:{{ menon_clickhouse_password | urlencode }}@127.0.0.1:8123/menon"
+
+# # Opportunistic STARTTLS — role generates self-signed PEMs under menon_tls_path if missing.
+# menon_mx_tls_enabled: true
+
+# # External Valkey: roles/valkey-docker-install (valkey.yml).
+# menon_redis_url: "127.0.0.1:6379"
+
+# # x402. store opens the external database. api proxies. mx talks to Valkey.
+# menon_x402_api_enabled: true
+# menon_x402_domain: "ai-get.top"
+# menon_x402_tiers: "1h,1h-name,1d"
+# menon_x402_networks: "eip155:8453,eip155:42161"
+# menon_x402_payto: "{{ infisical_dict_users_secret_g1.menon_x402_payto }}"
+# menon_x402_mx_hostname: "mail.ai-get.top"
+# menon_x402_database_url: "{{ infisical_dict_users_secret_g1.menon_x402_database_url }}"
+
+# # menon-cleaner service runs the expiry loop (store deletes nothing by expiry).
+# menon_cleaner_interval: "10m"

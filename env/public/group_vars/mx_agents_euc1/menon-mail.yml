@@ -1,0 +1,27 @@
+---
+menon_mail_version: "0.4.0"
+menon_web_version: "0.3.0"
+
+# The name the MX record of sky-1.org points to.
+menon_mail_hostname: "mail.sky-1.org"
+
+
+# Shared local Postgres (psql.yml, host network).
+# Default passwords; with the infisical role on, its secrets take over.
+menon_postgres_password: "{{ (infisical_dict_users_secret_g1 | default({})).menon_postgres_password | default('menon') }}"
+menon_admin_token: "{{ (infisical_dict_users_secret_g1 | default({})).menon_admin_token | default('menon-admin') }}"
+menon_postgres_port: 5432
+# The mail server runs with network_mode: host -> loopback is the host.
+menon_database_url: "postgres://menon:{{ menon_postgres_password | urlencode }}@127.0.0.1:{{ menon_postgres_port }}/menon?sslmode=disable"
+
+menon_mx_port: 25
+
+# menon-web (browser mail client).
+menon_web_enabled: true
+menon_web_port: 8081
+
+# Opportunistic STARTTLS — role generates self-signed PEMs under menon_tls_path if missing.
+menon_mx_tls_enabled: true
+
+# Removes the old stack's containers, they hold ports 25 and 8080.
+menon_compose_remove_orphans: true
