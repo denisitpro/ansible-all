@@ -1,4 +1,23 @@
 ---
+# First: a run that cannot pull the backend image must not touch the running stack.
+- name: check menon variables
+  ansible.builtin.assert:
+    that:
+      - "'PLACEHOLDER' not in menon_mail_image"
+      - menon_mail_domains | length > 0
+    fail_msg: "Set menon_mail_image (backend image) and menon_mail_domains before the deploy."
+    quiet: true
+
+# The router runs as menon_uid on the host network, so the host must let it bind the MX port.
+- name: allow unprivileged bind of the MX port
+  ansible.posix.sysctl:
+    name: net.ipv4.ip_unprivileged_port_start
+    value: "{{ menon_mx_port }}"
+    sysctl_file: /etc/sysctl.d/90-menon-smtp.conf
+    sysctl_set: true
+    reload: true
+  when: menon_mx_port | int < 1024
+
 - name: create docker folder
   ansible.builtin.file:
     path: "{{ item }}"
@@ -18,7 +37,7 @@
     owner: "{{ menon_uid }}"
     group: "{{ menon_gid }}"
 
-- name: create folders menon mail data and tls
+- name: create folders menon data, router and tls
   ansible.builtin.file:
     path: "{{ item }}"
     state: directory
@@ -27,6 +46,7 @@
     group: "{{ menon_gid }}"
   with_items:
     - "{{ menon_data_path }}"
+    - "{{ menon_router_path }}"
     - "{{ menon_tls_path }}"
 
 - name: generate self-signed STARTTLS certificate

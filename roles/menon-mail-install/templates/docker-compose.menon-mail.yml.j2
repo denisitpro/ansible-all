@@ -8,8 +8,36 @@ networks:
 
 {% endif %}
 services:
+  menon-smtp:
+    image: denisitpro/menon-smtp:{{ menon_smtp_version }}
+    container_name: menon-smtp
+    # Host networking: the sender checks need the client's real address, IPv4 and IPv6.
+    network_mode: host
+    # Reads the TLS key and the token, which belong to this user.
+    user: "{{ menon_uid }}:{{ menon_gid }}"
+    environment:
+      MENON_SMTP_HOSTNAME: "{{ menon_mail_hostname }}"
+      MENON_SMTP_POSTMASTER: "{{ menon_smtp_postmaster }}"
+      MENON_SMTP_LISTEN: "[::]:{{ menon_mx_port }}"
+      MENON_SMTP_BACKENDS_FILE: /etc/menon-smtp/backends.json
+{% if menon_mx_tls_enabled | bool %}
+      MENON_SMTP_TLS_CERT_FILE: /tls/cert.pem
+      MENON_SMTP_TLS_KEY_FILE: /tls/key.pem
+{% endif %}
+    volumes:
+      - {{ menon_router_path }}:/etc/menon-smtp:ro
+{% if menon_mx_tls_enabled | bool %}
+      - {{ menon_tls_path }}:/tls:ro
+{% endif %}
+    restart: "{{ menon_restart | default('always') }}"
+    logging:
+      driver: json-file
+      options:
+        max-size: 100m
+        max-file: '2'
+
   menon-mail-migrate:
-    image: denisitpro/menon-mail:{{ menon_mail_version }}
+    image: {{ menon_mail_image }}
     container_name: menon-mail-migrate
     network_mode: host
     command: ["--migrate"]
@@ -24,32 +52,23 @@ services:
         max-file: '2'
 
   menon-mail:
-    image: denisitpro/menon-mail:{{ menon_mail_version }}
+    image: {{ menon_mail_image }}
     container_name: menon-mail
-    # Host networking: the sender checks need the client's real address, IPv4 and IPv6.
     network_mode: host
     init: true
-    # Do not add no-new-privileges: it drops the file capability that binds :25.
-    cap_add:
-      - NET_BIND_SERVICE
+    user: "{{ menon_uid }}:{{ menon_gid }}"
     env_file:
       - menon-mail.remote.env
     environment:
       MENON_MAIL_DATA_DIR: /data
       MENON_MAIL_HOSTNAME: "{{ menon_mail_hostname }}"
-      MENON_MAIL_SMTP_ADDR: "[::]:{{ menon_mx_port }}"
       MENON_MAIL_HTTP_ADDR: "127.0.0.1:{{ menon_api_port }}"
       MENON_ADMIN_LISTEN_HOST: "::1"
       MENON_ADMIN_LISTEN_PORT: "{{ menon_admin_port }}"
-{% if menon_mx_tls_enabled | bool %}
-      MENON_MX_TLS_CERT: /tls/cert.pem
-      MENON_MX_TLS_KEY: /tls/key.pem
-{% endif %}
+      MENON_MAIL_INBOUND_ADDR: "[::1]:{{ menon_inbound_port }}"
+      MENON_MAIL_INBOUND_DOMAINS: "{{ menon_mail_domains | join(',') }}"
     volumes:
       - {{ menon_data_path }}:/data
-{% if menon_mx_tls_enabled | bool %}
-      - {{ menon_tls_path }}:/tls:ro
-{% endif %}
     depends_on:
       menon-mail-migrate:
         condition: service_completed_successfully

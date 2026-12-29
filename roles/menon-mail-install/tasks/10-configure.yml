@@ -6,3 +6,22 @@
     mode: "0600"
   notify: recreate-docker menon-mail-install
   no_log: true
+
+- name: copy backends file - menon-smtp
+  ansible.builtin.template:
+    src: "backends.json.j2"
+    dest: "{{ menon_router_path }}/backends.json"
+    owner: "{{ menon_uid }}"
+    group: "{{ menon_gid }}"
+    mode: "0600"
+  notify: recreate-docker menon-mail-install
+
+- name: copy backend token - menon-smtp
+  ansible.builtin.copy:
+    content: "{{ menon_inbound_token }}\n"
+    dest: "{{ menon_router_path }}/inbound.token"
+    owner: "{{ menon_uid }}"
+    group: "{{ menon_gid }}"
+    mode: "0600"
+  notify: recreate-docker menon-mail-install
+  no_log: true

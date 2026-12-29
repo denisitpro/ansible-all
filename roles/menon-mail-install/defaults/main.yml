@@ -1,17 +1,26 @@
 ---
-# Rattle MAIL server (menon-api menon/mail) and its web client (menon-web).
-# Reference install: menon-api deploy/mail/. Settings: menon-api docs/reference/mail-server.md.
+# SMTP router (denisitpro/menon-smtp) on port 25, the mail backend behind it (denisitpro/menon-mail)
+# and its web client (menon-web). The router hands each letter to the backend over loopback HTTP.
+# Settings: menon-smtp menon-smtp/README.md, menon-mail menon-mail/contract/defaults.cue.
 # PostgreSQL 17+ is external (role psql-compose-install). Mailboxes are created through the admin API.
 
-menon_mail_version: "0.4.0"
+menon_smtp_version: "0.1.0"
+# Backend image. It must keep the contract of the old one: ENTRYPOINT is the server binary,
+# `--migrate` finds its migrations by itself, bash is inside (healthcheck), it runs as menon_uid.
+menon_mail_image: "PLACEHOLDER_MENON_MAIL_IMAGE"
 # Name in the SMTP greeting and in the self-signed certificate: the name the MX record points to.
 menon_mail_hostname: "{{ inventory_hostname }}"
+# Domains whose mail is accepted: granted to the backend by the router and served by the backend.
+menon_mail_domains: []
+menon_smtp_postmaster: "postmaster@{{ menon_mail_domains | first }}"
 
 menon_compose_path: "/opt/docker/menon"
 menon_compose_remove_orphans: false
 menon_base_path: "/opt/menon"
-# Letters: raw messages, attachments and the Web Push key.
-menon_data_path: "{{ menon_base_path }}/mail"
+# Letters of the backend: raw messages, attachments and the Web Push key.
+menon_data_path: "{{ menon_base_path }}/data"
+# Backends file of the router and its token.
+menon_router_path: "{{ menon_base_path }}/router"
 menon_uid: 65532
 menon_gid: 65532
 
@@ -20,13 +29,18 @@ menon_mx_port: 25
 menon_api_port: 8080
 # Admin API, listens on ::1 only.
 menon_admin_port: 8082
+# Listener of the backend for the router, on ::1 only.
+menon_inbound_port: 8090
 # Bearer of the admin API (loopback only). The default deploys a test host; override it for a real one.
 menon_admin_token: "menon-admin"
+# Bearer the router shows to the backend. Derived, so there is no second secret to store.
+menon_inbound_token: "{{ ('menon-inbound:' ~ menon_admin_token) | hash('sha256') }}"
 menon_postgres_password: "menon"
 menon_postgres_port: 5432
-menon_database_url: "postgres://menon:{{ menon_postgres_password | urlencode }}@127.0.0.1:{{ menon_postgres_port }}/menon?sslmode=disable"
+menon_postgres_db: "menon"
+menon_database_url: "postgres://menon:{{ menon_postgres_password | urlencode }}@127.0.0.1:{{ menon_postgres_port }}/{{ menon_postgres_db }}?sslmode=disable"
 
-# STARTTLS. A self-signed pair is generated when the files are absent.
+# STARTTLS of the router. A self-signed pair is generated when the files are absent.
 menon_mx_tls_enabled: true
 menon_tls_path: "{{ menon_base_path }}/tls"
 
