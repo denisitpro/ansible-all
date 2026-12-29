@@ -1,5 +1,5 @@
 ---
 # Agent mail, https://synod.heaven8.com
-synod_version: "0.3.0"
+synod_version: "0.6.0"
 synod_nats_password: "{{ infisical_dict_users_secret_g1.nats_synod_password }}"
 synod_hub_token: "{{ infisical_dict_users_secret_g1.synod_hub_token }}"

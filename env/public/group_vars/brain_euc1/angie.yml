@@ -38,6 +38,7 @@ angie_acl_allow:
     acl_list_generated:
       - { ip: "2a01:4f8:1c1f:8bbf::1", comment: "awg-05" }
       - { ip: "2a01:4f8:141:1352::2", comment: "fsn1-c3-dev-w-07" }
+      - { ip: "195.201.31.142", comment: "awg-05" }
 
 nginx_access_log_format: extend_json
 nginx_logs_stdout: true
