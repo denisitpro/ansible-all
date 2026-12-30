@@ -1,14 +1,17 @@
 ---
-traktor_image: "denisitpro/traktor-2"
+traktor_image: "denisitpro/traktor-blood"
 traktor_version: "latest"
+
+# UID and GID the image runs as: owner of the data directory and of the key files.
+traktor_uid: "1000"
 
 traktor_compose_path: "/opt/docker/traktor"
 traktor_base_path: /opt/traktor
 traktor_data_path: "{{ traktor_base_path }}/data"
 
 # Chain write: on only when a group gives the wallet key (one line of 32-byte hex, from Infisical).
-# The group then also sets traktor_snapshot_rpc and traktor_snapshot_chain_id.
-traktor_snapshot_key: ""
+# The group then also sets traktor_arc_rpc and traktor_arc_chain_id.
+traktor_arc_key: ""
 
 # Any other TRAKTOR_* variable of a group, rendered as is. Only what differs from the program's default.
 traktor_env: {}

@@ -9,6 +9,8 @@ services:
     volumes:
       - "{{ traktor_data_path }}:/data"
     restart: always
+    # Orderly shutdown takes up to 5s for requests and 5s more for the final save.
+    stop_grace_period: 15s
     logging:
       driver: json-file
       options:

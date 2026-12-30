@@ -1,16 +1,15 @@
 ---
-# traktor-2 snapshot.ReadKeyFile: the key file must be 32 bytes of hex (64 digits, optional 0x). Any other
-# length makes the process exit at start ("chain key: snapshot: key file: want 32 bytes of hex") and
-# docker restarts it in a loop. Stop here, before anything is written to the host.
+# The wallet key file must be 32 bytes of hex (64 digits, optional 0x). With any other value the process
+# refuses to start and docker restarts it in a loop. Stop here, before anything is written to the host.
 - name: assert the chain wallet key is 64 hex digits - traktor
   ansible.builtin.assert:
-    that: traktor_snapshot_key | trim is match('^(0[xX])?[0-9a-fA-F]{64}$')
+    that: traktor_arc_key | trim is match('^(0[xX])?[0-9a-fA-F]{64}$')
     fail_msg: >-
       The chain wallet key (Infisical traktor_arc_key) is not 32 bytes of hex: it has
-      {{ (traktor_snapshot_key | trim | regex_replace('^0[xX]', '')) | length }} usable characters, want 64.
+      {{ (traktor_arc_key | trim | regex_replace('^0[xX]', '')) | length }} usable characters, want 64.
       Fix the secret value; traktor exits at start with this key.
     quiet: true
-  when: traktor_snapshot_key | default('') | length > 0
+  when: traktor_arc_key | default('') | length > 0
 
 - name: create docker folder
   ansible.builtin.file:
@@ -23,13 +22,29 @@
     - "/opt/docker"
     - "{{ traktor_compose_path }}"
 
-- name: create persistent key directory for the distroless nonroot user
+- name: create persistent data directory for the image user - traktor
   ansible.builtin.file:
     path: "{{ item }}"
     state: directory
     mode: '0755'
-    owner: '65532'
-    group: '65532'
+    owner: "{{ traktor_uid }}"
+    group: "{{ traktor_uid }}"
   with_items:
     - "{{ traktor_base_path }}"
     - "{{ traktor_data_path }}"
+
+# A contact key left by the Go image belongs to uid 65532 with mode 0600: the Blood image cannot read it.
+# The key format is the same, so only the owner changes and the public token stays.
+- name: check for an existing contact key - traktor
+  ansible.builtin.stat:
+    path: "{{ traktor_data_path }}/traktor.key"
+  register: traktor_contact_key
+
+- name: give the contact key to the image user - traktor
+  ansible.builtin.file:
+    path: "{{ traktor_data_path }}/traktor.key"
+    owner: "{{ traktor_uid }}"
+    group: "{{ traktor_uid }}"
+    mode: "0600"
+  when: traktor_contact_key.stat.exists
+  notify: recreate-docker traktor
