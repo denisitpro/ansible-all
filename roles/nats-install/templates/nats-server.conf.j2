@@ -19,7 +19,7 @@ authorization: {
 {% if nats_jetstream_enabled %}
 jetstream {
   store_dir: "/data"
-  sync_interval: {{ nats_jetstream_sync_interval }}
+  sync_interval: {{ nats_jetstream_sync_interval |default('2m')| to_json }}
 {% if nats_jetstream_max_memory is defined %}
   max_memory_store: {{ nats_jetstream_max_memory }}
 {% endif %}

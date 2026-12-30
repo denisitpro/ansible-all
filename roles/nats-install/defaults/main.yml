@@ -22,8 +22,9 @@ nats_http_port: 8222
 nats_users: []
 
 nats_jetstream_enabled: true
-# "always": a stored message survives a power loss; "2m" is faster
-nats_jetstream_sync_interval: "always"
+# How often JetStream fsyncs. "always" fsyncs every message and is not for our test NATS: with "2m"
+# a power loss can drop up to the last two minutes of stored messages.
+# nats_jetstream_sync_interval: "2m"
 # nats_jetstream_max_memory: "1G"
 # nats_jetstream_max_file: "10G"
 
