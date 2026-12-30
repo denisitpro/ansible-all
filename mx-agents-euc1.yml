@@ -5,8 +5,8 @@
     - infisical-gate425-v1
     # - 0010-common-v5
     # - docker-install
-    # - valkey-docker-install
-    - psql-compose-install
+    - valkey-docker-install
+    # - psql-compose-install
     # - menon-x402-install
     - menon-mail-install
     # - angie-install-g2

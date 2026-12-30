@@ -7,6 +7,7 @@ menon_web_version: "0.3.0"
 menon_mail_hostname: "mail.sky-1.org"
 menon_mail_domains:
   - "sky-1.org"
+  - "heaven8.com"
 
 # Shared local Postgres (psql.yml, host network).
 # Default passwords; with the infisical role on, its secrets take over.
