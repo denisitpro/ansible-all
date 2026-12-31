@@ -1,6 +1,6 @@
 ---
-menon_smtp_version: "0.1.0"
-menon_mail_image: "denisitpro/menon-mail:0.1.0-08efa0b"
+menon_smtp_version: "0.1.1"
+menon_mail_image: "denisitpro/menon-mail:0.2.1-eac5d26"
 menon_web_version: "0.3.0"
 
 # The name the MX record of sky-1.org points to.

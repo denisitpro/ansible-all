@@ -40,7 +40,8 @@ services:
     image: {{ menon_mail_image }}
     container_name: menon-mail-migrate
     network_mode: host
-    command: ["--migrate"]
+    # The image has no ENTRYPOINT, so the command names the program.
+    command: ["menon-mail", "--migrate"]
     # Retries while PostgreSQL is restarting.
     restart: on-failure:10
     env_file:
@@ -72,10 +73,6 @@ services:
     depends_on:
       menon-mail-migrate:
         condition: service_completed_successfully
-    healthcheck:
-      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/{{ menon_api_port }}; printf 'GET /healthz HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n' >&3; head -n 1 <&3 | grep -q ' 200 '"]
-      interval: 10s
-      start_period: 30s
     restart: "{{ menon_restart | default('always') }}"
     logging:
       driver: json-file
