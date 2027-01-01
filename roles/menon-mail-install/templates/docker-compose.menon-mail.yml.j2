@@ -37,7 +37,7 @@ services:
         max-file: '2'
 
   menon-mail-migrate:
-    image: {{ menon_mail_image }}
+    image: denisitpro/menon-mail:{{ menon_mail_image }}
     container_name: menon-mail-migrate
     network_mode: host
     # The image has no ENTRYPOINT, so the command names the program.
@@ -53,7 +53,7 @@ services:
         max-file: '2'
 
   menon-mail:
-    image: {{ menon_mail_image }}
+    image: denisitpro/menon-mail:{{ menon_mail_image }}
     container_name: menon-mail
     network_mode: host
     init: true
@@ -82,7 +82,7 @@ services:
 
 {% if menon_web_enabled | bool %}
   menon-web:
-    image: denisitpro/menon-web:{{ menon_web_version }}
+    image: denisitpro/menon-pwa:{{ menon_pwa_version }}
     container_name: menon-web
     ports:
       - "127.0.0.1:{{ menon_web_port }}:8080"

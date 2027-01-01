@@ -1,13 +1,11 @@
 ---
-# SMTP router (denisitpro/menon-smtp) on port 25, the mail backend behind it (denisitpro/menon-mail)
-# and its web client (menon-web). The router hands each letter to the backend over loopback HTTP.
-# Settings: menon-smtp menon-smtp/README.md, menon-mail menon-mail/contract/defaults.cue.
-# PostgreSQL 17+ is external (role psql-compose-install). Mailboxes are created through the admin API.
+menon_smtp_version: "latest"
+menon_mail_image: "latest"
+menon_pwa_version: "latest"
 
-menon_smtp_version: "0.1.0"
+
 # Backend image. It must keep the contract of the old one: ENTRYPOINT is the server binary,
 # `--migrate` finds its migrations by itself, bash is inside (healthcheck), it runs as menon_uid.
-menon_mail_image: "PLACEHOLDER_MENON_MAIL_IMAGE"
 # Name in the SMTP greeting and in the self-signed certificate: the name the MX record points to.
 menon_mail_hostname: "{{ inventory_hostname }}"
 # Domains whose mail is accepted: granted to the backend by the router and served by the backend.
@@ -45,6 +43,5 @@ menon_mx_tls_enabled: true
 menon_tls_path: "{{ menon_base_path }}/tls"
 
 menon_web_enabled: false
-menon_web_version: "0.3.0"
 # Published on loopback. The front proxy sends /v1/, /mcp and /healthz to the API port, the rest here.
 menon_web_port: 8081
