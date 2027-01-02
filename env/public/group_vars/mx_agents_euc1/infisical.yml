@@ -34,3 +34,5 @@ infisical_extend_g1:
     secret_name: "MENON_MAIL_POSTGRES_PASSWORD"
   - name: menon_admin_token
     secret_name: "MENON_MAIL_ADMIN_TOKEN"
+  - name: menon_mail_database_url
+    secret_name: "MENON_MAIL_DATABASE_URL"
