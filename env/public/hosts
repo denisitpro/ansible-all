@@ -1,15 +1,13 @@
 [local_management]
 localhost
 
-[gost_04]
-gost-04.beta-82.win
-
-[moon]
-moon.sky-1.org
+[gost_05]
+# gost-04.beta-82.win
+gost-05.beta-82.win
 
 [msk1_api_01]
-pets-jump
-# msk1-api-01.beta-82.win
+# pets-jump
+msk1-api-01.beta-82.win
 
 [mx_users_euc1]
 # mx-client-02.beta-82.win
