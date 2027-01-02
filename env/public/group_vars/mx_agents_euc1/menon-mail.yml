@@ -1,7 +1,7 @@
 ---
-menon_smtp_version: "0.1.1"
-menon_mail_image: "0.3.0-4d9ac2c"
-menon_pwa_version: "0.2.0-e4d3411"
+menon_smtp_version: "0.2.3-21b0ebd"
+menon_mail_image: "0.4.1-388127d"
+menon_pwa_version: "0.3.1-391ef47"
 
 # The name the MX record of sky-1.org points to.
 menon_mail_hostname: "mail.sky-1.org"
