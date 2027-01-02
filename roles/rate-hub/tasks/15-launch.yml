@@ -5,7 +5,7 @@
     dest: "{{ rate_hub_compose_path }}/docker-compose.yml"
     mode: "0600"
   notify: recreate-docker rate-hub
-  
+
 - name: Ensure docker-compose is applied and containers are recreated if needed
   community.docker.docker_compose_v2:
     project_src: "{{ rate_hub_compose_path }}"
