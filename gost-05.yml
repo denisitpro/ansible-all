@@ -2,15 +2,15 @@
 - hosts: gost_05
   become: true
   roles:
-    # - infisical-gate425-v1
-    - 0010-common-v5
-    - docker-install
+    - infisical-gate425-v1
+    # - 0010-common-v5
+    # - docker-install
+    # - valkey-docker-install
     # - kora-install
     # - tg-notify-bot
-    # - redis-docker-install
-    # - rate-hub
-    # - psql-compose-install
-    # - tracker-api
+    - rate-hub
+    - psql-compose-install
+    - tracker-api
     # - notixy-api
     # - sender-api
     # - traktor-install
